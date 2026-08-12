@@ -6,6 +6,7 @@
 <title>Kat Hervera — AI Developer, Product Manager & Systems Architect</title>
 <meta name="description" content="Kat Hervera builds AI-powered products, scalable systems, and future-ready teams. AI Developer, Product Manager, Systems Architect, and Licensed Educator / Trainer. Founder of Scale With System." />
 <meta name="author" content="Kat Hervera" />
+<meta name="kat-chat-api" content="" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
@@ -168,38 +169,107 @@
 
   <div class="work__feature">
     <article class="proj proj--lg fade">
-      <div class="proj__meta"><span class="proj__tag">Product</span><span class="proj__tag">AI</span><span class="proj__tag">Web App</span></div>
-      <h3 class="proj__name">Caputi Studio</h3>
-      <p class="proj__desc">A local-first screen recorder built on SvelteKit + TypeScript + Tailwind v4. Captures screen, camera, mic and system audio, streams to disk via OPFS (never buffering full video in RAM), and detects browser/OS capabilities for cross-platform reliability. Roadmap layers in Whisper transcripts, AI summaries, a Mediabunny editor with cinematic auto-zoom, and auto-generated SOPs.</p>
-      <ul class="proj__stack">
-        <li>SvelteKit · TS · Tailwind v4</li>
-        <li>getDisplayMedia / getUserMedia</li>
-        <li>OPFS streaming writer</li>
-        <li>Groq Whisper · Gemini (roadmap)</li>
-      </ul>
+      <div class="proj__visual proj__visual--product">
+        <figure class="project-preview">
+          <span class="project-preview__browser">
+            <span class="project-preview__bar" aria-hidden="true"><i></i><i></i><i></i><em>Live local product</em></span>
+            <img src="images/products/caputi-studio.jpg" alt="Caputi Studio product landing interface running from its local project" loading="lazy" />
+          </span>
+          <span class="project-preview__crop" aria-hidden="true"><img src="images/products/caputi-studio.jpg" alt="" loading="lazy" /></span>
+          <figcaption>Captured from the working product</figcaption>
+        </figure>
+        <span class="proj__index">01 / Product</span>
+      </div>
+      <div class="proj__copy">
+        <div class="proj__meta"><span class="proj__tag">Product</span><span class="proj__tag">AI</span><span class="proj__tag">Web App</span></div>
+        <h3 class="proj__name">Caputi Studio</h3>
+        <p class="proj__desc">A local-first screen recorder built on SvelteKit + TypeScript + Tailwind v4. Captures screen, camera, mic and system audio, streams to disk via OPFS (never buffering full video in RAM), and detects browser/OS capabilities for cross-platform reliability. Roadmap layers in Whisper transcripts, AI summaries, a Mediabunny editor with cinematic auto-zoom, and auto-generated SOPs.</p>
+        <ul class="proj__stack">
+          <li>SvelteKit · TS · Tailwind v4</li>
+          <li>getDisplayMedia / getUserMedia</li>
+          <li>OPFS streaming writer</li>
+          <li>Groq Whisper · Gemini (roadmap)</li>
+        </ul>
+      </div>
     </article>
     <article class="proj proj--lg fade">
-      <div class="proj__meta"><span class="proj__tag">Research</span><span class="proj__tag">Product Strategy</span></div>
-      <h3 class="proj__name">Screen-Recording &amp; SOP Landscape → PRD</h3>
-      <p class="proj__desc">A deep-dive analysis of the 2026 screen-recording and SOP-generation market — 17 tools evaluated (Loom, Scribe, Screen Studio, Descript and more) across a feature-by-feature matrix. The work produced a full Product Requirements Document and a phased 6-week build plan that became Caputi Studio.</p>
-      <ul class="proj__stack">
-        <li>17 tools analyzed</li>
-        <li>Cross-cutting capability matrix</li>
-        <li>PRD v1 + 6-week rollout</li>
-        <li>Web → extension → desktop strategy</li>
-      </ul>
+      <div class="proj__visual proj__visual--research">
+        <figure class="project-preview project-preview--research">
+          <span class="project-preview__browser">
+            <span class="project-preview__bar" aria-hidden="true"><i></i><i></i><i></i><em>Research to product</em></span>
+            <img src="images/products/caputi-studio.jpg" alt="Caputi Studio interface, the product created from the screen-recording landscape research" loading="lazy" />
+          </span>
+          <span class="project-preview__note" aria-hidden="true"><strong>17</strong><small>tools reviewed</small></span>
+          <figcaption>Research translated into a working build</figcaption>
+        </figure>
+        <span class="proj__index">02 / Strategy</span>
+      </div>
+      <div class="proj__copy">
+        <div class="proj__meta"><span class="proj__tag">Research</span><span class="proj__tag">Product Strategy</span></div>
+        <h3 class="proj__name">Screen-Recording &amp; SOP Landscape → PRD</h3>
+        <p class="proj__desc">A deep-dive analysis of the 2026 screen-recording and SOP-generation market — 17 tools evaluated (Loom, Scribe, Screen Studio, Descript and more) across a feature-by-feature matrix. The work produced a full Product Requirements Document and a phased 6-week build plan that became Caputi Studio.</p>
+        <ul class="proj__stack">
+          <li>17 tools analyzed</li>
+          <li>Cross-cutting capability matrix</li>
+          <li>PRD v1 + 6-week rollout</li>
+          <li>Web → extension → desktop strategy</li>
+        </ul>
+      </div>
     </article>
+  </div>
+
+  <div class="active-projects">
+    <div class="active-projects__head fade">
+      <div>
+        <span class="active-projects__eyebrow"><i></i> Currently building</span>
+        <h3>Active products, <span class="ink-accent">in motion.</span></h3>
+      </div>
+      <p>Selected platforms currently being designed, developed, and refined across AI coaching, people operations, public service, and workforce learning.</p>
+    </div>
+
+    <div class="active-projects__grid">
+      <article class="active-card fade">
+        <div class="active-card__top"><span>AI · Sales Intelligence</span><em>Active development</em></div>
+        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/sales-coach-ai.jpg" alt="Sales Coach AI live coaching dashboard" loading="lazy" /></figure>
+        <h4>Sales Coach AI</h4>
+        <p>A real-time coaching platform for sales teams, combining call intelligence, adaptive conversation frameworks, role-play practice, and contextual guidance during live customer conversations.</p>
+        <div class="active-card__focus"><span>Current focus</span><ul><li>Adaptive sales-call framework</li><li>Live coaching cues</li><li>Workflow-level AI routing</li></ul></div>
+        <div class="active-card__foot"><a href="https://web-production-c8648.up.railway.app/" target="_blank" rel="noopener">View live product ↗</a><b>01</b></div>
+      </article>
+
+      <article class="active-card fade">
+        <div class="active-card__top"><span>AI · HR · Learning</span><em>Active development</em></div>
+        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/eldenhr.jpg" alt="EldenHR public product landing interface" loading="lazy" /></figure>
+        <h4>EldenHR</h4>
+        <p>An AI-powered people platform spanning talent assessment, hiring workflows, onboarding, learning paths, training engagement, and workforce administration.</p>
+        <div class="active-card__focus"><span>Current focus</span><ul><li>Intern hiring workflows</li><li>Evidence-based training</li><li>Learning experience design</li></ul></div>
+        <div class="active-card__foot"><a href="https://web-production-49278.up.railway.app/" target="_blank" rel="noopener">View live product ↗</a><b>02</b></div>
+      </article>
+
+      <article class="active-card fade">
+        <div class="active-card__top"><span>GovTech · Multi-tenant</span><em>Platform build</em></div>
+        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Local product</em></span><img src="images/products/govph-ai.jpg" alt="GovPH-AI local government platform landing interface" loading="lazy" /></figure>
+        <h4>GovPH-AI</h4>
+        <p>A multi-tenant digital platform for Philippine local governments, connecting content management, public websites, citizen services, document processing, and administrative operations.</p>
+        <div class="active-card__focus"><span>Current focus</span><ul><li>LGU content migration</li><li>Citizen-service architecture</li><li>OCR-enabled document flows</li></ul></div>
+        <div class="active-card__foot"><span>Private platform build</span><b>03</b></div>
+      </article>
+
+      <article class="active-card fade">
+        <div class="active-card__top"><span>HRTech · Talent Systems</span><em>Active development</em></div>
+        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/toplinehr.jpg" alt="ToplineHR public product landing interface" loading="lazy" /></figure>
+        <h4>ToplineHR</h4>
+        <p>A branded talent and workforce platform for assessment, employee onboarding, structured training, secure AI assistance, and operational visibility.</p>
+        <div class="active-card__focus"><span>Current focus</span><ul><li>Public journey alignment</li><li>Secure AI connections</li><li>Brand and platform parity</li></ul></div>
+        <div class="active-card__foot"><a href="https://topline.scalewithsystem.com/" target="_blank" rel="noopener">View live product ↗</a><b>04</b></div>
+      </article>
+    </div>
   </div>
 
   <p class="work__sub fade">Shipped products &amp; <span>apps</span></p>
   <div class="work__grid">
     <article class="card fade">
-      <div class="card__tags"><span>AI</span><span>HR</span><span>LMS</span><span>Gamification</span></div>
-      <h3>Elden HR System</h3>
-      <p>An AI-powered HR and workflow system with a built-in LMS, learning modules, progress tracking, and gamified engagement to lift participation and training outcomes.</p>
-      <div class="card__links"><a href="https://eldenhr-production-c29a.up.railway.app/" target="_blank" rel="noopener">Live ↗</a></div>
-    </article>
-    <article class="card fade">
+      <figure class="card__media"><img src="images/products/sb-ai-app.jpg" alt="SB AI App live interface" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
       <div class="card__tags"><span>Firebase</span><span>PWA</span><span>AI</span><span>Sold</span></div>
       <h3>SB AI App</h3>
       <p>A Firebase-based Progressive Web App with AI assistance and database functionality — built and successfully sold to a local agency.</p>
@@ -212,30 +282,35 @@
       <div class="card__links"><span class="priv">Private</span></div>
     </article>
     <article class="card fade">
+      <figure class="card__media"><img src="images/products/pdf-compressor.jpg" alt="PDF Compressor live tool interface" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
       <div class="card__tags"><span>AI</span><span>Tool</span><span>&lt;24h build</span></div>
       <h3>PDF Compressor</h3>
       <p>A lightweight tool built in under 24 hours that compresses PDF files efficiently using AI-assisted workflows.</p>
       <div class="card__links"><a href="https://web-production-baff4.up.railway.app/" target="_blank" rel="noopener">Live ↗</a></div>
     </article>
     <article class="card fade">
+      <figure class="card__media"><img src="images/products/soulsync.jpg" alt="SoulSync journaling and coaching app interface from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
       <div class="card__tags"><span>AI</span><span>Journaling</span><span>Coaching</span></div>
       <h3>SoulSync</h3>
       <p>An AI-powered journaling and coaching app that guides users through reflection, decision-making, and personal growth.</p>
       <div class="card__links"><a href="https://youtu.be/xE3WzgV7nis" target="_blank" rel="noopener">Demo ↗</a></div>
     </article>
     <article class="card fade">
+      <figure class="card__media"><img src="images/products/social-post-styler.jpg" alt="Social Media Post Styler live interface with a styled post preview" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
       <div class="card__tags"><span>Open Source</span><span>Content</span></div>
       <h3>Social Media Post Styler</h3>
       <p>An open-source tool that generates styled, ready-to-post social content quickly — streamlining content-creation workflows.</p>
       <div class="card__links"><a href="https://github.com/crosse712/social-media-post-styler" target="_blank" rel="noopener">GitHub ↗</a></div>
     </article>
     <article class="card fade">
+      <figure class="card__media card__media--phone"><img src="images/products/trackwise.jpg" alt="TrackWise expense dashboard from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
       <div class="card__tags"><span>App</span><span>Fintech</span></div>
       <h3>TrackWise</h3>
       <p>A simple, intuitive expense tracker focused on usability and real-time financial awareness.</p>
       <div class="card__links"><a href="https://youtube.com/shorts/RLsTx-RS1xk" target="_blank" rel="noopener">Demo ↗</a></div>
     </article>
-    <article class="card fade">
+    <article class="card card--wide-product fade">
+      <figure class="card__media card__media--phone"><img src="images/products/bloxxi-learn.jpg" alt="Bloxxi Learn educational game interface from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
       <div class="card__tags"><span>EdTech</span><span>Game</span><span>Kids</span></div>
       <h3>Bloxxi Learn</h3>
       <p>An educational game for kids that blends learning with interactive gameplay to boost engagement.</p>
@@ -267,18 +342,62 @@
       <div class="result fade"><span class="result__n">8+</span><span class="result__l">Industries: e-com, finance, education, real estate &amp; more</span></div>
     </div>
 
-    <div class="gallery" id="gallery">
-      <button class="shot fade" data-img="images/funnel-course-creator.jpg" data-cap="Course-creator launch funnel"><img src="images/funnel-course-creator.jpg" alt="Course creator funnel mockup" loading="lazy" /><span class="shot__cap">Course launch funnel</span></button>
-      <button class="shot fade" data-img="images/funnel-coaching-landing.jpg" data-cap="Coaching / course landing page"><img src="images/funnel-coaching-landing.jpg" alt="Coaching landing page mockup" loading="lazy" /><span class="shot__cap">Coaching landing page</span></button>
-      <button class="shot fade" data-img="images/funnel-sales-landing.jpg" data-cap="Sales funnel — landing &amp; offer"><img src="images/funnel-sales-landing.jpg" alt="Sales funnel mockup" loading="lazy" /><span class="shot__cap">Sales funnel</span></button>
-      <button class="shot fade" data-img="images/funnel-lms.jpg" data-cap="Course content &amp; learning management system"><img src="images/funnel-lms.jpg" alt="Course LMS mockup" loading="lazy" /><span class="shot__cap">Course content &amp; LMS</span></button>
-      <button class="shot fade" data-img="images/funnel-ecom-strategy.jpg" data-cap="E-commerce business strategy funnel"><img src="images/funnel-ecom-strategy.jpg" alt="E-commerce strategy funnel mockup" loading="lazy" /><span class="shot__cap">E-commerce strategy funnel</span></button>
-      <button class="shot fade" data-img="images/funnel-messenger.jpg" data-cap="Messenger follow-up automation system"><img src="images/funnel-messenger.jpg" alt="Messenger automation funnel mockup" loading="lazy" /><span class="shot__cap">Messenger automation</span></button>
-      <button class="shot fade" data-img="images/funnel-sfe.jpg" data-cap="SFE mentorship program funnel"><img src="images/funnel-sfe.jpg" alt="Mentorship program funnel mockup" loading="lazy" /><span class="shot__cap">Mentorship funnel</span></button>
-      <button class="shot fade" data-img="images/ecom-perfume.jpg" data-cap="Perfume e-commerce landing page"><img src="images/ecom-perfume.jpg" alt="Perfume e-commerce landing mockup" loading="lazy" /><span class="shot__cap">Perfume store landing</span></button>
-      <button class="shot fade" data-img="images/ecom-volcanic.jpg" data-cap="Volcanic Mud Body Wash — product funnel (9.9% CVR)"><img src="images/ecom-volcanic.jpg" alt="Body wash product funnel mockup" loading="lazy" /><span class="shot__cap">Product funnel · 9.9% CVR</span></button>
-      <button class="shot fade" data-img="images/ecom-order.jpg" data-cap="E-commerce order / checkout funnel"><img src="images/ecom-order.jpg" alt="E-commerce order funnel mockup" loading="lazy" /><span class="shot__cap">Order &amp; checkout funnel</span></button>
-      <button class="shot fade" data-img="images/ecom-promo.jpg" data-cap="Promo offer page — Buy 1 Take 1"><img src="images/ecom-promo.jpg" alt="Promo offer page mockup" loading="lazy" /><span class="shot__cap">Promo offer page</span></button>
+    <div class="gallery" id="gallery" role="region" aria-label="Selected funnel and commerce interface previews">
+      <button type="button" class="shot shot--wide fade" data-img="images/funnel-course-creator.jpg" data-cap="Good Diva Marketing — course-creator launch funnel" aria-label="Open full preview: Good Diva Marketing course launch funnel">
+        <span class="shot__number">01</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Launch funnel</em></span><img src="images/funnel-course-creator.jpg" alt="Good Diva Marketing TikTok course launch funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Course launch · Funnel design</small><strong>Good Diva Marketing</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot fade" data-img="images/funnel-coaching-landing.jpg" data-cap="Coaching offer — landing-page system" aria-label="Open full preview: coaching landing page">
+        <span class="shot__number">02</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Offer page</em></span><img src="images/funnel-coaching-landing.jpg" alt="Coaching offer landing page" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Coaching · Offer strategy</small><strong>High-ticket landing page</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot fade" data-img="images/funnel-sales-landing.jpg" data-cap="Good Diva Marketing — sales page and offer system" aria-label="Open full preview: Good Diva Marketing sales page">
+        <span class="shot__number">03</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Sales page</em></span><img src="images/funnel-sales-landing.jpg" alt="Good Diva Marketing long-form sales page" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Conversion design · Launch</small><strong>Sales page system</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot shot--wide fade" data-img="images/funnel-lms.jpg" data-cap="Content Generator Formula — course platform and learning experience" aria-label="Open full preview: learning management system">
+        <span class="shot__number">04</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Learning platform</em></span><img src="images/funnel-lms.jpg" alt="Content Generator Formula learning management system" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>EdTech · Product experience</small><strong>Course content &amp; LMS</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot fade" data-img="images/funnel-ecom-strategy.jpg" data-cap="E-commerce business strategy — acquisition funnel" aria-label="Open full preview: e-commerce strategy funnel">
+        <span class="shot__number">05</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Strategy funnel</em></span><img src="images/funnel-ecom-strategy.jpg" alt="E-commerce business strategy funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>E-commerce · Acquisition</small><strong>Strategy funnel</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot fade" data-img="images/funnel-messenger.jpg" data-cap="Messenger follow-up and lead-nurture automation" aria-label="Open full preview: messenger automation funnel">
+        <span class="shot__number">06</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Automation</em></span><img src="images/funnel-messenger.jpg" alt="Messenger follow-up automation funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Automation · Lead nurture</small><strong>Messenger journey</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot fade" data-img="images/funnel-sfe.jpg" data-cap="SFE mentorship — enrollment funnel" aria-label="Open full preview: SFE mentorship funnel">
+        <span class="shot__number">07</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Mentorship funnel</em></span><img src="images/funnel-sfe.jpg" alt="SFE mentorship enrollment funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Mentorship · Enrollment</small><strong>SFE program funnel</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot shot--wide fade" data-img="images/ecom-perfume.jpg" data-cap="Perfume collection — e-commerce landing experience" aria-label="Open full preview: perfume e-commerce landing page">
+        <span class="shot__number">08</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Storefront</em></span><img src="images/ecom-perfume.jpg" alt="Perfume e-commerce landing page" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Retail · Brand experience</small><strong>Perfume storefront</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot shot--portrait fade" data-img="images/ecom-volcanic.jpg" data-cap="Volcanic Mud Body Wash — product funnel, 9.9% conversion rate" aria-label="Open full preview: Volcanic Mud Body Wash product funnel">
+        <span class="shot__number">09</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Product funnel</em></span><img src="images/ecom-volcanic.jpg" alt="Volcanic Mud Body Wash product funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>E-commerce · 9.9% CVR</small><strong>Hero-product funnel</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot shot--portrait fade" data-img="images/ecom-order.jpg" data-cap="E-commerce order and checkout funnel" aria-label="Open full preview: e-commerce checkout funnel">
+        <span class="shot__number">10</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Checkout flow</em></span><img src="images/ecom-order.jpg" alt="E-commerce order and checkout funnel" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Commerce · Checkout UX</small><strong>Order funnel</strong></span><em>Open full canvas ↗</em></span>
+      </button>
+      <button type="button" class="shot shot--wide shot--portrait fade" data-img="images/ecom-promo.jpg" data-cap="Buy-one-take-one promotional offer page" aria-label="Open full preview: promotional offer page">
+        <span class="shot__number">11</span>
+        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Offer campaign</em></span><img src="images/ecom-promo.jpg" alt="Buy-one-take-one promotional offer page" loading="lazy" /></span>
+        <span class="shot__meta"><span><small>Campaign · Offer design</small><strong>Promotional landing page</strong></span><em>Open full canvas ↗</em></span>
+      </button>
     </div>
 
     <div class="builds__links fade">
@@ -300,7 +419,7 @@
   <p class="cases__intro fade">A few engagements where strategy, funnels, and automation turned into measurable revenue and growth &mdash; delivered through Scale With System.</p>
   <div class="cases__grid">
     <article class="case case--feature fade">
-      <div class="case__img"><img src="images/case-fatherandson.jpg" alt="Father and Son PH e-commerce website" loading="lazy" /></div>
+      <div class="case__img case__img--mockup"><img src="images/products/father-and-son.jpg" alt="Father and Son PH live e-commerce website" loading="lazy" /></div>
       <div class="case__body">
         <span class="case__cat">E-commerce · Conversion Optimization</span>
         <div class="case__metric"><span class="case__n">6%</span><span class="case__nlabel">conversion rate, up from the typical 1&ndash;4%</span></div>
@@ -312,7 +431,7 @@
     </article>
 
     <article class="case fade">
-      <div class="case__img"><img src="images/funnel-sales-landing.jpg" alt="Good Diva Marketing course sales page" loading="lazy" /></div>
+      <div class="case__img case__img--mockup"><img src="images/products/good-diva.jpg" alt="Good Diva Marketing live course sales page" loading="lazy" /></div>
       <div class="case__body">
         <span class="case__cat">Course Launch · Lead Generation</span>
         <div class="case__metric"><span class="case__n">₱475K</span><span class="case__nlabel">in batch sales</span></div>
@@ -323,7 +442,7 @@
     </article>
 
     <article class="case fade">
-      <div class="case__img"><img src="images/case-strategist.jpg" alt="School of Strategist course platform" loading="lazy" /></div>
+      <div class="case__img case__img--mockup"><img src="images/case-strategist.jpg" alt="School of Strategist course platform interface" loading="lazy" /></div>
       <div class="case__body">
         <span class="case__cat">Course · 7-Figure Launch</span>
         <div class="case__metric"><span class="case__n">₱1M</span><span class="case__nlabel">gross on first launch</span></div>
@@ -567,6 +686,50 @@
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<!-- portfolio concierge -->
+<section class="chat" id="portfolioChat" data-mode="lexi" aria-label="Portfolio chat">
+  <button class="chat__launcher" id="chatLauncher" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+    <span class="chat__launcher-pulse" aria-hidden="true"></span>
+    <span class="chat__launcher-mark" aria-hidden="true">K</span>
+    <span class="chat__launcher-copy"><strong>Chat with Kat</strong></span>
+  </button>
+
+  <div class="chat__panel" id="chatPanel" role="dialog" aria-label="Chat with Lexi, Kat's AI assistant" aria-hidden="true">
+    <header class="chat__head">
+      <span class="chat__avatar" id="chatAvatar" aria-hidden="true">L</span>
+      <span class="chat__identity"><strong id="chatName">Lexi</strong><small><i></i><span id="chatStatus">Kat&rsquo;s AI assistant</span></small></span>
+      <button class="chat__close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
+    </header>
+
+    <div class="chat__body" id="chatBody" aria-live="polite" aria-relevant="additions">
+      <div class="chat__message chat__message--assistant">
+        <span class="chat__message-name">Lexi · AI assistant</span>
+        <p>Hi! I&rsquo;m Lexi, Kat&rsquo;s AI intake assistant. I&rsquo;ll gather the essential details about your inquiry, then connect you with Kat Arbiz for the project conversation. What are you hoping to build or improve?</p>
+      </div>
+      <div class="chat__quick" id="chatQuick" aria-label="Suggested conversation starters">
+        <button type="button" data-chat-prompt="I want to build an AI-powered product.">Build an AI product</button>
+        <button type="button" data-chat-prompt="I need better systems and automation for my business.">Improve my systems</button>
+        <button type="button" data-chat-prompt="I am looking for team training or AI adoption support.">Train my team</button>
+      </div>
+    </div>
+
+    <div class="chat__handoff" id="chatHandoff" hidden>
+      <p><strong>Your inquiry is ready.</strong> Lexi has organized the essential details for Kat Arbiz.</p>
+      <div>
+        <button type="button" class="chat__handoff-primary" id="chatWithKat">Continue with Kat Arbiz</button>
+        <button type="button" class="chat__handoff-secondary" id="chatPersonalReply">Request a personal follow-up</button>
+      </div>
+    </div>
+
+    <form class="chat__form" id="chatForm">
+      <label class="sr-only" for="chatInput">Write a message</label>
+      <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Tell Lexi what you&rsquo;re working on…" required></textarea>
+      <button type="submit" id="chatSend" aria-label="Send message">&uarr;</button>
+    </form>
+    <p class="chat__disclosure" id="chatDisclosure">Lexi and Kat Arbiz are separate AI agents · Personal follow-up available.</p>
+  </div>
+</section>
 
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" aria-hidden="true">

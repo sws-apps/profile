@@ -1,0 +1,19 @@
+{
+  "name": "kathervera-chat-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "connect": "node scripts/connect-chatgpt.js",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@openai/codex": "^0.146.1",
+    "@openai/codex-sdk": "^0.146.1"
+  }
+}
