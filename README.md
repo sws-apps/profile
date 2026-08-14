@@ -4,7 +4,7 @@ Personal portfolio of Kat Hervera — AI Developer, Product Manager, Systems Arc
 
 Static site (HTML / CSS / vanilla JS), deployed via GitHub Pages.
 
-- **Live:** https://sws-apps.github.io/profile
+- **Live:** https://kathervera.com
 - **Edit content:** `index.html`
 - **Styles:** `styles.css`
 - **Behavior:** `script.js` (nav, scroll reveals, lightbox, and portfolio chat)

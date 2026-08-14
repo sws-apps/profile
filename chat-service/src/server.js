@@ -1,5 +1,4 @@
 import http from "node:http";
-import { createHmac } from "node:crypto";
 import { chatWithPortfolio } from "./chat.js";
 import { readConnection } from "./credential-store.js";
 
@@ -22,11 +21,6 @@ function clientAddress(request) {
   return String(Array.isArray(forwarded) ? forwarded[0] : forwarded || request.socket.remoteAddress || "unknown")
     .split(",")[0]
     .trim();
-}
-
-function safetyIdentifier(request) {
-  const salt = process.env.SAFETY_IDENTIFIER_SALT || "kathervera-local-development";
-  return createHmac("sha256", salt).update(clientAddress(request)).digest("hex");
 }
 
 function isRateLimited(request) {
@@ -85,14 +79,11 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (request.method === "GET" && request.url === "/health") {
-    const apiConnected = Boolean(process.env.OPENAI_API_KEY?.trim());
-    const localConnected =
-      process.env.NODE_ENV !== "production" &&
-      Boolean(await readConnection().catch(() => null));
+    const connected = Boolean(await readConnection().catch(() => null));
     sendJson(response, 200, {
       ok: true,
-      connected: apiConnected || localConnected,
-      provider: apiConnected ? "openai-api" : localConnected ? "chatgpt-local" : null,
+      connected,
+      provider: connected ? "chatgpt" : null,
     });
     return;
   }
@@ -105,15 +96,10 @@ const server = http.createServer(async (request, response) => {
     try {
       const payload = await readJson(request);
       const mode = payload.mode === "kat" ? "kat" : "lexi";
-      const result = await chatWithPortfolio(
-        payload.messages,
-        mode,
-        safetyIdentifier(request),
-      );
+      const result = await chatWithPortfolio(payload.messages, mode);
       sendJson(response, 200, result);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Chat is unavailable";
-      console.error("Portfolio chat request failed", error);
       const safe = /busy|not ready|visitor message|too large/i.test(message)
         ? message
         : "Kat's chat is temporarily unavailable. Please try again shortly.";
