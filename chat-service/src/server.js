@@ -1,6 +1,7 @@
 import http from "node:http";
 import { chatWithPortfolio } from "./chat.js";
 import { readConnection } from "./credential-store.js";
+import { PROFESSIONAL_DATA_VERSION } from "./professional-data.js";
 
 const PORT = Number(process.env.PORT || 8787);
 const BODY_LIMIT = 32 * 1024;
@@ -84,6 +85,7 @@ const server = http.createServer(async (request, response) => {
       ok: true,
       connected,
       provider: connected ? "chatgpt" : null,
+      professionalDataVersion: PROFESSIONAL_DATA_VERSION,
     });
     return;
   }

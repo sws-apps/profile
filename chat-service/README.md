@@ -31,3 +31,15 @@ The two agents have separate roles. Lexi gathers, filters, summarizes, and
 confirms a complete inquiry. Only then does the interface offer the handoff to
 the `Kat Arbiz` project-conversation agent. A personal follow-up is handled via
 Kat's real contact link; the service does not simulate human availability.
+
+## Professional knowledge
+
+Both agents use `src/professional-data.js` as their shared, versioned source of
+truth. Update that file when Kat adds a role, credential, training program,
+project, or verified result, then update `PROFESSIONAL_DATA_VERSION` to the date
+of the change. The `/health` response exposes that version so a deployed service
+can be checked without exposing the prompt or credentials.
+
+Prompt tests protect the distinction between verified employment, credentials,
+skills, target roles, and reported case-study outcomes. Run `npm test` before
+deploying a knowledge update.
