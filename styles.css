@@ -257,6 +257,7 @@ body::before{
   max-width:var(--maxw);margin:0 auto 18px;padding:0 clamp(20px,5vw,64px);
   display:grid;grid-template-columns:1fr 1fr;gap:18px;
 }
+.work__feature--single{grid-template-columns:1fr}
 .proj{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .proj--lg:hover{transform:translateY(-5px);box-shadow:0 24px 50px -24px rgba(22,19,13,.4)}
 .proj__copy{padding:30px 32px 32px}
@@ -371,19 +372,16 @@ body::before{
 .result{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper-2)}
 .result__n{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;line-height:1;color:var(--accent)}
 .result__l{display:block;margin-top:8px;font-size:.82rem;color:var(--ink-2);line-height:1.35}
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:32px;align-items:start}
-.shot{position:relative;grid-column:span 4;border:1px solid var(--line);border-radius:17px;background:var(--paper-2);cursor:pointer;padding:10px;text-align:left;color:var(--ink);font:inherit;transition:transform .45s var(--ease),border-color .35s,box-shadow .45s;overflow:hidden}
-.shot--wide{grid-column:span 8}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;align-items:stretch}
+.shot{position:relative;min-width:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:17px;background:var(--paper-2);cursor:pointer;padding:10px;text-align:left;color:var(--ink);font:inherit;transition:transform .45s var(--ease),border-color .35s,box-shadow .45s;overflow:hidden}
 .shot__number{position:absolute;z-index:4;top:20px;right:20px;min-width:30px;height:30px;padding:0 7px;border-radius:100px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);font-family:var(--mono);font-size:.56rem;color:var(--ink-3);box-shadow:0 8px 18px -12px rgba(22,19,13,.5)}
-.shot__frame{position:relative;display:block;height:292px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(22,19,13,.18)}
-.shot--wide .shot__frame{height:390px}
-.shot--portrait .shot__frame{height:390px}
+.shot__frame{position:relative;display:block;width:100%;height:auto;aspect-ratio:1.62;border-radius:10px;overflow:hidden;background:#fff;border:1px solid rgba(22,19,13,.18)}
 .shot__chrome{height:27px;padding:0 9px;display:flex;align-items:center;gap:5px;background:var(--ink);border-bottom:1px solid rgba(239,233,221,.12)}
 .shot__chrome i{width:6px;height:6px;border-radius:50%;background:rgba(239,233,221,.34)}
 .shot__chrome i:first-child{background:var(--accent)}
 .shot__chrome em{font-family:var(--mono);font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:rgba(239,233,221,.5);margin-left:auto}
 .shot__frame img{width:100%;height:calc(100% - 27px);object-fit:cover;object-position:center top;transition:transform .7s var(--ease),filter .5s var(--ease)}
-.shot__meta{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:14px 7px 7px}
+.shot__meta{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;min-height:68px;padding:14px 7px 7px}
 .shot__meta>span{display:flex;flex-direction:column;min-width:0}
 .shot__meta small{font-family:var(--mono);font-size:.55rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .shot__meta strong{font-family:var(--display);font-size:1rem;line-height:1.15;letter-spacing:-.015em}
@@ -601,9 +599,7 @@ body::before{
   .certs__grid{grid-template-columns:repeat(4,1fr)}
   .builds__head{grid-template-columns:1fr;gap:14px}
   .results{grid-template-columns:repeat(2,1fr)}
-  .gallery{grid-template-columns:repeat(6,1fr)}
-  .shot{grid-column:span 3}
-  .shot--wide{grid-column:span 6}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tm__top{grid-template-columns:1fr;gap:18px}
   .wall{columns:2}
   .refs__grid{grid-template-columns:1fr}
@@ -641,8 +637,7 @@ body::before{
   .card--wide-product{display:flex;grid-column:1;gap:0}
   .card--wide-product .card__media{height:210px;margin:-7px -7px 22px}
   .gallery{grid-template-columns:1fr;gap:14px}
-  .shot,.shot--wide{grid-column:1}
-  .shot__frame,.shot--wide .shot__frame,.shot--portrait .shot__frame{height:290px}
+  .shot__frame{aspect-ratio:1.55}
   .shot__meta{align-items:flex-start}
   .shot__meta>em{display:none}
   .wall{columns:1}
