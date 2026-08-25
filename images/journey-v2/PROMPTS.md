@@ -65,12 +65,16 @@ many future builder stories.
 
 ## Hero — Synthesis
 
-Create an identity-preserving vertical editorial portrait of Kat in a coral blazer
-against a near-black navy technical grid. Frame her confidently from head to below
-the knees. Place three or four staggered translucent rectangular glass planes
-behind her and one angular coral red thread entering low, passing behind her, and
-exiting toward the upper right at a small mint square. No rings, arcs, or orbital
-objects. Premium, human, systems-minded, civic, and professional. No text or logo.
+Create an ultra-photorealistic, identity-preserving vertical editorial portrait of
+Kat using the supplied professional appearance references: polished expression,
+softly waved longer auburn-brown hair, and a confident approachable presence. Dress
+her in a tailored coral blazer over a black top and frame her from head to below the
+knees with naturally crossed arms. Use full-frame commercial photography with
+natural skin pores, individually resolved hair, crisp eyes, anatomically correct
+hands, and visible fabric weave—never painterly, pixelated, waxy, or over-smoothed.
+Place her against a near-black navy technical grid with three staggered translucent
+rectangular glass planes and one angular coral red thread ending at a small mint
+square. No copied ad text, logos, promotional graphics, rings, or orbital objects.
 
 ## Social card
 
