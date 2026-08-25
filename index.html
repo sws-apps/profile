@@ -1,801 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kat Hervera — AI Developer, Product Manager & Systems Architect</title>
-<meta name="description" content="Kat Hervera builds AI-powered products, scalable systems, and future-ready teams. AI Developer, Product Manager, Systems Architect, and Licensed Educator / Trainer. Founder of Scale With System." />
-<meta name="author" content="Kat Hervera" />
-<meta name="kat-chat-api" content="https://chat-production-163a.up.railway.app" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kat Hervera — Building systems that move people forward</title>
+  <meta name="description" content="Kat Hervera is an AI developer, product leader, systems architect, and licensed educator building meaningful products, capable teams, and wider access to technology." />
+  <meta name="author" content="Kat Hervera" />
+  <meta name="theme-color" content="#080c12" />
+  <meta name="kat-chat-api" content="https://chat-production-163a.up.railway.app" />
 
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Kat Hervera — AI Developer, Product Manager & Systems Architect" />
-<meta property="og:description" content="Building AI-powered products, scalable systems, and future-ready teams. From idea → product → deployment → adoption." />
-<meta property="og:image" content="images/kat-brand.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kat Hervera — Builder, educator, community catalyst" />
+  <meta property="og:description" content="A journey across AI, product, systems, education, and community impact." />
+  <meta property="og:image" content="https://kathervera.com/images/og-journey.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kat Hervera — Builder, educator, community catalyst" />
+  <meta name="twitter:description" content="A journey across AI, product, systems, education, and community impact." />
+  <meta name="twitter:image" content="https://kathervera.com/images/og-journey.png" />
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2316130d'/><text x='50' y='68' font-family='Georgia,serif' font-size='58' font-weight='700' fill='%23e5421e' text-anchor='middle'>K</text></svg>" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-<link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='50' width='100' height='100' fill='%23080c12'/><text x='50' y='63' font-family='Arial,sans-serif' font-size='35' font-weight='700' fill='%23ff5a36' text-anchor='middle'>KH</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="journey.css" />
 </head>
-<body>
+<body data-theme="orbit">
+  <a class="skip-link" href="#main">Skip to the story</a>
+  <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
 
-<!-- ░░░ NAV ░░░ -->
-<header class="nav" id="nav">
-  <a href="#top" class="nav__logo" aria-label="Kat Hervera — home">
-    <span class="nav__mark">KH</span>
-  </a>
-  <nav class="nav__links" aria-label="Primary">
-    <a href="#work">Work</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#leadership">Leadership</a>
-    <a href="#testimonials">Reviews</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact" class="nav__cta">Let&rsquo;s connect</a>
-  </nav>
-  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span>
-  </button>
-</header>
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Kat Hervera — home">
+      <span class="nav__mark">KH</span>
+      <span class="nav__wordmark"><b>Kat Hervera</b><small>Portfolio / 2026</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary navigation">
+      <a href="#experience">Journey</a>
+      <a href="#work">Selected work</a>
+      <a href="#advocacy">Advocacy</a>
+      <a href="#proof">Proof</a>
+      <a href="#contact" class="nav__cta">Work with Kat <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  </header>
 
-<!-- ░░░ HERO ░░░ -->
-<section class="hero" id="top">
-  <div class="hero__grid-lines" aria-hidden="true"></div>
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="hero__inner">
-    <div class="hero__content">
-      <p class="eyebrow eyebrow--light reveal" data-d="1">
-        <span class="eyebrow__dot"></span><span class="eyebrow__txt">AI Developer · Product · Systems · Education</span>
-      </p>
-      <h1 class="hero__name reveal" data-d="2"><span class="hero__n1">Kat</span><span class="hero__n2">Hervera</span></h1>
-      <p class="hero__roles reveal" data-d="3">
-        AI Developer <i>/</i> Product Manager <i>/</i> Systems Architect <i>/</i> Licensed Educator / Trainer
-      </p>
-      <p class="hero__tag reveal" data-d="4">
-        Building AI-powered products, scalable systems, and future-ready teams.
-        <span class="hero__flow">From idea <em>→</em> product <em>→</em> deployment <em>→</em> adoption.</span>
-      </p>
-      <div class="hero__actions reveal" data-d="5">
-        <a href="#work" class="btn btn--accent">View Work</a>
-        <a href="resume.html" class="btn btn--ghost-light">View Résumé ↗</a>
-        <a href="#contact" class="btn btn--ghost-light">Let&rsquo;s Connect</a>
-        <a href="https://www.linkedin.com/in/kathervera/" target="_blank" rel="noopener" class="btn btn--text-light">LinkedIn ↗</a>
-      </div>
-    </div>
-    <div class="hero__portrait reveal" data-d="3">
-      <div class="hero__portrait-shape" aria-hidden="true"></div>
-      <img src="images/kat-hero.png" alt="Portrait of Kat Hervera" width="1020" height="1700" />
-      <span class="hero__badge">AI Developer · Team Trainer · Consultant</span>
-    </div>
-  </div>
+  <main id="main">
+    <section class="hero journey-hero" id="top" aria-labelledby="hero-title">
+      <div class="journey-hero__noise" aria-hidden="true"></div>
+      <div class="journey-hero__grid" aria-hidden="true"></div>
+      <div class="journey-hero__aurora journey-hero__aurora--one" aria-hidden="true"></div>
+      <div class="journey-hero__aurora journey-hero__aurora--two" aria-hidden="true"></div>
 
-  <!-- marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Claude Code</span><span class="dot">●</span><span>Multi-Agent Systems</span><span class="dot">●</span><span>RAG</span><span class="dot">●</span><span>Product Management</span><span class="dot">●</span><span>Systems Architecture</span><span class="dot">●</span><span>SaaS</span><span class="dot">●</span><span>Workflow Automation</span><span class="dot">●</span><span>LangGraph</span><span class="dot">●</span><span>Next.js</span><span class="dot">●</span><span>Supabase</span><span class="dot">●</span><span>Teaching &amp; Mentorship</span><span class="dot">●</span>
-      <span>Claude Code</span><span class="dot">●</span><span>Multi-Agent Systems</span><span class="dot">●</span><span>RAG</span><span class="dot">●</span><span>Product Management</span><span class="dot">●</span><span>Systems Architecture</span><span class="dot">●</span><span>SaaS</span><span class="dot">●</span><span>Workflow Automation</span><span class="dot">●</span><span>LangGraph</span><span class="dot">●</span><span>Next.js</span><span class="dot">●</span><span>Supabase</span><span class="dot">●</span><span>Teaching &amp; Mentorship</span><span class="dot">●</span>
-    </div>
-  </div>
-</section>
-
-<!-- ░░░ STATS ░░░ -->
-<section class="stats">
-  <div class="stats__inner">
-    <div class="stat fade"><span class="stat__num">10<i>+</i></span><span class="stat__label">Years in technology</span></div>
-    <div class="stat fade"><span class="stat__num">100<i>+</i></span><span class="stat__label">Systems, sites &amp; products delivered</span></div>
-    <div class="stat fade"><span class="stat__num">8<i>+</i></span><span class="stat__label">Industries served</span></div>
-    <div class="stat fade"><span class="stat__num">500<i>+</i></span><span class="stat__label">Team members mentored, trained &amp; managed</span></div>
-    <div class="stat stat--word fade"><span class="stat__num stat__num--sm">1M</span><span class="stat__label">Filipino app-founder stories — the mission</span></div>
-  </div>
-</section>
-
-<!-- ░░░ ABOUT ░░░ -->
-<section class="about" id="about">
-  <div class="section-head fade">
-    <span class="section-num">01</span>
-    <span class="section-kicker">About</span>
-  </div>
-  <div class="about__inner">
-    <div class="about__lead">
-      <h2 class="about__hi fade">Hi, I&rsquo;m <span class="ink-accent">Kat.</span><br><span class="about__hi-sub">I build products, systems, and teams.</span></h2>
-      <div class="about__portrait fade">
-        <img src="images/kat-headshot.jpg" alt="Kat Hervera" loading="lazy" />
-        <span class="about__portrait-tag">System-centered, not tool-centered</span>
-      </div>
-    </div>
-    <div class="about__body">
-      <p class="fade">My career started in web development, evolved into product management and operations leadership, and today focuses on AI-powered applications, agentic systems, workflow automation, and software development.</p>
-      <p class="fade">I work at the intersection of <strong>technology, business, and education</strong>. Beyond building products, I train teams, develop SOPs, mentor aspiring developers, and help organizations create scalable systems that keep working long after implementation.</p>
-      <figure class="pullquote fade">
-        <blockquote>&ldquo;The real bottleneck in digital transformation is not coding. It is <em>product clarity.</em>&rdquo;</blockquote>
-      </figure>
-      <p class="about__note fade">Developers can code. AI can generate code. But sustainable systems require clarity, structure, and execution discipline.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ░░░ EXPERTISE ░░░ -->
-<section class="expertise" id="expertise">
-  <div class="section-head section-head--light fade">
-    <span class="section-num">02</span>
-    <span class="section-kicker">Expertise</span>
-  </div>
-  <h2 class="expertise__title fade">A full-stack operator across <span class="ink-accent">AI, product, and growth.</span></h2>
-  <div class="expertise__grid">
-    <article class="dom fade">
-      <h3 class="dom__title">AI &amp; Agentic Systems</h3>
-      <div class="chips">
-        <span>Claude Code</span><span>Claude Agents</span><span>Gemini</span><span>Grok</span><span>Codex</span><span>Ollama</span><span>OpenCode</span><span>OpenClaw</span><span>Computer-Using Agents</span><span>Multi-Agent Systems</span><span>RAG</span><span>LangChain</span><span>LangGraph</span>
-      </div>
-    </article>
-    <article class="dom fade">
-      <h3 class="dom__title">Product &amp; Systems</h3>
-      <div class="chips">
-        <span>Product Management</span><span>PRD Development</span><span>Systems Architecture</span><span>SaaS Development</span><span>Workflow Design</span><span>Process Optimization</span><span>Team Development</span>
-      </div>
-    </article>
-    <article class="dom fade">
-      <h3 class="dom__title">Development</h3>
-      <div class="chips">
-        <span>Python</span><span>Java</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Firebase</span><span>Supabase</span><span>REST APIs</span><span>Full-Stack Apps</span>
-      </div>
-    </article>
-    <article class="dom fade">
-      <h3 class="dom__title">Cloud &amp; Infrastructure</h3>
-      <div class="chips">
-        <span>AWS</span><span>Google Cloud</span><span>Railway</span><span>Vercel</span><span>Render</span><span>Docker</span><span>Cloudflare</span>
-      </div>
-    </article>
-    <article class="dom dom--wide fade">
-      <h3 class="dom__title">Marketing &amp; Automation</h3>
-      <div class="chips">
-        <span>GoHighLevel</span><span>HubSpot</span><span>n8n</span><span>Zapier</span><span>Make</span><span>Brevo</span><span>CRM Architecture</span><span>Funnel Development</span><span>Lead Nurturing</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ░░░ WORK ░░░ -->
-<section class="work" id="work">
-  <div class="section-head fade">
-    <span class="section-num">03</span>
-    <span class="section-kicker">Selected Work</span>
-  </div>
-  <h2 class="work__title fade">From research and PRDs to shipped, <span class="ink-accent">scalable systems.</span></h2>
-
-  <div class="work__feature work__feature--single">
-    <article class="proj proj--lg fade">
-      <div class="proj__visual proj__visual--product">
-        <figure class="project-preview">
-          <span class="project-preview__browser">
-            <span class="project-preview__bar" aria-hidden="true"><i></i><i></i><i></i><em>Live local product</em></span>
-            <img src="images/products/caputi-studio.jpg" alt="Caputi Studio product landing interface running from its local project" loading="lazy" />
-          </span>
-          <span class="project-preview__crop" aria-hidden="true"><img src="images/products/caputi-studio.jpg" alt="" loading="lazy" /></span>
-          <figcaption>Captured from the working product</figcaption>
-        </figure>
-        <span class="proj__index">01 / Product</span>
-      </div>
-      <div class="proj__copy">
-        <div class="proj__meta"><span class="proj__tag">Product</span><span class="proj__tag">AI</span><span class="proj__tag">Web App</span></div>
-        <h3 class="proj__name">Caputi Studio</h3>
-        <p class="proj__desc">A local-first screen recorder built on SvelteKit + TypeScript + Tailwind v4. Captures screen, camera, mic and system audio, streams to disk via OPFS (never buffering full video in RAM), and detects browser/OS capabilities for cross-platform reliability. Roadmap layers in Whisper transcripts, AI summaries, a Mediabunny editor with cinematic auto-zoom, and auto-generated SOPs.</p>
-        <ul class="proj__stack">
-          <li>SvelteKit · TS · Tailwind v4</li>
-          <li>getDisplayMedia / getUserMedia</li>
-          <li>OPFS streaming writer</li>
-          <li>Groq Whisper · Gemini (roadmap)</li>
-        </ul>
-      </div>
-    </article>
-  </div>
-
-  <div class="active-projects">
-    <div class="active-projects__head fade">
-      <div>
-        <span class="active-projects__eyebrow"><i></i> Currently building</span>
-        <h3>Active products, <span class="ink-accent">in motion.</span></h3>
-      </div>
-      <p>Selected platforms currently being designed, developed, and refined across AI coaching, people operations, public service, and workforce learning.</p>
-    </div>
-
-    <div class="active-projects__grid">
-      <article class="active-card fade">
-        <div class="active-card__top"><span>AI · Sales Intelligence</span><em>Active development</em></div>
-        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/sales-coach-ai.jpg" alt="Sales Coach AI live coaching dashboard" loading="lazy" /></figure>
-        <h4>Sales Coach AI</h4>
-        <p>A real-time coaching platform for sales teams, combining call intelligence, adaptive conversation frameworks, role-play practice, and contextual guidance during live customer conversations.</p>
-        <div class="active-card__focus"><span>Current focus</span><ul><li>Adaptive sales-call framework</li><li>Live coaching cues</li><li>Workflow-level AI routing</li></ul></div>
-        <div class="active-card__foot"><a href="https://web-production-c8648.up.railway.app/" target="_blank" rel="noopener">View live product ↗</a><b>01</b></div>
-      </article>
-
-      <article class="active-card fade">
-        <div class="active-card__top"><span>AI · HR · Learning</span><em>Active development</em></div>
-        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/eldenhr.jpg" alt="EldenHR public product landing interface" loading="lazy" /></figure>
-        <h4>EldenHR</h4>
-        <p>An AI-powered people platform spanning talent assessment, hiring workflows, onboarding, learning paths, training engagement, and workforce administration.</p>
-        <div class="active-card__focus"><span>Current focus</span><ul><li>Intern hiring workflows</li><li>Evidence-based training</li><li>Learning experience design</li></ul></div>
-        <div class="active-card__foot"><a href="https://web-production-49278.up.railway.app/" target="_blank" rel="noopener">View live product ↗</a><b>02</b></div>
-      </article>
-
-      <article class="active-card fade">
-        <div class="active-card__top"><span>GovTech · Multi-tenant</span><em>Platform build</em></div>
-        <figure class="active-card__media"><span class="active-card__chrome" aria-hidden="true"><i></i><i></i><i></i><em>Local product</em></span><img src="images/products/govph-ai.jpg" alt="GovPH-AI local government platform landing interface" loading="lazy" /></figure>
-        <h4>GovPH-AI</h4>
-        <p>A multi-tenant digital platform for Philippine local governments, connecting content management, public websites, citizen services, document processing, and administrative operations.</p>
-        <div class="active-card__focus"><span>Current focus</span><ul><li>LGU content migration</li><li>Citizen-service architecture</li><li>OCR-enabled document flows</li></ul></div>
-        <div class="active-card__foot"><span>Private platform build</span><b>03</b></div>
-      </article>
-
-    </div>
-  </div>
-
-  <p class="work__sub fade">Shipped products &amp; <span>apps</span></p>
-  <div class="work__grid">
-    <article class="card fade">
-      <figure class="card__media"><img src="images/products/sb-ai-app.jpg" alt="SB AI App live interface" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
-      <div class="card__tags"><span>Firebase</span><span>PWA</span><span>AI</span><span>Sold</span></div>
-      <h3>SB AI App</h3>
-      <p>A Firebase-based Progressive Web App with AI assistance and database functionality — built and successfully sold to a local agency.</p>
-      <div class="card__links"><a href="https://sbalabat.gov-ph.net/" target="_blank" rel="noopener">Live ↗</a><a href="https://youtu.be/UyXnNouSIHc" target="_blank" rel="noopener">Demo ↗</a></div>
-    </article>
-    <article class="card fade">
-      <div class="card__tags"><span>Automation</span><span>Google API</span></div>
-      <h3>Google Sheets Automation</h3>
-      <p>Automates Google Sheet processing, duplication, and permission handling — cutting manual work and improving operational efficiency. Used by a US-based ERC company.</p>
-      <div class="card__links"><span class="priv">Private</span></div>
-    </article>
-    <article class="card fade">
-      <figure class="card__media"><img src="images/products/pdf-compressor.jpg" alt="PDF Compressor live tool interface" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
-      <div class="card__tags"><span>AI</span><span>Tool</span><span>&lt;24h build</span></div>
-      <h3>PDF Compressor</h3>
-      <p>A lightweight tool built in under 24 hours that compresses PDF files efficiently using AI-assisted workflows.</p>
-      <div class="card__links"><a href="https://web-production-baff4.up.railway.app/" target="_blank" rel="noopener">Live ↗</a></div>
-    </article>
-    <article class="card fade">
-      <figure class="card__media"><img src="images/products/soulsync.jpg" alt="SoulSync journaling and coaching app interface from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
-      <div class="card__tags"><span>AI</span><span>Journaling</span><span>Coaching</span></div>
-      <h3>SoulSync</h3>
-      <p>An AI-powered journaling and coaching app that guides users through reflection, decision-making, and personal growth.</p>
-      <div class="card__links"><a href="https://youtu.be/xE3WzgV7nis" target="_blank" rel="noopener">Demo ↗</a></div>
-    </article>
-    <article class="card fade">
-      <figure class="card__media"><img src="images/products/social-post-styler.jpg" alt="Social Media Post Styler live interface with a styled post preview" loading="lazy" /><figcaption>Live product capture</figcaption></figure>
-      <div class="card__tags"><span>Open Source</span><span>Content</span></div>
-      <h3>Social Media Post Styler</h3>
-      <p>An open-source tool that generates styled, ready-to-post social content quickly — streamlining content-creation workflows.</p>
-      <div class="card__links"><a href="https://github.com/crosse712/social-media-post-styler" target="_blank" rel="noopener">GitHub ↗</a></div>
-    </article>
-    <article class="card fade">
-      <figure class="card__media card__media--phone"><img src="images/products/trackwise.jpg" alt="TrackWise expense dashboard from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
-      <div class="card__tags"><span>App</span><span>Fintech</span></div>
-      <h3>TrackWise</h3>
-      <p>A simple, intuitive expense tracker focused on usability and real-time financial awareness.</p>
-      <div class="card__links"><a href="https://youtube.com/shorts/RLsTx-RS1xk" target="_blank" rel="noopener">Demo ↗</a></div>
-    </article>
-    <article class="card card--wide-product fade">
-      <figure class="card__media card__media--phone"><img src="images/products/bloxxi-learn.jpg" alt="Bloxxi Learn educational game interface from its product demo" loading="lazy" /><figcaption>Product demo capture</figcaption></figure>
-      <div class="card__tags"><span>EdTech</span><span>Game</span><span>Kids</span></div>
-      <h3>Bloxxi Learn</h3>
-      <p>An educational game for kids that blends learning with interactive gameplay to boost engagement.</p>
-      <div class="card__links"><a href="https://youtube.com/shorts/65UsDpexmm8" target="_blank" rel="noopener">Demo ↗</a></div>
-    </article>
-  </div>
-
-  <p class="work__sub fade">Ventures &amp; <span>community</span></p>
-  <div class="work__grid">
-    <article class="card fade"><h3>Scale With System</h3><p>CRM, automation, operations, and growth systems for service businesses and digital companies.</p><div class="card__links"><a href="https://www.scalewithsystem.com/" target="_blank" rel="noopener">Website ↗</a></div></article>
-    <article class="card fade"><h3>AI App Creation PH</h3><p>A mission-driven initiative helping aspiring Filipino founders build AI-powered products and applications.</p></article>
-    <article class="card fade"><h3>Vibe Coding PH</h3><p>A community focused on modern AI-assisted software development and practical AI literacy.</p><div class="card__links"><a href="https://vibe-coding-training-funnel-196350447232.us-west1.run.app" target="_blank" rel="noopener">Join ↗</a></div></article>
-  </div>
-
-  <!-- funnels / websites / e-commerce gallery -->
-  <div class="builds">
-    <div class="builds__head fade">
-      <div>
-        <span class="builds__kicker">Funnels · Websites · E-commerce</span>
-        <h3 class="builds__title">Conversion-built funnels &amp; <span class="ink-accent">stores that sell.</span></h3>
-      </div>
-      <p class="builds__intro">A selection of landing pages, sales funnels, course platforms, and e-commerce stores built &amp; optimized through Scale With System.</p>
-    </div>
-
-    <div class="results">
-      <div class="result fade"><span class="result__n">6%</span><span class="result__l">E-commerce conversion rate (vs. the typical 1&ndash;4%)</span></div>
-      <div class="result fade"><span class="result__n">₱1M+</span><span class="result__l">Gross on first launches (course &amp; mentorship funnels)</span></div>
-      <div class="result fade"><span class="result__n">75%</span><span class="result__l">Opt-in rate on a lead-gen campaign</span></div>
-      <div class="result fade"><span class="result__n">8+</span><span class="result__l">Industries: e-com, finance, education, real estate &amp; more</span></div>
-    </div>
-
-    <div class="gallery" id="gallery" role="region" aria-label="Selected funnel and commerce interface previews">
-      <button type="button" class="shot fade" data-img="images/funnel-course-creator.jpg" data-cap="Good Diva Marketing — course-creator launch funnel" aria-label="Open full preview: Good Diva Marketing course launch funnel">
-        <span class="shot__number">01</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Launch funnel</em></span><img src="images/funnel-course-creator.jpg" alt="Good Diva Marketing TikTok course launch funnel" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Course launch · Funnel design</small><strong>Good Diva Marketing</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-coaching-landing.jpg" data-cap="Coaching offer — landing-page system" aria-label="Open full preview: coaching landing page">
-        <span class="shot__number">02</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Offer page</em></span><img src="images/funnel-coaching-landing.jpg" alt="Coaching offer landing page" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Coaching · Offer strategy</small><strong>High-ticket landing page</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-sales-landing.jpg" data-cap="Good Diva Marketing — sales page and offer system" aria-label="Open full preview: Good Diva Marketing sales page">
-        <span class="shot__number">03</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Sales page</em></span><img src="images/funnel-sales-landing.jpg" alt="Good Diva Marketing long-form sales page" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Conversion design · Launch</small><strong>Sales page system</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-lms.jpg" data-cap="Content Generator Formula — course platform and learning experience" aria-label="Open full preview: learning management system">
-        <span class="shot__number">04</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Learning platform</em></span><img src="images/funnel-lms.jpg" alt="Content Generator Formula learning management system" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>EdTech · Product experience</small><strong>Course content &amp; LMS</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-ecom-strategy.jpg" data-cap="E-commerce business strategy — acquisition funnel" aria-label="Open full preview: e-commerce strategy funnel">
-        <span class="shot__number">05</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Strategy funnel</em></span><img src="images/funnel-ecom-strategy.jpg" alt="E-commerce business strategy funnel" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>E-commerce · Acquisition</small><strong>Strategy funnel</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-messenger.jpg" data-cap="Messenger follow-up and lead-nurture automation" aria-label="Open full preview: messenger automation funnel">
-        <span class="shot__number">06</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Automation</em></span><img src="images/funnel-messenger.jpg" alt="Messenger follow-up automation funnel" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Automation · Lead nurture</small><strong>Messenger journey</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/funnel-sfe.jpg" data-cap="SFE mentorship — enrollment funnel" aria-label="Open full preview: SFE mentorship funnel">
-        <span class="shot__number">07</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Mentorship funnel</em></span><img src="images/funnel-sfe.jpg" alt="SFE mentorship enrollment funnel" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Mentorship · Enrollment</small><strong>SFE program funnel</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-      <button type="button" class="shot fade" data-img="images/ecom-perfume.jpg" data-cap="Perfume collection — e-commerce landing experience" aria-label="Open full preview: perfume e-commerce landing page">
-        <span class="shot__number">08</span>
-        <span class="shot__frame"><span class="shot__chrome"><i></i><i></i><i></i><em>Storefront</em></span><img src="images/ecom-perfume.jpg" alt="Perfume e-commerce landing page" loading="lazy" /></span>
-        <span class="shot__meta"><span><small>Retail · Brand experience</small><strong>Perfume storefront</strong></span><em>Open full canvas ↗</em></span>
-      </button>
-    </div>
-
-    <div class="builds__links fade">
-      <a href="https://www.scalewithsystem.com/" target="_blank" rel="noopener">Scale With System ↗</a>
-      <a href="https://www.canva.com/design/DAE7VZte49g/lyiUzVQ905soV4OjUT6AuA/view" target="_blank" rel="noopener">Portfolio deck ↗</a>
-      <a href="https://docs.google.com/document/d/e/2PACX-1vQW3ix9sXE8wpObXnG3AZwPtYhsSovtrDiQMvTArGN2k63S3e3jsA21xiR-siprgXz6XU-pN5X7uCnY/pub" target="_blank" rel="noopener">Funnel case studies ↗</a>
-      <a href="https://docs.google.com/document/d/e/2PACX-1vSsZ1U4NBDR9JxSqgGBcJhs41_9-f-d9rNC0keFym7pWy5XeYGR30jRCgBoTFit55oBIhb3EynjrznA/pub" target="_blank" rel="noopener">E-commerce case studies ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- ░░░ CASE STUDIES ░░░ -->
-<section class="cases" id="case-studies">
-  <div class="section-head fade">
-    <span class="section-num">04</span>
-    <span class="section-kicker">Case Studies</span>
-  </div>
-  <h2 class="cases__title fade">Systems that moved <span class="ink-accent">the numbers.</span></h2>
-  <p class="cases__intro fade">A few engagements where strategy, funnels, and automation turned into measurable revenue and growth &mdash; delivered through Scale With System.</p>
-  <div class="cases__grid">
-    <article class="case case--feature fade">
-      <div class="case__img case__img--mockup"><img src="images/products/debt-aid.jpg" alt="Debt Aid Consulting International homepage" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">Conversion Optimization</span>
-        <div class="case__metric"><span class="case__n">30&ndash;60%</span><span class="case__nlabel">opt-in rate, up from 2%</span></div>
-        <h3 class="case__name">Debt Aid Consulting International</h3>
-        <p class="case__text">Redesigned the lead-generation journey and conversion pages to turn more qualified traffic into inquiries. HubSpot and Google Analytics data showed the opt-in rate increasing from a 2% baseline to 30&ndash;60% after implementation.</p>
-        <div class="case__stats"><span>2% baseline</span><span>30&ndash;60% opt-in rate</span><span>HubSpot</span><span>Google Analytics</span></div>
-        <a class="case__link" href="https://debtaidconsulting.com" target="_blank" rel="noopener">Visit debtaidconsulting.com ↗</a>
-      </div>
-    </article>
-
-    <article class="case case--feature fade">
-      <div class="case__img case__img--mockup"><img src="images/products/father-and-son.jpg" alt="Father and Son PH live e-commerce website" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">E-commerce · Conversion Optimization</span>
-        <div class="case__metric"><span class="case__n">6%</span><span class="case__nlabel">conversion rate, up from the typical 1&ndash;4%</span></div>
-        <h3 class="case__name">Father and Son PH</h3>
-        <p class="case__text">Most online stores convert at just 1&ndash;4%. By rebuilding product funnels, sharpening offers, and split-testing video sales pages across the catalog, conversion climbed to a consistent 6% &mdash; and higher on hero products. The brand is now trusted by 40,000+ customers.</p>
-        <div class="case__stats"><span>Volcanic Mud Body Wash · 9.9%</span><span>Lumbar Pad · 8.8%</span><span>Red Sutra Ring · 7.1%</span><span>Shinjiru Lava · 6.5&ndash;9%</span></div>
-        <a class="case__link" href="https://fatherandson.ph" target="_blank" rel="noopener">Visit fatherandson.ph ↗</a>
-      </div>
-    </article>
-
-    <article class="case fade">
-      <div class="case__img case__img--mockup"><img src="images/products/good-diva.jpg" alt="Good Diva Marketing live course sales page" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">Course Launch · Lead Generation</span>
-        <div class="case__metric"><span class="case__n">₱475K</span><span class="case__nlabel">in batch sales</span></div>
-        <h3 class="case__name">Good Diva Marketing</h3>
-        <p class="case__text">Built opt-in and sales funnels with lead-nurture automation for course launches. Batch 1 drove 845 opt-ins and ₱475,000 in sales; Batch 2 lifted the opt-in rate to 75%.</p>
-        <div class="case__stats"><span>845 opt-ins</span><span>75% opt-in (B2)</span><span>2.6K page views</span><span>239 leads / week</span></div>
-      </div>
-    </article>
-
-    <article class="case fade">
-      <div class="case__img case__img--mockup"><img src="images/case-strategist.jpg" alt="School of Strategist course platform interface" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">Course · 7-Figure Launch</span>
-        <div class="case__metric"><span class="case__n">₱1M</span><span class="case__nlabel">gross on first launch</span></div>
-        <h3 class="case__name">School of Strategist</h3>
-        <p class="case__text">Architected the funnel, automations, and launch systems for Walter Rogon&rsquo;s Content Generator Formula &mdash; grossing ₱1,000,000 (7 figures) on the very first launch.</p>
-        <div class="case__stats"><span>Funnel architecture</span><span>Launch systems</span><span>Automation</span></div>
-      </div>
-    </article>
-
-    <article class="case fade">
-      <div class="case__img"><img src="images/case-topdog.jpg" alt="Top Dog Copywriter course enrollment" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">Course · 6-Figure Launch</span>
-        <div class="case__metric"><span class="case__n">₱767K</span><span class="case__nlabel">gross on first launch</span></div>
-        <h3 class="case__name">Top Dog Copywriter</h3>
-        <p class="case__text">Funnel and launch systems for Mark Darwin Balaswit&rsquo;s program delivered ₱767,000 gross (6 figures) on the first launch.</p>
-        <div class="case__stats"><span>Sales funnel</span><span>Offer &amp; copy</span><span>Launch ops</span></div>
-      </div>
-    </article>
-
-    <article class="case fade">
-      <div class="case__img"><img src="images/funnel-sfe.jpg" alt="SFE mentorship program funnel" loading="lazy" /></div>
-      <div class="case__body">
-        <span class="case__cat">Mentorship · Recurring Program</span>
-        <div class="case__metric"><span class="case__n">₱1M+</span><span class="case__nlabel">gross program revenue</span></div>
-        <h3 class="case__name">SFE Mentorship Program</h3>
-        <p class="case__text">Designed the mentorship funnel and supporting operations that scaled the program past ₱1,000,000 in gross revenue.</p>
-        <div class="case__stats"><span>Mentorship funnel</span><span>CRM &amp; automation</span><span>Operations</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ░░░ LEADERSHIP ░░░ -->
-<section class="lead" id="leadership">
-  <div class="section-head section-head--light fade">
-    <span class="section-num">05</span>
-    <span class="section-kicker">Leadership &amp; Education</span>
-  </div>
-  <div class="lead__top">
-    <h2 class="lead__title fade">Building people, <span class="ink-accent">not just products.</span></h2>
-    <p class="lead__intro fade">I believe technology is most impactful when knowledge is shared. I regularly train developers, educators, freelancers, founders, and aspiring technologists in AI, systems thinking, product development, and emerging technologies.</p>
-  </div>
-
-  <div class="lead__roles fade">
-    <span>Licensed Educator / Trainer</span>
-    <span>Technical Trainer</span>
-    <span>Robotics Technology II · 400h</span>
-    <span>Curriculum Developer</span>
-    <span>Community Builder</span>
-    <span>Mentor</span>
-  </div>
-
-  <section class="robotics fade" aria-labelledby="robotics-title">
-    <div class="robotics__head">
-      <div>
-        <p class="robotics__eyebrow">Robotics training highlight <span>2025&ndash;2026</span></p>
-        <h3 id="robotics-title">Robotics systems, <em>taught hands-on.</em></h3>
-      </div>
-      <p>Grounded in a 400-hour technical qualification and practical teacher training across LEGO Education, AISTEAM, and MATRIX platforms.</p>
-    </div>
-
-    <div class="robotics__feature">
-      <div class="robotics__gallery" aria-label="Hands-on robotics training photos">
-        <figure class="robotics__photo--primary">
-          <img src="images/robotics/hands-on-field.jpg" alt="Kat Hervera testing a mobile robot on a robotics challenge field" loading="lazy" />
-          <figcaption>Robot testing &amp; challenge-field operation</figcaption>
-        </figure>
-        <figure>
-          <img src="images/robotics/mobile-robot-lab.jpg" alt="Kat Hervera with a mobile robot, electronics, and a digital 3D model in the robotics lab" loading="lazy" />
-          <figcaption>Hardware, electronics &amp; digital modeling</figcaption>
-        </figure>
-        <figure>
-          <img src="images/robotics/robot-assembly.jpg" alt="Kat Hervera assembling and configuring a MATRIX mobile robot" loading="lazy" />
-          <figcaption>Assembly, configuration &amp; calibration</figcaption>
-        </figure>
-        <figure>
-          <img src="images/robotics/aisteam-platform.jpg" alt="AISTEAM programmable mobile robot beside its control software" loading="lazy" />
-          <figcaption>AISTEAM platform training</figcaption>
-        </figure>
-      </div>
-
-      <div class="robotics__summary">
-        <p class="robotics__label">Technical foundation</p>
-        <h4>From robot assembly to learner-centered STEM instruction.</h4>
-        <p class="robotics__copy">Completed Robotics Technology II through a TESDA-accredited program, followed by platform-specific educator training for the 25th Philippine Robotics Olympiad. The work combines classroom practice with the build, programming, debugging, and support skills required around real robotics systems.</p>
-        <div class="robotics__stats" aria-label="Robotics training statistics">
-          <span><strong>400</strong><small>hours of TVET training</small></span>
-          <span><strong>24</strong><small>hours of teacher training</small></span>
-          <span><strong>3</strong><small>robotics platforms</small></span>
+      <div class="hero__inner shell">
+        <div class="hero__content">
+          <p class="eyebrow reveal" data-delay="1"><i></i> Builder · Educator · Community catalyst</p>
+          <h1 class="hero__name reveal" data-delay="2" id="hero-title"><span>I build systems</span><span>that move <em>people</em></span><span>forward.</span></h1>
+          <p class="hero__tag reveal" data-delay="3">I&rsquo;m Kat Hervera — an AI developer, product leader, and licensed educator turning ambitious ideas into products, capable teams, and wider access to technology.</p>
+          <div class="hero__actions reveal" data-delay="4">
+            <a href="#experience" class="button button--primary">Enter my journey <span aria-hidden="true">↓</span></a>
+            <a href="#contact" class="button button--secondary">Start a conversation <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="hero__coordinates reveal" data-delay="5" aria-label="Areas of practice">
+            <li><span>01</span> Technology</li><li><span>02</span> Business</li><li><span>03</span> Education</li>
+          </ul>
         </div>
-        <ul class="robotics__skills">
-          <li>Build, program, run, debug, and fine-tune mobile robots</li>
-          <li>Configure motors and sensors for movement and obstacle tasks</li>
-          <li>Work with LEGO NXT / Mindstorms, AISTEAM, and MATRIX systems</li>
-          <li>Guide hands-on robotics, STEM learning, and competition preparation</li>
-        </ul>
-      </div>
-    </div>
 
-    <div class="robotics__paths" aria-label="Robotics role strengths">
-      <article>
-        <span>01</span>
-        <h4>Robotics Teacher</h4>
-        <p>Learner-centered instruction, lab facilitation, project-based STEM activities, and competition guidance.</p>
-      </article>
-      <article>
-        <span>02</span>
-        <h4>Robotics Support Engineer</h4>
-        <p>System setup, robot programming, sensor and motor checks, connectivity, calibration, and troubleshooting.</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h4>Robotics Technologist</h4>
-        <p>Bridging robotics hardware, software, digital modeling, technical demonstrations, and classroom workflows.</p>
-      </article>
-    </div>
-
-    <div class="robotics__proof">
-      <h4>Verified robotics credentials <span>&mdash; select to view</span></h4>
-      <div class="robotics__credentials">
-        <button type="button" class="cert robotics__credential" data-img="images/cert-robotics-nc2.jpg" data-cap="Robotics Technology II &mdash; 400-hour TESDA-accredited TVET qualification, December 2025">
-          <span class="robotics__cert-img"><img src="images/cert-robotics-nc2.jpg" alt="Robotics Technology II 400-hour qualification certificate" loading="lazy" /></span>
-          <span class="robotics__cert-meta"><strong>Robotics Technology II</strong><small>400 hours &middot; 2025</small></span>
-        </button>
-        <button type="button" class="cert robotics__credential" data-img="images/robotics/cert-matrix-associate.jpg" data-cap="MATRIX AI Robotics Certification Program &mdash; Associate Level, April 2026">
-          <span class="robotics__cert-img"><img src="images/robotics/cert-matrix-associate.jpg" alt="MATRIX AI Robotics Associate Level certificate" loading="lazy" /></span>
-          <span class="robotics__cert-meta"><strong>MATRIX AI Robotics</strong><small>Associate Level &middot; 2026</small></span>
-        </button>
-        <button type="button" class="cert robotics__credential" data-img="images/robotics/cert-lego-teacher.webp" data-cap="LEGO Education Robotics &mdash; 25th Philippine Robotics Olympiad Teacher&rsquo;s Training, 8 hours, May 6, 2026">
-          <span class="robotics__cert-img"><img src="images/robotics/cert-lego-teacher.webp" alt="LEGO Education Robotics teacher training certificate" loading="lazy" /></span>
-          <span class="robotics__cert-meta"><strong>LEGO Education Robotics</strong><small>Teacher Training &middot; 8 hours</small></span>
-        </button>
-        <button type="button" class="cert robotics__credential" data-img="images/robotics/cert-aisteam-teacher.webp" data-cap="AISTEAM Robotics &mdash; 25th Philippine Robotics Olympiad Teacher&rsquo;s Training, 8 hours, May 7, 2026">
-          <span class="robotics__cert-img"><img src="images/robotics/cert-aisteam-teacher.webp" alt="AISTEAM Robotics teacher training certificate" loading="lazy" /></span>
-          <span class="robotics__cert-meta"><strong>AISTEAM Robotics</strong><small>Teacher Training &middot; 8 hours</small></span>
-        </button>
-        <button type="button" class="cert robotics__credential" data-img="images/robotics/cert-matrix-teacher.webp" data-cap="MATRIX Robotics &mdash; 25th Philippine Robotics Olympiad Teacher&rsquo;s Training, 8 hours, May 8, 2026">
-          <span class="robotics__cert-img"><img src="images/robotics/cert-matrix-teacher.webp" alt="MATRIX Robotics teacher training certificate" loading="lazy" /></span>
-          <span class="robotics__cert-meta"><strong>MATRIX Robotics</strong><small>Teacher Training &middot; 8 hours</small></span>
-        </button>
+        <div class="journey-world reveal" data-delay="3" id="journeyWorld" aria-label="An interactive portrait showing Kat's connected roles">
+          <div class="journey-world__scene" aria-hidden="true">
+            <div class="journey-world__halo journey-world__halo--outer"></div>
+            <div class="journey-world__halo journey-world__halo--middle"></div>
+            <div class="journey-world__halo journey-world__halo--inner"></div>
+            <span class="journey-world__satellite journey-world__satellite--one"></span>
+            <span class="journey-world__satellite journey-world__satellite--two"></span>
+            <span class="journey-world__satellite journey-world__satellite--three"></span>
+            <div class="journey-world__portrait">
+              <span class="journey-world__portrait-frame"></span>
+              <img src="images/kat-hero.png" alt="" width="1020" height="1700" />
+              <span class="journey-world__portrait-shine"></span>
+              <span class="journey-world__monogram">KH</span>
+            </div>
+            <span class="journey-node journey-node--builder"><i></i><b>Builder</b><small>Products + AI</small></span>
+            <span class="journey-node journey-node--teacher"><i></i><b>Teacher</b><small>Teams + classrooms</small></span>
+            <span class="journey-node journey-node--founder"><i></i><b>Founder</b><small>Systems + growth</small></span>
+            <span class="journey-node journey-node--mission"><i></i><b>Mission</b><small>1M founder stories</small></span>
+          </div>
+          <p class="journey-world__hint"><span aria-hidden="true">↗</span> Move to explore the layers</p>
+        </div>
       </div>
-    </div>
+
+      <div class="hero__footer shell reveal" data-delay="5">
+        <p><span>Current chapter</span> Building AI products &amp; future-ready teams</p>
+        <p class="hero__scroll"><i></i> Scroll to travel through the story</p>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Career highlights">
+      <div class="shell signal-strip__grid">
+        <div><strong>10<em>+</em></strong><span>years across technology</span></div>
+        <div><strong>100<em>+</em></strong><span>systems, sites &amp; products</span></div>
+        <div><strong>500<em>+</em></strong><span>people mentored &amp; trained</span></div>
+        <div><strong>1M</strong><span>Filipino founder stories — the mission</span></div>
+      </div>
+    </section>
+
+    <section class="story" id="experience" aria-labelledby="story-title">
+      <div class="story__intro shell">
+        <div class="section-label reveal"><span>01</span> The journey</div>
+        <h2 class="section-title reveal" id="story-title">The work changed.<br><em>The throughline didn&rsquo;t.</em></h2>
+        <p class="section-intro reveal">I&rsquo;ve always been interested in what happens after an idea: how it becomes useful, scalable, teachable, and capable of changing someone&rsquo;s trajectory.</p>
+      </div>
+
+      <div class="story__layout shell">
+        <aside class="story-orbit" aria-hidden="true">
+          <div class="story-orbit__scene" id="storyOrbit">
+            <div class="story-orbit__ring story-orbit__ring--one"></div>
+            <div class="story-orbit__ring story-orbit__ring--two"></div>
+            <div class="story-orbit__core"><span id="orbitYear">2013</span><b id="orbitRole">The maker</b></div>
+            <span class="story-orbit__dot story-orbit__dot--one"></span><span class="story-orbit__dot story-orbit__dot--two"></span><span class="story-orbit__dot story-orbit__dot--three"></span>
+          </div>
+          <p><span id="orbitIndex">01</span> / 06 &nbsp; · &nbsp; Keep scrolling</p>
+        </aside>
+
+        <ol class="chapters">
+          <li class="chapter is-active" data-year="2013" data-role="The maker" data-index="01"><span class="chapter__year">2013 — 2017</span><div class="chapter__body"><p class="chapter__kicker">Origin / Web &amp; technology</p><h3>I learned by making useful things.</h3><p>Websites, digital systems, and business tools across finance, ecommerce, education, automotive, real estate, and government. This was where craft met consequence.</p><ul><li>Web development</li><li>Digital products</li><li>Client systems</li></ul></div></li>
+          <li class="chapter" data-year="2018" data-role="The translator" data-index="02"><span class="chapter__year">2018 — 2020</span><div class="chapter__body"><p class="chapter__kicker">Interface / Product thinking</p><h3>I moved from screens to the decisions behind them.</h3><p>As a technical UI/UX designer and product manager, I learned to translate between what people need, what a business can sustain, and what a team can actually ship.</p><ul><li>UI/UX</li><li>Product strategy</li><li>Cross-functional delivery</li></ul></div></li>
+          <li class="chapter" data-year="2020" data-role="The operator" data-index="03"><span class="chapter__year">2020 — 2022</span><div class="chapter__body"><p class="chapter__kicker">Scale / Systems leadership</p><h3>I saw that growth breaks without a system.</h3><p>As co-founder and CTO of an ecommerce venture, I connected product, funnels, operations, and team execution—helping launches cross six and seven figures.</p><ul><li>Technical leadership</li><li>Operations</li><li>Growth systems</li></ul></div></li>
+          <li class="chapter" data-year="2023" data-role="The founder" data-index="04"><span class="chapter__year">2023 — Now</span><div class="chapter__body"><p class="chapter__kicker">Venture / Scale With System</p><h3>I built a practice around sustainable momentum.</h3><p>Scale With System helps service businesses and digital companies connect CRM, automation, operations, and growth—so progress does not depend on heroics.</p><a href="https://www.scalewithsystem.com/" target="_blank" rel="noopener">Visit Scale With System <span aria-hidden="true">↗</span></a></div></li>
+          <li class="chapter" data-year="2025" data-role="The AI builder" data-index="05"><span class="chapter__year">2025 — Now</span><div class="chapter__body"><p class="chapter__kicker">AI / Product / Adoption</p><h3>Now I build intelligence into the system.</h3><p>At Pinnacle Minds and across my own ventures, I architect AI-powered products, agentic workflows, and the human adoption systems that make them valuable.</p><ul><li>AI applications</li><li>Agentic systems</li><li>Team enablement</li></ul></div></li>
+          <li class="chapter chapter--future" data-year="Next" data-role="The multiplier" data-index="06"><span class="chapter__year">Next chapter</span><div class="chapter__body"><p class="chapter__kicker">Mission / Wider access</p><h3>One million Filipino app-founder stories.</h3><p>The future I&rsquo;m working toward is not just more technology. It is more people who believe they can shape technology, build with it, and create opportunities for others.</p><a href="#advocacy">See the advocacy <span aria-hidden="true">↓</span></a></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="intersection" aria-labelledby="intersection-title">
+      <div class="intersection__glow" aria-hidden="true"></div>
+      <div class="shell">
+        <div class="section-label section-label--light reveal"><span>02</span> The intersection</div>
+        <h2 class="intersection__title reveal" id="intersection-title">My best work happens<br><em>between disciplines.</em></h2>
+        <div class="practice-grid">
+          <article class="practice-card tilt-card reveal" tabindex="0"><span class="practice-card__num">01 / Build</span><i class="practice-card__glyph" aria-hidden="true"></i><h3>Technology</h3><p>AI products, software systems, workflow automation, and architecture built for real-world use.</p><ul><li>AI &amp; agentic systems</li><li>Full-stack development</li><li>Infrastructure</li></ul></article>
+          <article class="practice-card tilt-card reveal" tabindex="0"><span class="practice-card__num">02 / Scale</span><i class="practice-card__glyph" aria-hidden="true"></i><h3>Business</h3><p>Product clarity, operating systems, funnels, and processes that turn effort into repeatable outcomes.</p><ul><li>Product management</li><li>Systems architecture</li><li>Growth automation</li></ul></article>
+          <article class="practice-card tilt-card reveal" tabindex="0"><span class="practice-card__num">03 / Multiply</span><i class="practice-card__glyph" aria-hidden="true"></i><h3>Education</h3><p>Training, mentorship, and learning environments that help people become confident builders.</p><ul><li>Team training</li><li>Technical mentorship</li><li>AI adoption</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="work__head"><div><div class="section-label reveal"><span>03</span> Selected work</div><h2 class="section-title reveal" id="work-title">Ideas made<br><em>operational.</em></h2></div><p class="section-intro reveal">Products in motion across sales intelligence, people operations, public service, and creator tooling. Each one connects a useful interface to a durable system underneath.</p></div>
+        <div class="project-deck">
+          <article class="project-card project-card--feature tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/sales-coach-ai.jpg" alt="Sales Coach AI live coaching dashboard" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>Sales intelligence</span><b>01</b></div><h3>Sales Coach AI</h3><p>A real-time coaching platform combining call intelligence, adaptive conversation frameworks, role-play practice, and contextual guidance during live customer conversations.</p><div class="project-card__foot"><ul><li>Adaptive coaching</li><li>Live cues</li><li>AI routing</li></ul><a href="https://web-production-c8648.up.railway.app/" target="_blank" rel="noopener">View live <span aria-hidden="true">↗</span></a></div></div></article>
+          <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>People platform</em></span><img src="images/products/eldenhr.jpg" alt="EldenHR people platform interface" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>HR + Learning</span><b>02</b></div><h3>EldenHR</h3><p>An AI-powered people platform spanning assessment, hiring, onboarding, learning paths, training engagement, and workforce administration.</p><div class="project-card__foot"><ul><li>Talent workflows</li><li>Learning design</li></ul><a href="https://web-production-49278.up.railway.app/" target="_blank" rel="noopener">View live <span aria-hidden="true">↗</span></a></div></div></article>
+          <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Public service</em></span><img src="images/products/govph-ai.jpg" alt="GovPH-AI local government platform interface" loading="lazy" /><span class="project-card__status"><i></i> Private platform</span></div><div class="project-card__body"><div class="project-card__meta"><span>GovTech</span><span>Multi-tenant</span><b>03</b></div><h3>GovPH-AI</h3><p>A platform for Philippine local governments connecting public websites, citizen services, document processing, and administrative operations.</p><div class="project-card__foot"><ul><li>Citizen services</li><li>OCR workflows</li></ul><span>Private build</span></div></div></article>
+          <article class="project-card project-card--wide tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Creator tool</em></span><img src="images/products/caputi-studio.jpg" alt="Caputi Studio local-first screen recorder interface" loading="lazy" /><span class="project-card__status"><i></i> Product roadmap</span></div><div class="project-card__body"><div class="project-card__meta"><span>Product</span><span>Local-first</span><b>04</b></div><h3>Caputi Studio</h3><p>A local-first screen recorder capturing screen, camera, microphone, and system audio—with a roadmap toward transcripts, AI summaries, cinematic editing, and auto-generated SOPs.</p><div class="project-card__foot"><ul><li>SvelteKit</li><li>OPFS</li><li>Whisper</li></ul><span>In development</span></div></div></article>
+        </div>
+        <div class="micro-products reveal" aria-label="More products"><span class="micro-products__label">Also shipped</span><a href="https://sbalabat.gov-ph.net/" target="_blank" rel="noopener"><b>SB AI App</b><small>AI · PWA · Sold</small><i>↗</i></a><a href="https://youtu.be/xE3WzgV7nis" target="_blank" rel="noopener"><b>SoulSync</b><small>AI journaling</small><i>↗</i></a><a href="https://web-production-baff4.up.railway.app/" target="_blank" rel="noopener"><b>PDF Compressor</b><small>Built in &lt;24h</small><i>↗</i></a><a href="https://youtube.com/shorts/65UsDpexmm8" target="_blank" rel="noopener"><b>Bloxxi Learn</b><small>EdTech game</small><i>↗</i></a></div>
+      </div>
+    </section>
+
+    <section class="outcomes" id="proof" aria-labelledby="outcomes-title">
+      <div class="shell">
+        <div class="section-label section-label--light reveal"><span>04</span> Measured outcomes</div>
+        <div class="outcomes__head"><h2 class="section-title section-title--light reveal" id="outcomes-title">Systems should<br><em>move the numbers.</em></h2><p class="section-intro section-intro--light reveal">A sample of work where strategy, experience design, funnels, and automation became measurable momentum.</p></div>
+        <div class="outcome-grid"><article class="outcome-card reveal"><span class="outcome-card__num">30–60<em>%</em></span><p>opt-in rate, up from a 2% baseline</p><div><b>Debt Aid Consulting International</b><span>Conversion system · HubSpot</span></div><a href="https://debtaidconsulting.com" target="_blank" rel="noopener" aria-label="Visit Debt Aid Consulting International">↗</a></article><article class="outcome-card reveal"><span class="outcome-card__num">6<em>%</em></span><p>store conversion rate, against a typical 1–4%</p><div><b>Father and Son PH</b><span>Ecommerce · Funnel optimization</span></div><a href="https://fatherandson.ph" target="_blank" rel="noopener" aria-label="Visit Father and Son PH">↗</a></article><article class="outcome-card reveal"><span class="outcome-card__num"><em>₱</em>1M</span><p>gross revenue on the first course launch</p><div><b>School of Strategist</b><span>Launch architecture · Automation</span></div><span aria-hidden="true">01</span></article><article class="outcome-card outcome-card--quote reveal"><blockquote>“The real bottleneck in digital transformation is not coding. It is <em>product clarity.</em>”</blockquote><span>— Kat&rsquo;s operating belief</span></article></div>
+      </div>
+    </section>
+
+    <section class="advocacy" id="advocacy" aria-labelledby="advocacy-title">
+      <div class="shell">
+        <div class="advocacy__head"><div><div class="section-label reveal"><span>05</span> Personal advocacy</div><h2 class="section-title reveal" id="advocacy-title">Build access.<br><em>Grow agency.</em></h2></div><div class="advocacy__statement reveal"><p>Technology becomes meaningful when more people can see themselves as builders—not just users.</p><span>That belief shapes how I teach, lead, and build communities.</span></div></div>
+        <div class="advocacy__world"><div class="advocacy-core reveal" aria-hidden="true"><div class="advocacy-core__orbit advocacy-core__orbit--one"></div><div class="advocacy-core__orbit advocacy-core__orbit--two"></div><span>Access<br><em>×</em><br>Agency</span></div><div class="advocacy-paths"><article class="advocacy-card reveal"><span class="advocacy-card__index">01</span><p class="advocacy-card__kicker">Create</p><h3>1 Million Filipino App-Founder Stories</h3><p>A long-horizon mission to help more Filipinos move from consuming technology to imagining, building, and owning products.</p><small>AI App Creation PH</small></article><article class="advocacy-card reveal"><span class="advocacy-card__index">02</span><p class="advocacy-card__kicker">Community</p><h3>Practical AI literacy</h3><p>Making modern software creation approachable through live builds, community learning, and a culture where experimentation is safe.</p><a href="https://vibe-coding-training-funnel-196350447232.us-west1.run.app" target="_blank" rel="noopener">Vibe Coding PH <span aria-hidden="true">↗</span></a></article><article class="advocacy-card reveal"><span class="advocacy-card__index">03</span><p class="advocacy-card__kicker">Teach</p><h3>Future-ready classrooms &amp; teams</h3><p>From AI-assisted development to robotics, I design hands-on learning that connects technical confidence with real-world practice.</p><small>Licensed educator · Technical trainer</small></article></div></div>
+        <div class="community-gallery"><figure class="reveal"><img src="images/kat-speaking.jpg" alt="Kat delivering a technology training session" loading="lazy" /><figcaption><span>01</span> Resource speaker · DICT</figcaption></figure><figure class="reveal"><img src="images/kat-panel.jpg" alt="Kat speaking as part of a technology panel" loading="lazy" /><figcaption><span>02</span> Panelist · I2TEQ Connect</figcaption></figure><figure class="reveal"><img src="images/pup-unisan-event.jpg" alt="Kat speaking at a university community event" loading="lazy" /><figcaption><span>03</span> University &amp; community talks</figcaption></figure></div>
+        <div class="learning-rail reveal"><div><span class="learning-rail__label">Learning in practice</span><h3>Robotics systems,<br><em>taught hands-on.</em></h3></div><p>Robot assembly, programming, sensors, troubleshooting, and learner-centered STEM instruction—bridging hardware, software, and confidence.</p><ul><li><b>400h</b><span>Robotics Technology II</span></li><li><b>2026</b><span>MATRIX AI Robotics</span></li><li><b>3×</b><span>Robotics teacher training</span></li></ul></div>
+      </div>
+    </section>
+
+    <section class="voices" id="testimonials" aria-labelledby="voices-title">
+      <div class="shell"><div class="voices__head"><div><div class="section-label section-label--light reveal"><span>06</span> People &amp; proof</div><h2 class="section-title section-title--light reveal" id="voices-title">What stays with<br><em>the people.</em></h2></div><p class="section-intro section-intro--light reveal">The outcomes matter. So does the environment we create while reaching them.</p></div><div class="voice-grid"><figure class="voice-card reveal"><span class="voice-card__source">LinkedIn / Leadership</span><blockquote>“What sets her apart is not only her deep expertise in AI development but also her willingness to share knowledge—she mentors teammates and ensures everyone feels supported.”</blockquote><figcaption><b>Byron Ong</b><span>Partner @ IndivMedia · AI Developer</span></figcaption></figure><figure class="voice-card voice-card--accent reveal"><span class="voice-card__source">LinkedIn / Mentorship</span><blockquote>“It never felt like you had to be perfect. You could make mistakes, figure out what went wrong, and grow from it.”</blockquote><figcaption><b>Jayson Santoalla</b><span>AI Developer Intern · Elden Development</span></figcaption></figure><figure class="voice-card reveal"><span class="voice-card__source">LinkedIn / Growth</span><blockquote>“She has a way of making you feel seen and capable, even when you doubt yourself. It wasn&rsquo;t just about learning tools—it was about growing as a person.”</blockquote><figcaption><b>Angeli Mae Gabuat</b><span>AI Developer Intern · Elden Development</span></figcaption></figure></div><div class="voices__links reveal"><a href="https://www.linkedin.com/in/kathervera/details/recommendations/" target="_blank" rel="noopener">More recommendations on LinkedIn <span aria-hidden="true">↗</span></a><a href="resume.html">View full résumé <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__grid" aria-hidden="true"></div><div class="contact__orb" aria-hidden="true"></div><div class="shell contact__inner"><p class="eyebrow reveal"><i></i> Available for select projects &amp; collaborations</p><h2 class="reveal" id="contact-title">Let&rsquo;s build something<br><em>meaningful.</em></h2><p class="contact__intro reveal">Need a product built, a system designed, or a team brought confidently into the AI era? Tell me what you are working toward.</p><div class="contact__actions reveal"><a class="button button--primary" href="mailto:kat.hervera@gmail.com">Start with an email <span aria-hidden="true">↗</span></a><button class="button button--secondary" id="contactChat" type="button">Talk to my AI concierge</button></div><div class="contact__network reveal"><a href="https://www.linkedin.com/in/kathervera/" target="_blank" rel="noopener"><span>LinkedIn</span><b>in/kathervera</b><i>↗</i></a><a href="https://github.com/sws-apps" target="_blank" rel="noopener"><span>GitHub</span><b>sws-apps</b><i>↗</i></a><a href="https://www.scalewithsystem.com/" target="_blank" rel="noopener"><span>Venture</span><b>Scale With System</b><i>↗</i></a><span><span>Based in</span><b>Philippines · Working globally</b></span></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer__inner"><a href="#top" class="footer__mark">KH</a><p>Mission — <strong>1 Million Filipino App-Founder Stories.</strong></p><div><span>&copy; <span id="year"></span> Kat Hervera</span><a href="#top">Back to orbit ↑</a></div></div></footer>
+
+  <aside class="variation-dock" aria-label="Visual mood"><span>View</span><button type="button" data-set-theme="orbit" aria-pressed="true"><i></i><b>Orbit</b></button><button type="button" data-set-theme="human" aria-pressed="false"><i></i><b>Human</b></button><button type="button" data-set-theme="civic" aria-pressed="false"><i></i><b>Civic</b></button></aside>
+
+  <section class="chat" id="portfolioChat" data-mode="lexi" aria-label="Portfolio chat">
+    <button class="chat__launcher" id="chatLauncher" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false"><span class="chat__launcher-pulse" aria-hidden="true"></span><span class="chat__launcher-mark" aria-hidden="true">K</span><span class="chat__launcher-copy"><strong>Ask about working together</strong></span></button>
+    <div class="chat__panel" id="chatPanel" role="dialog" aria-label="Chat with Lexi, Kat's AI assistant" aria-hidden="true"><header class="chat__head"><span class="chat__avatar" id="chatAvatar" aria-hidden="true">L</span><span class="chat__identity"><strong id="chatName">Lexi</strong><small><i></i><span id="chatStatus">Kat&rsquo;s AI assistant</span></small></span><button class="chat__close" id="chatClose" type="button" aria-label="Close chat">&times;</button></header><div class="chat__body" id="chatBody" aria-live="polite" aria-relevant="additions"><div class="chat__message chat__message--assistant"><span class="chat__message-name">Lexi · AI assistant</span><p>Hi! I can help you explore Kat&rsquo;s work and gather the essentials for a project conversation. What are you hoping to build or improve?</p></div><div class="chat__quick" id="chatQuick" aria-label="Suggested conversation starters"><button type="button" data-chat-prompt="I want to build an AI-powered product.">Build an AI product</button><button type="button" data-chat-prompt="I need better systems and automation for my business.">Improve my systems</button><button type="button" data-chat-prompt="I am looking for team training or AI adoption support.">Train my team</button></div></div><div class="chat__handoff" id="chatHandoff" hidden><p><strong>Your inquiry is ready.</strong> Lexi has organized the essential details for Kat Arbiz.</p><div><button type="button" class="chat__handoff-primary" id="chatWithKat">Continue with Kat Arbiz</button><button type="button" class="chat__handoff-secondary" id="chatPersonalReply">Request a personal follow-up</button></div></div><form class="chat__form" id="chatForm"><label class="sr-only" for="chatInput">Write a message</label><textarea id="chatInput" rows="1" maxlength="1200" placeholder="Tell Lexi what you&rsquo;re working on…" required></textarea><button type="submit" id="chatSend" aria-label="Send message">↑</button></form><p class="chat__disclosure" id="chatDisclosure">Lexi and Kat Arbiz are separate AI agents · Personal follow-up available.</p></div>
   </section>
 
-  <div class="lead__photos">
-    <figure class="fade"><img src="images/kat-speaking.jpg" alt="Kat Hervera speaking at a training" loading="lazy" /><figcaption>Resource Speaker · DICT</figcaption></figure>
-    <figure class="fade"><img src="images/kat-panel.jpg" alt="Kat Hervera on a panel" loading="lazy" /><figcaption>Panelist · I2TEQ Connect 2025</figcaption></figure>
-    <figure class="fade"><img src="images/pup-unisan-event.jpg" alt="Kat Hervera at a university event" loading="lazy" /><figcaption>University &amp; community talks</figcaption></figure>
-  </div>
-
-  <div class="speaking fade">
-    <h3 class="speaking__h">Selected speaking &amp; training</h3>
-    <ul class="speaking__list">
-      <li><span class="speaking__role">Panelist</span><span class="speaking__org">I2TEQ Connect — Prov. Gov. of Quezon &amp; DTI</span><span class="speaking__topic">Technology, Trade &amp; Transformation</span><span class="speaking__yr">2025</span></li>
-      <li><span class="speaking__role">Resource Speaker</span><span class="speaking__org">DICT Region VIII, Tacloban</span><span class="speaking__topic">Web Content Management Training (40h)</span><span class="speaking__yr">2023</span></li>
-      <li><span class="speaking__role">Trainer</span><span class="speaking__org">DICT Region VIII</span><span class="speaking__topic">Training of Trainers — WCM with WordPress (40h)</span><span class="speaking__yr">2022</span></li>
-      <li><span class="speaking__role">Resource Speaker</span><span class="speaking__org">DICT Luzon Cluster 2 · Tech4ED</span><span class="speaking__topic">Web Development with WordPress (webinar)</span><span class="speaking__yr">2022</span></li>
-    </ul>
-  </div>
-
-  <div class="certs fade">
-    <h3 class="certs__h">Additional credentials &amp; certifications <span>— tap to view</span></h3>
-    <div class="certs__grid" id="certs">
-      <button class="cert" data-img="images/cert-inclusive-education.jpg" data-cap="Intl. Workshop on Inclusive Education — IAM-FAME &amp; CCEA, USA"><img src="images/cert-inclusive-education.jpg" alt="Inclusive Education certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-leadership-coaching.jpg" data-cap="Organizational Leadership Coaching — SOLA"><img src="images/cert-leadership-coaching.jpg" alt="Leadership Coaching certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-webdev-advanced.jpg" data-cap="Web Development for Web Developers — DICT Region IV-A"><img src="images/cert-webdev-advanced.jpg" alt="Web Development certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-tot-wcm.jpg" data-cap="Training of Trainers: Web Content Management — DICT Region VIII"><img src="images/cert-tot-wcm.jpg" alt="Training of Trainers certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-conducive-learning.jpg" data-cap="Creating Conducive Learning Environments — Astra &amp; Haggai"><img src="images/cert-conducive-learning.jpg" alt="Conducive Learning certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-hubspot.jpg" data-cap="HubSpot Service Hub — HubSpot Academy"><img src="images/cert-hubspot.jpg" alt="HubSpot certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-python.jpg" data-cap="Python for Beginners — Python.PH"><img src="images/cert-python.jpg" alt="Python certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-i2teq.jpg" data-cap="I2TEQ Connect Panel — Quezon &amp; DTI"><img src="images/cert-i2teq.jpg" alt="I2TEQ panel certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-dict.jpg" data-cap="Recognition — DICT Region VIII"><img src="images/cert-dict.jpg" alt="DICT recognition" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-wp-webinar.png" data-cap="WordPress Web Development Webinar — DICT Tech4ED"><img src="images/cert-wp-webinar.png" alt="WordPress webinar certificate" loading="lazy" /></button>
-      <button class="cert" data-img="images/cert-freelancing-rp.jpg" data-cap="Freelancing &amp; Work-From-Home — DICT"><img src="images/cert-freelancing-rp.jpg" alt="Freelancing certificate" loading="lazy" /></button>
-    </div>
-  </div>
-</section>
-
-<!-- ░░░ EXPERIENCE ░░░ -->
-<section class="exp" id="experience">
-  <div class="section-head fade">
-    <span class="section-num">06</span>
-    <span class="section-kicker">Experience</span>
-  </div>
-  <h2 class="exp__title fade">A decade of building across <span class="ink-accent">products, companies, and classrooms.</span></h2>
-  <ol class="timeline">
-    <li class="tl fade"><span class="tl__yr">2025&ndash;Now</span><div class="tl__body"><h3>AI Developer</h3><p>Pinnacle Minds — AI system architecture, workflow automation, and scalable product implementation for an international AI firm.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2023&ndash;Now</span><div class="tl__body"><h3>Founder</h3><p>Scale With System — CRM, automation, operations and growth systems for service businesses and digital companies.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2022&ndash;2025</span><div class="tl__body"><h3>Fractional Digital Marketing Manager</h3><p>Funnel development, CRM architecture, and lead-nurturing systems across multiple brands.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2020&ndash;22</span><div class="tl__body"><h3>Co-Founder &amp; CTO</h3><p>Six Figure Ecom — product, systems, and technical leadership for an ecommerce venture.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2020</span><div class="tl__body"><h3>Product Manager</h3><p>DeepData — product strategy and delivery.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2018&ndash;20</span><div class="tl__body"><h3>Technical Designer (UI/UX)</h3><p>Interface design and front-end implementation for digital products.</p></div></li>
-    <li class="tl fade"><span class="tl__yr">2013&ndash;2025</span><div class="tl__body"><h3>Technology, Systems &amp; Product Development</h3><p>KMH Web And Tech Solutions &mdash; web development, systems, and digital products across finance, ecommerce, education, automotive, real estate, and government.</p></div></li>
-  </ol>
-</section>
-
-<!-- ░░░ TESTIMONIALS ░░░ -->
-<section class="tmint" id="testimonials">
-  <div class="section-head section-head--light fade">
-    <span class="section-num">07</span>
-    <span class="section-kicker">Testimonials</span>
-  </div>
-  <div class="tm__top">
-    <h2 class="tm__title fade">What clients &amp; <span class="ink-accent">mentees say.</span></h2>
-    <div class="tm__cta fade">
-      <a href="https://www.linkedin.com/in/kathervera/details/recommendations/" target="_blank" rel="noopener">Read LinkedIn recommendations ↗</a>
-      <a href="https://www.google.com/maps/place/Scale+With+System/@13.943371,121.6307423,17z/data=!4m8!3m7!1s0x33a2b38ff530d9bb:0x197a23e5967fb303!8m2!3d13.943371!4d121.6307423!9m1!1b1" target="_blank" rel="noopener">Reviews on Google ↗</a>
-    </div>
-  </div>
-  <div class="wall">
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">I&rsquo;ve had the privilege of working alongside Kat, our Senior AI Developer, and she is an extraordinary leader and innovator. What sets her apart is not only her deep expertise in AI development but also her willingness to share knowledge &mdash; she mentors teammates and ensures everyone feels supported. She is truly an all-rounder.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Byron Ong</span><span class="tcard__role">Partner @ IndivMedia · AI Dev</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">The training under Kat completely transformed my development workflow and upgraded my technical skills. I gained immense confidence leveraging cutting-edge AI tools to accelerate system building, mastering clean version control with GitHub, and managing seamless production deployments.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Minette Joy Lorzano</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src fb">Facebook</span>
-      <p class="tcard__q">The webinar is very informative and easy to understand. Kat made a step-by-step demo on the spot while explaining what each part is for. I&rsquo;d definitely recommend them to anyone who wants their business or freelancing career to reach the next level.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Fannie May Villanueva</span><span class="tcard__role">Webinar attendee · Scale With System</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">Honestly one of the best learning experiences I&rsquo;ve gone through. What made the biggest difference was the environment Kat built &mdash; it never felt like you had to be perfect. You could make mistakes, figure out what went wrong, and grow from it.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Jayson Santoalla</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">She has a way of making you feel seen and capable, even when you doubt yourself. Her patience and encouragement pushed me to go beyond what I thought I could do. It wasn&rsquo;t just about learning tools &mdash; it was about growing as a person.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Angeli Mae Gabuat</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src fb">Facebook</span>
-      <p class="tcard__q">I learned a wide variety of modern development and AI tools that changed how I approach building and deploying web applications. This training didn&rsquo;t just teach me skills; it shaped how I think as a developer.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Jayvee Crujido</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">I gained confidence in deployment, QA testing, and using AI tools like Gemini CLI &mdash; discovering platforms like Vercel, Railway, and Render. The OJT bridged the gap between academic knowledge and real-world industry practice.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Angel Rein Latchica</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">I gained valuable experience that helped me grow both personally and professionally &mdash; communication, adaptability, real-world workflows, and problem-solving. I learned to work under pressure while staying calm and focused.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Rae John Carandang</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src fb">Facebook</span>
-      <p class="tcard__q">Napaka-valuable po ng webinar, at napaka-approachable at friendly ng mga coaches. Talagang malaking tulong ang Scale With System &mdash; nakaka-save ng oras at nakaka-increase ng productivity. Salamat po, coach Kath!</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Ricky Lara</span><span class="tcard__role">Webinar attendee · Scale With System</span></figcaption>
-    </figure>
-    <figure class="tcard fade">
-      <span class="tcard__src li">LinkedIn</span>
-      <p class="tcard__q">I learned valuable skills in modern web development, AI-assisted workflows, project organization, and documentation practices &mdash; gaining confidence developing and managing web applications in a structured, efficient way.</p>
-      <figcaption class="tcard__who"><span class="tcard__name">Verastigue Arjohn</span><span class="tcard__role">AI Developer Intern · Elden Development</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ░░░ REFERENCES ░░░ -->
-<section class="refs" id="references">
-  <div class="section-head fade">
-    <span class="section-num">08</span>
-    <span class="section-kicker">References</span>
-  </div>
-  <h2 class="refs__title fade">People who&rsquo;ll <span class="ink-accent">vouch for the work.</span></h2>
-  <p class="refs__intro fade">Leaders and partners I&rsquo;ve built, shipped, and scaled alongside &mdash; available as character &amp; professional references.</p>
-  <div class="refs__grid">
-    <article class="refcard fade">
-      <div class="refcard__top">
-        <span class="refcard__photo"><img src="images/ref-joseph.jpg" alt="Joseph Kerolos" loading="lazy" /></span>
-        <div><div class="refcard__name">Joseph Kerolos</div><div class="refcard__role">COO, Pinnacle Minds LLC · Founder &amp; COO, Smart ERC</div></div>
-      </div>
-      <span class="refcard__rel">Chief Operating Officer</span>
-      <p class="refcard__bio">Entrepreneur and operator who founded Smart ERC, a boutique tax-credit firm serving small and medium businesses across the USA. Core strengths in strategic planning, team collaboration, and operational efficiency &mdash; taking opportunities from 0 to 1 and fostering organizational growth.</p>
-      <div class="refcard__serve"><span class="refcard__serve-l">My role</span>AI Developer / Full-Stack Developer building their startups &mdash; <strong>EldenDev</strong>, <strong>BlueReplies</strong> &amp; other products &mdash; plus development, API integration &amp; AI automation for their clients.</div>
-      <a class="refcard__li" href="https://www.linkedin.com/in/joseph-kerolos/" target="_blank" rel="noopener">in/joseph-kerolos ↗</a>
-    </article>
-    <article class="refcard fade">
-      <div class="refcard__top">
-        <span class="refcard__photo"><img src="images/ref-diego.jpg" alt="Diego Arbiz" loading="lazy" /></span>
-        <div><div class="refcard__name">Diego &ldquo;Degz&rdquo; Arbiz</div><div class="refcard__role">Co-Founder, Scale With System · AI Systems Developer</div></div>
-      </div>
-      <span class="refcard__rel">Co-Founder &amp; Partner</span>
-      <p class="refcard__bio">AI systems developer and automation architect with 8+ years in digital systems, SaaS, and business automation. He builds LLM-powered applications with Claude and APIs &mdash; architecting workflows, backend logic, and AI-driven CRM &amp; marketing systems. Together we co-run Scale With System and have supported multiple 6&ndash;7 figure launches.</p>
-      <div class="refcard__serve"><span class="refcard__serve-l">My role</span>Co-founder &amp; partner at <strong>Scale With System</strong>, where we build AI automation for funnels &amp; marketing.</div>
-      <a class="refcard__li" href="https://www.linkedin.com/in/diegoarbizjr/" target="_blank" rel="noopener">in/diegoarbizjr ↗</a>
-    </article>
-    <article class="refcard fade">
-      <div class="refcard__top">
-        <span class="refcard__photo"><img src="images/ref-ben.jpg" alt="Ben Lou" loading="lazy" /></span>
-        <div><div class="refcard__name">Ben Lou</div><div class="refcard__role">Founder, President &amp; CEO, Debt Aid Consulting Intl.</div></div>
-      </div>
-      <span class="refcard__rel">Client</span>
-      <p class="refcard__bio">Founder and CEO of Debt Aid Consulting International (est. 2011) &mdash; a debt-relief consultancy based in Fremont, California with operations in the Philippines, backed by 37+ years of financial expertise, helping people overwhelmed by loans regain control.</p>
-      <div class="refcard__serve"><span class="refcard__serve-l">My role</span>Team Lead, Marketing Automation Specialist &mdash; building &amp; managing their marketing automation systems.</div>
-      <a class="refcard__li" href="https://www.linkedin.com/in/ben-l-b08a5630/" target="_blank" rel="noopener">in/ben-l ↗</a>
-    </article>
-  </div>
-</section>
-
-<!-- ░░░ CONTACT ░░░ -->
-<section class="contact" id="contact">
-  <div class="contact__glow" aria-hidden="true"></div>
-  <div class="section-head section-head--light fade">
-    <span class="section-num">09</span>
-    <span class="section-kicker">Contact</span>
-  </div>
-  <h2 class="contact__title fade">Let&rsquo;s build something <span class="ink-accent">meaningful.</span></h2>
-  <p class="contact__sub fade">Need a product built, a system designed, a team trained, and a business scaled? That&rsquo;s the work I do.</p>
-  <div class="contact__links">
-    <a class="clink fade" href="mailto:kat.hervera@gmail.com"><span class="clink__k">Email</span><span class="clink__v">kat.hervera@gmail.com</span></a>
-    <a class="clink fade" href="https://www.linkedin.com/in/kathervera/" target="_blank" rel="noopener"><span class="clink__k">LinkedIn</span><span class="clink__v">in/kathervera ↗</span></a>
-    <a class="clink fade" href="https://github.com/sws-apps" target="_blank" rel="noopener"><span class="clink__k">GitHub · Work</span><span class="clink__v">github.com/sws-apps ↗</span></a>
-    <a class="clink fade" href="https://github.com/crosse712" target="_blank" rel="noopener"><span class="clink__k">GitHub · Personal</span><span class="clink__v">github.com/crosse712 ↗</span></a>
-    <a class="clink fade" href="https://www.scalewithsystem.com/" target="_blank" rel="noopener"><span class="clink__k">Scale With System</span><span class="clink__v">scalewithsystem.com ↗</span></a>
-    <span class="clink clink--static fade"><span class="clink__k">Based in</span><span class="clink__v">Philippines</span></span>
-  </div>
-</section>
-
-<!-- ░░░ FOOTER ░░░ -->
-<footer class="foot">
-  <span class="foot__mark">KH</span>
-  <p class="foot__mission">Mission — <strong>1 Million Filipino App-Founder Stories.</strong></p>
-  <div class="foot__meta">
-    <span>&copy; <span id="year"></span> Kat Hervera</span>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
-
-<!-- portfolio concierge -->
-<section class="chat" id="portfolioChat" data-mode="lexi" aria-label="Portfolio chat">
-  <button class="chat__launcher" id="chatLauncher" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
-    <span class="chat__launcher-pulse" aria-hidden="true"></span>
-    <span class="chat__launcher-mark" aria-hidden="true">K</span>
-    <span class="chat__launcher-copy"><strong>Chat with Kat</strong></span>
-  </button>
-
-  <div class="chat__panel" id="chatPanel" role="dialog" aria-label="Chat with Lexi, Kat's AI assistant" aria-hidden="true">
-    <header class="chat__head">
-      <span class="chat__avatar" id="chatAvatar" aria-hidden="true">L</span>
-      <span class="chat__identity"><strong id="chatName">Lexi</strong><small><i></i><span id="chatStatus">Kat&rsquo;s AI assistant</span></small></span>
-      <button class="chat__close" id="chatClose" type="button" aria-label="Close chat">&times;</button>
-    </header>
-
-    <div class="chat__body" id="chatBody" aria-live="polite" aria-relevant="additions">
-      <div class="chat__message chat__message--assistant">
-        <span class="chat__message-name">Lexi · AI assistant</span>
-        <p>Hi! I&rsquo;m Lexi, Kat&rsquo;s AI intake assistant. I&rsquo;ll gather the essential details about your inquiry, then connect you with Kat Arbiz for the project conversation. What are you hoping to build or improve?</p>
-      </div>
-      <div class="chat__quick" id="chatQuick" aria-label="Suggested conversation starters">
-        <button type="button" data-chat-prompt="I want to build an AI-powered product.">Build an AI product</button>
-        <button type="button" data-chat-prompt="I need better systems and automation for my business.">Improve my systems</button>
-        <button type="button" data-chat-prompt="I am looking for team training or AI adoption support.">Train my team</button>
-      </div>
-    </div>
-
-    <div class="chat__handoff" id="chatHandoff" hidden>
-      <p><strong>Your inquiry is ready.</strong> Lexi has organized the essential details for Kat Arbiz.</p>
-      <div>
-        <button type="button" class="chat__handoff-primary" id="chatWithKat">Continue with Kat Arbiz</button>
-        <button type="button" class="chat__handoff-secondary" id="chatPersonalReply">Request a personal follow-up</button>
-      </div>
-    </div>
-
-    <form class="chat__form" id="chatForm">
-      <label class="sr-only" for="chatInput">Write a message</label>
-      <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Tell Lexi what you&rsquo;re working on…" required></textarea>
-      <button type="submit" id="chatSend" aria-label="Send message">&uarr;</button>
-    </form>
-    <p class="chat__disclosure" id="chatDisclosure">Lexi and Kat Arbiz are separate AI agents · Personal follow-up available.</p>
-  </div>
-</section>
-
-<!-- lightbox -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lbClose" aria-label="Close">&times;</button>
-  <figure class="lightbox__fig">
-    <img id="lbImg" src="" alt="" />
-    <figcaption id="lbCap"></figcaption>
-  </figure>
-</div>
-
-<script src="script.js"></script>
+  <noscript><p class="noscript">This story is still readable without JavaScript, but motion and the visual variations need it enabled.</p></noscript>
+  <script src="journey.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
