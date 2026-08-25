@@ -76,6 +76,18 @@ Place her against a near-black navy technical grid with three staggered transluc
 rectangular glass planes and one angular coral red thread ending at a small mint
 square. No copied ad text, logos, promotional graphics, rings, or orbital objects.
 
+## Contact — Collaboration
+
+Create an ultra-photorealistic landscape editorial portrait of Kat for the right
+side of the contact section. Preserve her recognizable facial features, warm
+expression, softly waved auburn-brown hair, and natural skin texture. Dress her in
+a tailored warm-ivory blazer over a black top, angle her shoulders toward the page
+copy, and use one open hand as a subtle welcoming gesture. Place her center-right
+against a midnight-navy technical grid with restrained glass panels, one thin coral
+journey line, and one mint signal point. Use softbox lighting and a subtle coral rim
+light. Keep her head and hands safely inside a landscape 4:3 crop. No text, logos,
+laptops, extra people, stock handshake poses, orbital motifs, or promotional art.
+
 ## Social card
 
 Create a 1200×630 social card using the hero direction. Keep the exact text
