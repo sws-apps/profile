@@ -6,21 +6,24 @@ Static site (HTML / CSS / vanilla JS), deployed via GitHub Pages.
 
 - **Live:** https://kathervera.com
 - **Edit content:** `index.html`
-- **Styles:** `styles.css`
-- **Behavior:** `script.js` (nav, scroll reveals, lightbox, and portfolio chat)
+- **Redesign styles:** `journey.css`
+- **Behavior:** `journey.js` and `script.js` (nav, motion, theme variations, and portfolio chat)
 - **Images:** `images/`
 - **AI chat service:** `chat-service/`
 
 No build step. Open `index.html` locally or run `python3 -m http.server` in this folder to preview.
 
-## 3D journey redesign workbench
+## 3D hero + editorial journey workbench
 
-The original portfolio is preserved unchanged on `main`. The 3D redesign lives on
+The original portfolio is preserved unchanged on `main`. The hero-led redesign lives on
 `redesign/3d-journey-v1`, so the two versions never need to overwrite each other.
+
+The 3D interaction is intentionally limited to the opening portrait. The journey,
+work, outcomes, advocacy, and contact sections use flat editorial layouts for clear reading.
 
 The redesign includes three visual moods backed by the same content:
 
-- `?theme=orbit` — cinematic obsidian, coral, and mint (default)
+- `?theme=editorial` — structured editorial storytelling with a continuous coral thread (default)
 - `?theme=human` — warmer, more personal earth and lilac palette
 - `?theme=civic` — structured navy, gold, and cyan system
 
