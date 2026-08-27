@@ -543,6 +543,10 @@ body[data-experience="motion-v2"] .advocacy-core {
 
 body[data-experience="motion-v2"] .advocacy-core::before { transform: translateZ(46px); }
 body[data-experience="motion-v2"] .advocacy-core::after { transform: translateZ(-36px) translate(13px, 16px); }
+body[data-experience="motion-v2"] .advocacy-core > span {
+  transform: translateZ(78px);
+  backface-visibility: hidden;
+}
 body[data-experience="motion-v2"] .advocacy-card { backdrop-filter: blur(12px); }
 
 body[data-experience="motion-v2"] .community-gallery {
