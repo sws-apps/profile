@@ -25,8 +25,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="journey.css" />
+  <link rel="stylesheet" href="motion-v2.css" />
 </head>
-<body data-theme="editorial">
+<body data-theme="editorial" data-experience="motion-v2">
   <a class="skip-link" href="#main">Skip to the story</a>
   <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
 
@@ -45,8 +46,23 @@
     <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
   </header>
 
+  <nav class="motion-index" id="motionIndex" aria-label="Story progress">
+    <a href="#top" data-motion-link="top" aria-current="true"><span>00</span><b>Introduction</b></a>
+    <a href="#experience" data-motion-link="experience"><span>01</span><b>Journey</b></a>
+    <a href="#work" data-motion-link="work"><span>03</span><b>Work</b></a>
+    <a href="#proof" data-motion-link="proof"><span>04</span><b>Proof</b></a>
+    <a href="#advocacy" data-motion-link="advocacy"><span>05</span><b>Advocacy</b></a>
+    <a href="#contact" data-motion-link="contact"><span>08</span><b>Contact</b></a>
+  </nav>
+
   <main id="main">
     <section class="hero journey-hero" id="top" aria-labelledby="hero-title">
+      <div class="motion-stage" id="motionStage" aria-hidden="true">
+        <span class="motion-stage__frame"></span>
+        <span class="motion-stage__grid"></span>
+        <span class="motion-stage__beam"></span>
+        <span class="motion-stage__coordinates">KH / IDENTITY SYSTEM / 2026</span>
+      </div>
       <div class="journey-hero__noise" aria-hidden="true"></div>
       <div class="journey-hero__grid" aria-hidden="true"></div>
       <div class="journey-hero__aurora journey-hero__aurora--one" aria-hidden="true"></div>
@@ -55,6 +71,7 @@
       <div class="hero__inner shell">
         <div class="hero__content">
           <p class="eyebrow reveal" data-delay="1"><i></i> Builder · Educator · Community catalyst</p>
+          <div class="hero-mobile-identity reveal" data-delay="1" aria-hidden="true"><span><img src="images/kat-standing-transparent-v2.png" alt="" width="864" height="1821" /></span><p><b>Kat Hervera</b><small>Builder · Educator · Community catalyst</small></p></div>
           <h1 class="hero__name reveal" data-delay="2" id="hero-title"><span>I build systems</span><span>that move <em>people</em></span><span>forward.</span></h1>
           <p class="hero__tag reveal" data-delay="3">I&rsquo;m Kat Hervera — an AI developer, product leader, and licensed educator turning ambitious ideas into products, capable teams, and wider access to technology.</p>
           <div class="hero__actions reveal" data-delay="4">
@@ -68,9 +85,12 @@
 
         <div class="journey-world reveal" data-delay="3" id="journeyWorld" aria-label="An editorial portrait connecting Kat's roles across products, teams, and community">
           <div class="journey-world__scene" aria-hidden="true">
+            <span class="journey-world__plane journey-world__plane--back"></span>
+            <span class="journey-world__plane journey-world__plane--mid"></span>
+            <span class="journey-world__signal"><i></i><i></i><i></i><i></i></span>
             <div class="journey-world__portrait">
               <span class="journey-world__portrait-frame"></span>
-              <img src="images/journey-v2/hero-editorial-v5.png" alt="AI-assisted photorealistic portrait of Kat Hervera with a coral journey path" width="864" height="1821" />
+              <img src="images/kat-standing-transparent-v2.png" alt="Full-body portrait of Kat Hervera standing confidently in a red blazer" width="864" height="1821" />
               <span class="journey-world__portrait-shine"></span>
               <span class="journey-world__monogram">KH</span>
             </div>
@@ -204,7 +224,7 @@
             <div class="robotics-proof__summary"><span class="robotics-proof__label">Technical foundation</span><h4>From robot assembly to learner-centered STEM instruction.</h4><p>Completed Robotics Technology II through a TESDA-accredited program, followed by platform-specific educator training for the 25th Philippine Robotics Olympiad. The work combines classroom practice with the building, programming, debugging, and support skills required around real robotics systems.</p><div class="robotics-proof__stats" aria-label="Robotics training statistics"><span><strong>400</strong><small>hours of TVET training</small></span><span><strong>24</strong><small>hours of teacher training</small></span><span><strong>3</strong><small>robotics platforms</small></span></div><ul><li>Build, program, run, debug, and fine-tune mobile robots</li><li>Configure motors and sensors for movement and obstacle tasks</li><li>Work with LEGO NXT / Mindstorms, AISTEAM, and MATRIX systems</li><li>Guide hands-on robotics, STEM learning, and competition preparation</li></ul></div>
           </div>
           <div class="robotics-proof__roles" aria-label="Robotics role strengths"><article><span>01</span><h4>Robotics Teacher</h4><p>Learner-centered instruction, lab facilitation, project-based STEM activities, and competition guidance.</p></article><article><span>02</span><h4>Robotics Support Engineer</h4><p>System setup, robot programming, sensor and motor checks, connectivity, calibration, and troubleshooting.</p></article><article><span>03</span><h4>Robotics Technologist</h4><p>Bridging robotics hardware, software, digital modeling, technical demonstrations, and classroom workflows.</p></article></div>
-          <div class="robotics-proof__credentials"><div class="robotics-proof__credentials-head"><h4>Verified robotics credentials</h4><span>Select a credential to view the full proof ↗</span></div><div class="robotics-proof__credential-grid">
+          <div class="robotics-proof__credentials"><div class="robotics-proof__credentials-head"><h4>Verified robotics credentials</h4><span>Identity-protected previews · select to inspect ↗</span></div><div class="robotics-proof__credential-grid">
             <a href="images/redacted/cert-robotics-nc2-redacted.png" target="_blank" rel="noopener"><span class="robotics-proof__cert-image"><img src="images/redacted/cert-robotics-nc2-redacted.png" alt="Robotics Technology II 400-hour qualification certificate" loading="lazy" /></span><span class="robotics-proof__cert-copy"><strong>Robotics Technology II</strong><small>400 hours · 2025</small><i>View certificate ↗</i></span></a>
             <a href="images/redacted/cert-matrix-associate-redacted.png" target="_blank" rel="noopener"><span class="robotics-proof__cert-image"><img src="images/redacted/cert-matrix-associate-redacted.png" alt="MATRIX AI Robotics Associate Level certificate" loading="lazy" /></span><span class="robotics-proof__cert-copy"><strong>MATRIX AI Robotics</strong><small>Associate Level · 2026</small><i>View certificate ↗</i></span></a>
             <a href="images/redacted/cert-lego-teacher-redacted.png" target="_blank" rel="noopener"><span class="robotics-proof__cert-image"><img src="images/redacted/cert-lego-teacher-redacted.png" alt="LEGO Education Robotics teacher training certificate" loading="lazy" /></span><span class="robotics-proof__cert-copy"><strong>LEGO Education Robotics</strong><small>Teacher Training · 8 hours</small><i>View certificate ↗</i></span></a>
@@ -279,6 +299,7 @@
 
   <noscript><p class="noscript">This story is still readable without JavaScript, but motion and the visual variations need it enabled.</p></noscript>
   <script src="journey.js"></script>
+  <script src="motion-v2.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
