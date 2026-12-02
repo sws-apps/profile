@@ -460,7 +460,7 @@ body[data-experience="motion-v2"] .depth-card {
 }
 
 body[data-experience="motion-v2"] .practice-card > *,
-body[data-experience="motion-v2"] .project-card__body > * { transform: translateZ(20px); }
+body[data-experience="motion-v2"] .project-card.tilt-card .project-card__body > * { transform: translateZ(20px); }
 
 body[data-experience="motion-v2"] .practice-card:hover,
 body[data-experience="motion-v2"] .project-card:hover { --lift: -8px; }
