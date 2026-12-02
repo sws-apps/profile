@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="journey.css" />
-  <link rel="stylesheet" href="motion-v2.css?v=20260827-2" />
+  <link rel="stylesheet" href="journey.css?v=20261203" />
+  <link rel="stylesheet" href="motion-v2.css?v=20261203" />
 </head>
 <body data-theme="editorial" data-experience="motion-v2">
   <a class="skip-link" href="#main">Skip to the story</a>
@@ -152,8 +152,50 @@
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="shell">
-        <div class="work__head"><div><div class="section-label reveal"><span>03</span> Selected work</div><h2 class="section-title reveal" id="work-title">Ideas made<br><em>operational.</em></h2></div><p class="section-intro reveal">Products in motion across sales intelligence, people operations, public service, and creator tooling. Each one connects a useful interface to a durable system underneath.</p></div>
+        <div class="work__head"><div><div class="section-label reveal"><span>03</span> Selected work</div><h2 class="section-title reveal" id="work-title">Ideas made<br><em>operational.</em></h2></div><p class="section-intro reveal">Projects across client acquisition and delivery, sales intelligence, people operations, public service, and creator tools.</p></div>
         <div class="project-deck">
+          <article class="project-card project-card--case reveal" id="bluereplies" aria-labelledby="bluereplies-title">
+            <div class="project-card__visual">
+              <img src="images/products/bluereplies.jpg" alt="BlueReplies website showing a sample iMessage conversation on an iPhone" width="1200" height="750" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span>Client acquisition</span><span>Team case study</span></div>
+              <h3 id="bluereplies-title">BlueReplies</h3>
+              <p>An iMessage API that brings lead conversations into the tools a team already uses for outreach and follow-up.</p>
+              <div class="project-case__story">
+                <h4>From first reply to signed client</h4>
+                <p>When leads came in at different times, we needed a consistent way to pick up each conversation. I used and tested BlueReplies in our acquisition and nurturing workflow. We connected iMessage to our lead workflow through API integrations, kept track of what each prospect had asked for, and followed up with a relevant next step.</p>
+              </div>
+              <div class="project-case__result">
+                <h4>About 12 clients closed in under two weeks</h4>
+                <p>Our team&rsquo;s estimate works out to about 0.86 clients per calendar day using a 14-day baseline. Some days had no closes and others had several.</p>
+              </div>
+              <div class="project-card__foot project-case__links">
+                <a href="https://bluereplies.com/" target="_blank" rel="noopener">Visit BlueReplies <span aria-hidden="true">↗</span></a>
+                <a href="#blueprojects">See the delivery handoff <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card project-card--case reveal" id="blueprojects" aria-labelledby="blueprojects-title">
+            <div class="project-card__visual">
+              <img src="images/products/blueprojects.jpg" alt="BlueProjects demo workspace showing client details, project status, and tabs for connected messaging channels" width="1200" height="750" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta"><span>AI project management</span><span>Team case study</span></div>
+              <h3 id="blueprojects-title">BlueProjects</h3>
+              <p>An internal delivery workspace that carries the context from lead conversations into onboarding, project work, and client follow-ups.</p>
+              <div class="project-case__story">
+                <h4>From signed client to active project</h4>
+                <p>I helped clients set up their AI workflows and used BlueProjects to coordinate delivery. Each client gets a project record that can bring together BlueReplies iMessage threads, WhatsApp, Slack, email, and call notes. We configure API keys where required and can use a remote browser to carry out approved work in connected platforms.</p>
+                <p>Claude Code runs inside BlueProjects through its native CLI. The workspace automatically saves relevant messages, decisions, and project activity as client-specific context. Claude uses that record to adapt reply drafts as plans change, flag when a follow-up is due, and surface tasks or blockers ahead of milestones. The team reviews drafts before sending.</p>
+              </div>
+              <div class="project-case__result">
+                <h4>One place to pick up the next step</h4>
+                <p>The delivery team can see what was promised, what the client is waiting on, and who needs to act, with the original conversation alongside the project timeline.</p>
+              </div>
+              <div class="project-card__foot project-case__links"><span>Internal team workspace</span></div>
+            </div>
+          </article>
           <article class="project-card project-card--feature tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/sales-coach-ai.jpg" alt="Sales Coach AI live coaching dashboard" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>Sales intelligence</span><b>01</b></div><h3>Sales Coach AI</h3><p>A real-time coaching platform combining call intelligence, adaptive conversation frameworks, role-play practice, and contextual guidance during live customer conversations.</p><div class="project-card__foot"><ul><li>Adaptive coaching</li><li>Live cues</li><li>AI routing</li></ul></div></div></article>
           <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>People platform</em></span><img src="images/products/eldenhr.jpg" alt="EldenHR people platform interface" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>HR + Learning</span><b>02</b></div><h3>EldenHR</h3><p>An AI-powered people platform spanning assessment, hiring, onboarding, learning paths, training engagement, and workforce administration.</p><div class="project-card__foot"><ul><li>Talent workflows</li><li>Learning design</li></ul><a href="https://web-production-49278.up.railway.app/" target="_blank" rel="noopener">View live <span aria-hidden="true">↗</span></a></div></div></article>
           <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Public service</em></span><img src="images/products/govph-ai.jpg" alt="GovPH-AI local government platform interface" loading="lazy" /><span class="project-card__status"><i></i> Private platform</span></div><div class="project-card__body"><div class="project-card__meta"><span>GovTech</span><span>Multi-tenant</span><b>03</b></div><h3>GovPH-AI</h3><p>A platform for Philippine local governments connecting public websites, citizen services, document processing, and administrative operations.</p><div class="project-card__foot"><ul><li>Citizen services</li><li>OCR workflows</li></ul><span>Private build</span></div></div></article>
