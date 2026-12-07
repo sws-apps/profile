@@ -1,10 +1,7 @@
 // Immersive motion study V2. Kept separate from the stable portfolio behavior
 // so the visual experiment can be reverted as one isolated layer.
 (() => {
-  const body = document.body;
   const hero = document.getElementById('top');
-  const world = document.getElementById('journeyWorld');
-  const scene = world?.querySelector('.journey-world__scene');
   const motionIndex = document.getElementById('motionIndex');
   const motionLinks = [...document.querySelectorAll('[data-motion-link]')];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,7 +12,7 @@
     frame = 0;
     const heroHeight = hero?.offsetHeight || window.innerHeight;
     const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroHeight)));
-    body.style.setProperty('--hero-progress', heroProgress.toFixed(3));
+    motionIndex?.toggleAttribute('inert', heroProgress < .58);
     motionIndex?.classList.toggle('is-hidden-on-hero', heroProgress < .58);
   };
 
@@ -26,25 +23,6 @@
   renderScrollMotion();
   window.addEventListener('scroll', requestScrollMotion, { passive: true });
   window.addEventListener('resize', requestScrollMotion, { passive: true });
-
-  if (hero && world && scene && !prefersReducedMotion.matches && finePointer.matches) {
-    hero.addEventListener('pointermove', (event) => {
-      const rect = hero.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2));
-      const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2));
-      body.style.setProperty('--motion-x', x.toFixed(3));
-      body.style.setProperty('--motion-y', y.toFixed(3));
-      scene.style.setProperty('--ry', `${7 + x * 6}deg`);
-      scene.style.setProperty('--rx', `${-2 - y * 4}deg`);
-    }, { passive: true });
-
-    hero.addEventListener('pointerleave', () => {
-      body.style.setProperty('--motion-x', '0');
-      body.style.setProperty('--motion-y', '0');
-      scene.style.setProperty('--ry', '7deg');
-      scene.style.setProperty('--rx', '-2deg');
-    });
-  }
 
   const sectionTargets = motionLinks
     .map((link) => document.getElementById(link.dataset.motionLink || ''))
