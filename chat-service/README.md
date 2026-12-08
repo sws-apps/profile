@@ -1,31 +1,25 @@
 # Kat portfolio chat service
 
-Small server-side companion for the static portfolio. It uses Codex's official
-ChatGPT device-code login, stores the resulting credential bundle with
-AES-256-GCM encryption, and runs every visitor response inside a temporary,
-read-only workspace with tools and network access disabled. It does not use an
-OpenAI API key.
+The public portfolio chat runs on Cloudflare Workers and Workers AI. The website
+uses the service URL in the `kat-chat-api` meta tag. The Worker accepts chat
+requests from the portfolio origins and applies visitor and service rate limits.
 
-## Local setup
+## Production deployment
 
-1. Run `npm install` in this folder.
-2. Run `npm run connect`, open the displayed verification URL, and enter the
-   one-time code.
-3. Run `npm run dev` and keep the portfolio preview on port 4173.
+1. Run `npm test` from this directory.
+2. Authenticate Wrangler to Kat’s Cloudflare account, then run
+   `wrangler deploy --config wrangler.jsonc`.
+3. Check `GET /health` and exercise `POST /chat` using the production portfolio
+   origin before switching the website to a new Worker URL.
 
-Local secrets live under `.secrets/` and are ignored by Git.
+Workers AI uses a Cloudflare binding. Deploying the Worker does not require
+copying the old service’s ChatGPT credentials.
 
-## Production
+## Legacy Node runtime
 
-- Set a stable `ENCRYPTION_KEY` and the allowed website origins.
-- Mount a persistent volume and set `CREDENTIAL_STORE_PATH` to a file on it.
-- Provide the encrypted local connection bundle as the sensitive
-  `CHATGPT_CONNECTION_B64` bootstrap variable. The service writes it to the
-  empty credential store on first boot; keep the volume so refreshed
-  credentials survive restarts.
-- Never serve `.secrets`, the credential file, or the encryption key from the
-  static website.
-- Set the public service URL in the portfolio's `kat-chat-api` meta tag.
+The Node server and its local ChatGPT device connection are retained for existing
+local setups. Run `npm install`, `npm run connect`, and `npm run dev` to use that
+runtime. Store local connection files in the ignored `.secrets/` directory.
 
 The two agents have separate roles. Lexi gathers, filters, summarizes, and
 confirms a complete inquiry. Only then does the interface offer the handoff to

@@ -6,6 +6,10 @@ import { readConnection, writeConnection } from "./credential-store.js";
 import { childEnvironment } from "./app-server.js";
 import { buildPortfolioPrompt, normalizeConversation } from "./portfolio-prompt.js";
 
+import { finalizePortfolioResponse } from "./portfolio-response.js";
+
+export { finalizePortfolioResponse };
+
 let running = false;
 let queued = 0;
 
@@ -16,29 +20,6 @@ function selectedModel(connection) {
     return requested;
   }
   return connection.defaultModel || available[0]?.model || undefined;
-}
-
-export function finalizePortfolioResponse(content, mode) {
-  let clean = String(content || "").trim();
-  if (!clean || clean.length > 4_000) {
-    throw new Error("Kat's chat returned an invalid response.");
-  }
-
-  let intakeStage;
-  if (mode === "lexi") {
-    const marker = clean.match(/\[\[LEXI_(COLLECTING|REVIEW|COMPLETE)\]\]\s*$/);
-    intakeStage = marker?.[1]?.toLowerCase() || "collecting";
-    clean = clean
-      .replace(/\s*\[\[LEXI_(?:COLLECTING|REVIEW|COMPLETE)\]\]\s*$/, "")
-      .trim();
-  }
-
-  return {
-    content: clean,
-    ...(mode === "lexi"
-      ? { intakeStage, handoffReady: intakeStage === "complete" }
-      : {}),
-  };
 }
 
 async function waitForTurn() {

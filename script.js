@@ -91,7 +91,7 @@ const sendChatMessage = async (content) => {
   if (!clean || chatBusy) return;
 
   if (chatQuick) chatQuick.hidden = true;
-  addChatMessage(clean, 'user');
+  const sentMessage = addChatMessage(clean, 'user');
   chatConversation.push({ role: 'user', content: clean });
   if (chatInput) {
     chatInput.value = '';
@@ -107,11 +107,13 @@ const sendChatMessage = async (content) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ mode: chatMode, messages: chatConversation.slice(-16) }),
+      signal: AbortSignal.timeout(30_000),
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error || 'Chat is unavailable.');
 
     const reply = String(payload.content || '').trim();
+    if (!reply) throw new Error('The assistant did not return a reply.');
     const naturalPause = Math.min(3200, 850 + reply.length * 8);
     const remaining = naturalPause - (Date.now() - started);
     if (remaining > 0) await new Promise((resolve) => window.setTimeout(resolve, remaining));
@@ -122,8 +124,20 @@ const sendChatMessage = async (content) => {
     revealHandoff(payload.handoffReady === true);
   } catch (error) {
     typing?.remove();
-    const fallback = error instanceof Error ? error.message : 'Chat is temporarily unavailable.';
-    addChatMessage(`${fallback} You can reach Kat directly at kat.hervera@gmail.com.`, 'assistant', 'Chat notice');
+    chatConversation.pop();
+    sentMessage?.remove();
+    if (chatInput) chatInput.value = clean;
+    const fallback = error?.name === 'TimeoutError'
+      ? 'The assistant took too long to reply.'
+      : 'The assistant could not reply right now.';
+    const notice = addChatMessage(`${fallback} Your message is ready to retry. `, 'assistant', 'Chat notice');
+    if (notice) {
+      const email = document.createElement('a');
+      email.href = `mailto:kat.hervera@gmail.com?subject=Portfolio%20inquiry&body=${encodeURIComponent(clean)}`;
+      email.textContent = 'Email Kat instead';
+      email.style.textDecoration = 'underline';
+      notice.querySelector('p')?.appendChild(email);
+    }
   } finally {
     setChatBusy(false);
     chatInput?.focus();
@@ -151,12 +165,9 @@ chatQuick?.addEventListener('click', (event) => {
   if (option) void sendChatMessage(option.dataset.chatPrompt || '');
 });
 
-chatWithKat?.addEventListener('click', async () => {
+chatWithKat?.addEventListener('click', () => {
   if (chatBusy) return;
   if (chatHandoff) chatHandoff.hidden = true;
-  setChatBusy(true);
-  addChatMessage('Preparing Kat’s portfolio context for this conversation…', 'notice');
-  await new Promise((resolve) => window.setTimeout(resolve, 1200));
   chatMode = 'kat';
   if (chat) chat.dataset.mode = 'kat';
   if (chatName) chatName.textContent = 'Kat Arbiz';
@@ -166,6 +177,7 @@ chatWithKat?.addEventListener('click', async () => {
   if (chatDisclosure) chatDisclosure.textContent = 'Kat Arbiz is an AI agent · Request a personal follow-up anytime.';
   addChatMessage('You’re now chatting with Kat Arbiz.', 'notice');
   setChatBusy(false);
+  chatInput?.focus();
 });
 
 chatPersonalReply?.addEventListener('click', () => {

@@ -1,0 +1,20 @@
+{
+  "name": "kathervera-chat",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMIT",
+      "namespace_id": "2026120801",
+      "simple": { "limit": 8, "period": 60 }
+    },
+    {
+      "name": "CHAT_TRAFFIC_LIMIT",
+      "namespace_id": "2026120802",
+      "simple": { "limit": 30, "period": 60 }
+    }
+  ]
+}

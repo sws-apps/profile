@@ -1,10 +1,10 @@
-export const PROFESSIONAL_DATA_VERSION = "2026-08-23";
+export const PROFESSIONAL_DATA_VERSION = "2026-12-08";
 
 export const PROFESSIONAL_DATA = `
 PROFILE SOURCE OF TRUTH — UPDATED ${PROFESSIONAL_DATA_VERSION}
 
 PROFESSIONAL SUMMARY
-- Kat Hervera is based in the Philippines. She is a technology leader, AI developer, product and systems practitioner, and licensed professional teacher / educator and trainer.
+- Kat Arbiz, also known professionally as Kat Hervera, is based in the Philippines. She is a technology leader, AI developer, product and systems practitioner, and licensed professional teacher / educator and trainer.
 - She has 10+ years of experience across software development, product management, systems architecture, operations, technical training, and growth systems.
 - She has delivered 100+ systems, websites, and products across 8+ industries and has trained, mentored, or managed 500+ team members.
 - Her mission is to help create one million Filipino app-founder stories.
@@ -19,6 +19,13 @@ CURRENT AND PAST PROFESSIONAL EXPERIENCE
 - Technical Designer (UI/UX), digital products, 2018–2020: interface design and front-end implementation.
 - Technology, Systems, and Product Development, KMH Web And Tech Solutions, 2013–2025: web development, systems, and digital products across finance, e-commerce, education, automotive, real estate, and government.
 
+SYSTEMS ARCHITECTURE AND OPERATIONS LEADERSHIP
+- At Debt Aid Consulting International, Kat led marketing automation and used HubSpot chatflow and form reporting alongside Google Analytics in biweekly reviews to assess lead capture and follow-up.
+- At Scale With System, Kat leads client delivery for GoHighLevel funnels, pipelines, and follow-up workflows. For Giving Tree Lending, she audited pipeline stages and mapped follow-up workflows during onboarding.
+- Her Shopify work includes storefronts, product funnels, and conversion testing, including Father and Son PH. Her Shopify and Brevo training covers consent-aware customer sync, welcome and post-purchase emails, and end-to-end testing with test records.
+- Her leadership work includes setting delivery priorities, coordinating team handoffs, reviewing performance with clients, and training teams to run and troubleshoot workflows.
+- Public work examples are at https://kathervera.com/#systems-operations.
+
 ROBOTICS AND STEM TRAINING — VERIFIED BY CERTIFICATES AND PHOTOS
 - Robotics Technology II: 400-hour TVET qualification completed through Felta TechVoc Academy, a TESDA-accredited program, in December 2025.
 - MATRIX AI Robotics Certification Program: Associate Level, issued April 18, 2026.
@@ -27,7 +34,7 @@ ROBOTICS AND STEM TRAINING — VERIFIED BY CERTIFICATES AND PHOTOS
 - Kat's demonstrated robotics capabilities include mobile-robot assembly and setup; programming; motor and sensor configuration; USB and Bluetooth connectivity; calibration; debugging and fine-tuning; digital modeling; and mobile-robot operation.
 - Platforms include LEGO NXT / Mindstorms, LEGO Education, AISTEAM, and MATRIX robotics systems.
 - This training and her teaching background support her fit for robotics teacher, robotics technical-support, and robotics technologist opportunities. These are target role directions and capability areas, not claims that she has already held a job titled Robotics Support Engineer or Robotics Technologist.
-- Public evidence is available at https://kathervera.com/#leadership.
+- Public evidence is available at https://kathervera.com/#education.
 
 EDUCATION, LEADERSHIP, AND PROFESSIONAL TRAINING
 - Kat is a licensed professional teacher and works as an educator, technical trainer, curriculum developer, community builder, and mentor.
