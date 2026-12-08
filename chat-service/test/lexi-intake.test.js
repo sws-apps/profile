@@ -47,3 +47,11 @@ test("first replies, qualifying questions, and consulting handoffs carry no link
   }
 
 });
+
+test("renders a named training recommendation when the model omits its resource marker", () => {
+  const reply = finalizePortfolioResponse("The ai_builder program fits your learning goal.", "lexi");
+  assert.equal(reply.intakeStage, "guide");
+  assert.match(reply.content, /AI Builder Track/);
+  assert.match(reply.resources[0].url, /ai-builder-track/);
+  assert.equal(applyLexiIntakeLimit(reply, getLexiIntakeState({})).resources, undefined);
+});
