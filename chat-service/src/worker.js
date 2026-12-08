@@ -5,6 +5,8 @@ import {
 } from "./portfolio-prompt.js";
 import { finalizePortfolioResponse } from "./portfolio-response.js";
 
+import { applyLexiIntakeLimit, describeIntakeState, getLexiIntakeState } from "./lexi-intake.js";
+
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const ALLOWED_ORIGINS = new Set(["https://kathervera.com", "https://www.kathervera.com"]);
 const BODY_LIMIT = 32 * 1024;
@@ -68,6 +70,7 @@ export default {
     if (messages.at(-1)?.role !== "user") return json({ error: "A visitor message is required." }, 400);
 
     const mode = payload.mode === "kat" ? "kat" : "lexi";
+    const intake = mode === "lexi" ? getLexiIntakeState(payload) : null;
     const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
     try {
       const visitorLimit = await env.CHAT_RATE_LIMIT.limit({ key: visitor });
@@ -75,12 +78,15 @@ export default {
       const serviceLimit = await env.CHAT_TRAFFIC_LIMIT.limit({ key: "chat" });
       if (!serviceLimit.success) return json({ error: "The assistant is busy. Please try again shortly." }, 429);
 
+      const instructions = buildPortfolioInstructions(mode);
+      const system = intake ? instructions + "\n\n" + describeIntakeState(intake) : instructions;
       const result = await env.AI.run(MODEL, {
-        messages: [{ role: "system", content: buildPortfolioInstructions(mode) }, ...messages],
+        messages: [{ role: "system", content: system }, ...messages],
         max_tokens: 360,
         temperature: 0.25,
       });
-      return json(finalizePortfolioResponse(result.response, mode));
+      const reply = finalizePortfolioResponse(result.response, mode);
+      return json(intake ? applyLexiIntakeLimit(reply, intake) : reply);
     } catch (error) {
       console.error("Portfolio chat request failed", { name: error?.name, code: error?.code });
       return json({ error: "Kat’s AI assistant is temporarily unavailable." }, 503);

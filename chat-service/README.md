@@ -26,6 +26,13 @@ confirms a complete inquiry. Only then does the interface offer the handoff to
 the `Kat Arbiz` project-conversation agent. A personal follow-up is handled via
 Kat's real contact link; the service does not simulate human availability.
 
+## Intake and recommendations
+
+Lexi asks up to three intake questions before offering a recap or a next step.
+Review and confirmation are separate from qualification. The Worker returns
+links from `src/portfolio-resources.js`, and the site labels affiliate links.
+Update the catalog when booking, referral, portfolio, or program links change.
+
 ## Professional knowledge
 
 Both agents use `src/professional-data.js` as their shared, versioned source of

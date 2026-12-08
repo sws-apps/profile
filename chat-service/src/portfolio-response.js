@@ -1,3 +1,5 @@
+import { PORTFOLIO_RESOURCES } from "./portfolio-resources.js";
+
 export function finalizePortfolioResponse(content, mode) {
   let clean = String(content || "").trim();
   if (!clean || clean.length > 4_000) {
@@ -6,16 +8,29 @@ export function finalizePortfolioResponse(content, mode) {
 
   let intakeStage;
   if (mode === "lexi") {
-    const marker = clean.match(/\[\[LEXI_(COLLECTING|REVIEW|COMPLETE)\]\]\s*$/);
+    const marker = clean.match(/\[\[LEXI_(COLLECTING|REVIEW|COMPLETE|GUIDE)\]\]\s*$/);
     intakeStage = marker?.[1]?.toLowerCase() || "collecting";
     clean = clean
-      .replace(/\s*\[\[LEXI_(?:COLLECTING|REVIEW|COMPLETE)\]\]\s*$/, "")
+      .replace(/\s*\[\[LEXI_(?:COLLECTING|REVIEW|COMPLETE|GUIDE)\]\]\s*$/, "")
       .trim();
     if (!clean) throw new Error("Kat's chat returned an empty response.");
   }
 
+  const resourceMarker = clean.match(/\[\[RESOURCES:\s*([a-z0-9_, ]{1,120})\]\]\s*$/i);
+  const ids = new Set(resourceMarker?.[1].split(",").map(id => id.trim().toLowerCase()) || []);
+  const resources = [...ids]
+    .filter(id => Object.hasOwn(PORTFOLIO_RESOURCES, id))
+    .slice(0, 2)
+    .map(id => {
+      const { label, url, affiliate } = PORTFOLIO_RESOURCES[id];
+      return { label, url, affiliate: Boolean(affiliate) };
+    });
+  clean = clean.replace(/\s*\[\[RESOURCES:[^\]\n]*\]\]/gi, "").trim();
+  if (!clean) throw new Error("Kat's chat returned an empty response.");
+
   return {
     content: clean,
+    ...(resources.length ? { resources } : {}),
     ...(mode === "lexi"
       ? { intakeStage, handoffReady: intakeStage === "complete" }
       : {}),
