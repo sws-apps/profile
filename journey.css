@@ -418,3 +418,184 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
   *,*::before,*::after { scroll-behavior: auto!important; animation-duration: .001ms!important; animation-iteration-count: 1!important; transition-duration: .001ms!important; }
   .tilt-card { transform: none!important; }
 }
+
+/* Workflow case studies */
+.workflow-showcase {
+  margin-block: clamp(56px, 7vw, 96px);
+}
+
+.workflow-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.workflow-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #374466;
+  border-radius: var(--radius);
+  background: var(--dark);
+  color: var(--surface);
+  box-shadow: 0 24px 34px -30px rgba(15, 22, 60, .55);
+}
+
+.workflow-card__head,
+.workflow-card__body {
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.workflow-card__eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font: .72rem/1.4 var(--mono);
+}
+
+.workflow-card h4 {
+  margin: 0;
+  font: 720 clamp(1.35rem, 2.4vw, 2.05rem)/1.06 var(--display);
+  letter-spacing: -.025em;
+}
+
+.workflow-map {
+  --connector: #a58bee;
+  --map-gap: clamp(17px, 2.2vw, 30px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: var(--map-gap);
+  min-height: 196px;
+  margin: 0;
+  padding: 20px clamp(14px, 1.8vw, 24px);
+  list-style: none;
+  border-block: 1px solid #2b3657;
+  background:
+    radial-gradient(circle, rgba(174, 150, 255, .28) 1px, transparent 1px) 0 0 / 15px 15px,
+    linear-gradient(110deg, #131d39, #221b3e);
+}
+
+.workflow-map__step {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.workflow-map__step:not(:last-child)::after {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 100%;
+  width: var(--map-gap);
+  height: 8px;
+  background: var(--connector);
+  clip-path: polygon(0 42%, calc(100% - 5px) 42%, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 5px) 58%, 0 58%);
+  content: "";
+}
+
+.workflow-map__node {
+  display: grid;
+  gap: 4px;
+  padding: clamp(9px, 1vw, 13px);
+  border: 1px solid #655193;
+  border-radius: 10px;
+  background: #141d37;
+  overflow-wrap: break-word;
+}
+
+.workflow-map__node small {
+  color: #d0bbff;
+  font: .69rem/1.25 var(--mono);
+}
+
+.workflow-map__node b {
+  font: 700 clamp(.95rem, 1.35vw, 1.12rem)/1.12 var(--display);
+}
+
+.workflow-map__node span {
+  color: #c4cde4;
+  font-size: .76rem;
+  line-height: 1.4;
+}
+
+.workflow-map__node--handoff {
+  border-color: #aa8950;
+  background: linear-gradient(135deg, #2c2635, #1c2239);
+}
+
+.workflow-map__node--handoff small {
+  color: var(--gold);
+}
+
+.workflow-map__step--merge {
+  gap: 10px;
+  padding-right: 14px;
+}
+
+.workflow-map__step--merge::before {
+  position: absolute;
+  inset: 25% 0;
+  left: auto;
+  width: 14px;
+  border: 1px solid var(--connector);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+  content: "";
+}
+
+.workflow-card__body p {
+  margin: 0 0 14px;
+  color: #d3dbef;
+  font-size: .94rem;
+  line-height: 1.55;
+}
+
+.workflow-card__body a {
+  display: inline-block;
+  margin: 0 15px 3px 0;
+  color: #e4d8ff;
+  font: .73rem/1.45 var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.workflow-card__body a:hover,
+.workflow-card__body a:focus-visible {
+  color: var(--gold);
+}
+
+@media (max-width: 1040px) {
+  .workflow-showcase__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .workflow-map {
+    --map-gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .workflow-map__step:not(:last-child)::after {
+    top: 100%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: var(--map-gap);
+    clip-path: polygon(42% 0, 58% 0, 58% calc(100% - 5px), 100% calc(100% - 5px), 50% 100%, 0 calc(100% - 5px), 42% calc(100% - 5px));
+  }
+
+  .workflow-map__step--merge {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+    padding: 0 0 12px;
+  }
+
+  .workflow-map__step--merge::before {
+    inset: auto 25% 0;
+    width: auto;
+    height: 12px;
+    border: 1px solid var(--connector);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+  }
+}

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="journey.css?v=20261209-product-grid" />
+  <link rel="stylesheet" href="journey.css?v=20261209-workflows" />
   <link rel="stylesheet" href="motion-v2.css?v=20261207" />
 </head>
 <body data-experience="motion-v2">
@@ -78,7 +78,7 @@
       <nav class="capability-strip" aria-label="Explore what I do">
         <ul class="shell">
           <li><a href="#work" rel="nofollow">Build AI-Powered Systems <span aria-hidden="true">↗</span></a></li>
-          <li><a href="#systems-operations" rel="nofollow">Automate Business Workflows <span aria-hidden="true">↗</span></a></li>
+          <li><a href="#automation-workflows" rel="nofollow">Automate Business Workflows <span aria-hidden="true">↗</span></a></li>
           <li><a href="#proof" rel="nofollow">Grow with Data-Driven Strategies <span aria-hidden="true">↗</span></a></li>
           <li><a href="#advocacy" rel="nofollow">Learn &amp; Collaborate with a Thriving Community <span aria-hidden="true">↗</span></a></li>
         </ul>
@@ -150,7 +150,7 @@
                 </div>
                 <div class="project-case__result">
                   <h5>About 12 clients closed in under two weeks</h5>
-                  <p>Our team&rsquo;s estimate works out to about 0.86 clients per calendar day using a 14-day baseline. Some days had no closes and others had several.</p>
+                  <p>That’s our team’s estimate from the acquisition work. I tested how we picked up iMessage conversations and used what each prospect had shared to guide the follow-up.</p>
                 </div>
                 <div class="project-card__foot project-case__links">
                   <a href="https://bluereplies.com/" target="_blank" rel="noopener nofollow">Visit BlueReplies <span aria-hidden="true">↗</span></a>
@@ -168,7 +168,7 @@
                 <h4 id="blueprojects-title">BlueProjects</h4>
                 <p>An internal delivery workspace that carries the context from lead conversations into onboarding, project work, and client follow-ups.</p>
                 <div class="project-case__story">
-                  <h5>From signed client to paid active projects</h5>
+                  <h5>From signed client to active project</h5>
                   <p>I helped clients set up their AI workflows and used BlueProjects to coordinate delivery. Each client gets a project record that can bring together BlueReplies iMessage threads, WhatsApp, Slack, email, and call notes. We configure API keys where required and can use a remote browser to carry out approved work in connected platforms.</p>
                   <p>Claude Code runs inside BlueProjects through its native CLI. The workspace automatically saves relevant messages, decisions, and project activity as client-specific context. Claude uses that record to adapt reply drafts as plans change, flag when a follow-up is due, and surface tasks or blockers ahead of milestones. The team reviews drafts before sending.</p>
                 </div>
@@ -269,6 +269,100 @@
             <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Creator tool</em></span><img src="images/products/caputi-studio.jpg" alt="Caputi Studio local-first screen recorder interface" loading="lazy" /><span class="project-card__status"><i></i> Product roadmap</span></div><div class="project-card__body"><div class="project-card__meta"><span>Product</span><span>Local-first</span><b>04</b></div><h3>Caputi Studio</h3><p>A local-first screen recorder capturing screen, camera, microphone, and system audio—with a roadmap toward transcripts, AI summaries, cinematic editing, and auto-generated SOPs.</p><div class="project-card__foot"><ul><li>SvelteKit</li><li>OPFS</li><li>Whisper</li></ul><a href="https://caputistudio.vibecodingph.com/" target="_blank" rel="noopener nofollow">Open Caputi Studio <span aria-hidden="true">↗</span></a></div></div></article>
           </div>
         </div>
+        <section class="workflow-showcase" id="automation-workflows" aria-labelledby="automation-workflows-title">
+          <div class="systems-work__head">
+            <h3 id="automation-workflows-title">The systems <em>behind the work.</em></h3>
+            <p>When I design a workflow, I start with what the team needs to do next. These four examples show what starts the work, where the tools help, and who takes it from there.</p>
+          </div>
+          <div class="workflow-showcase__grid">
+            <article class="workflow-card" aria-labelledby="workflow-blue-title">
+              <header class="workflow-card__head">
+                <p class="workflow-card__eyebrow">BlueReplies + BlueProjects · Client delivery</p>
+                <h4 id="workflow-blue-title">Carry the first conversation into delivery</h4>
+              </header>
+              <ol class="workflow-map" role="list" aria-label="BlueReplies to BlueProjects workflow">
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>BlueReplies</small><b>Lead replies</b><span>Capture iMessage context for follow-up.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>BlueProjects</small><b>Client signs</b><span>Bring conversations and decisions into the project.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node workflow-map__node--handoff"><small>Claude Code + team</small><b>Review the next step</b><span>AI drafts a reply. The team reviews it.</span></div>
+                </li>
+              </ol>
+              <div class="workflow-card__body">
+                <p>I tested BlueReplies in our acquisition workflow and helped clients set up their AI workflows during delivery. Keeping the original conversation with the project gives the person taking over the details they need to follow through.</p>
+                <a href="#blueprojects-title">Read the BlueProjects case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article class="workflow-card" aria-labelledby="workflow-hubspot-title">
+              <header class="workflow-card__head">
+                <p class="workflow-card__eyebrow">HubSpot + Google Analytics · Debt Aid</p>
+                <h4 id="workflow-hubspot-title">Turn lead activity into a decision</h4>
+              </header>
+              <ol class="workflow-map" role="list" aria-label="Debt Aid biweekly reporting workflow">
+                <li class="workflow-map__step workflow-map__step--merge">
+                  <div class="workflow-map__node"><small>HubSpot</small><b>Chat and forms</b></div>
+                  <div class="workflow-map__node"><small>Google Analytics</small><b>Website traffic</b></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>Reporting cadence</small><b>Biweekly review</b><span>Compare traffic with lead activity.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node workflow-map__node--handoff"><small>Marketing team</small><b>Pick the next fix</b><span>Prioritize changes to pages and forms.</span></div>
+                </li>
+              </ol>
+              <div class="workflow-card__body">
+                <p>As marketing automation team lead, I used both reports to look at where inquiries came from and where the team should focus. The HubSpot snapshot shows 92 chatflow conversations in one reporting period.</p>
+                <a href="images/products/daci-hubspot-report.jpg" target="_blank" rel="noopener">Open the HubSpot report <span aria-hidden="true">↗</span></a>
+                <a href="#debt-aid-case">Read the Debt Aid case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article class="workflow-card" aria-labelledby="workflow-ghl-title">
+              <header class="workflow-card__head">
+                <p class="workflow-card__eyebrow">GoHighLevel · Giving Tree Lending</p>
+                <h4 id="workflow-ghl-title">Give recruiting follow-up a clear owner</h4>
+              </header>
+              <ol class="workflow-map" role="list" aria-label="Giving Tree Lending recruiting workflow">
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>GoHighLevel CRM</small><b>Tag the contact</b><span>Use the candidate’s recruiting role.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>SMS + email</small><b>Invite them to book</b><span>Send follow-up based on the role tag.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node workflow-map__node--handoff"><small>Recruiting team</small><b>Take over at booking</b><span>Manage the call and record agreement status.</span></div>
+                </li>
+              </ol>
+              <div class="workflow-card__body">
+                <p>I audited Giving Tree Lending’s GoHighLevel pipeline and mapped how the existing recruiting sequences fit into the team’s process. The handoff makes it clear who owns the appointment and agreement after someone books.</p>
+                <a href="gohighlevel-automations.html">View GoHighLevel automation examples <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+            <article class="workflow-card" aria-labelledby="workflow-shopify-title">
+              <header class="workflow-card__head">
+                <p class="workflow-card__eyebrow">Shopify + Brevo · Training lab</p>
+                <h4 id="workflow-shopify-title">Prove the welcome flow before launch</h4>
+              </header>
+              <ol class="workflow-map" role="list" aria-label="Shopify and Brevo welcome email test">
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>Shopify</small><b>Shopper opts in</b><span>Start with a test signup that gives consent.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node"><small>PushOwl + Brevo</small><b>Sync and send</b><span>Sync consent and trigger the welcome email.</span></div>
+                </li>
+                <li class="workflow-map__step">
+                  <div class="workflow-map__node workflow-map__node--handoff"><small>Test check</small><b>Confirm delivery</b><span>Check the contact record, run log, and inbox.</span></div>
+                </li>
+              </ol>
+              <div class="workflow-card__body">
+                <p>In my ecommerce training, I take learners from one test signup to a welcome email they can see in their inbox. They check the consent record and the workflow run so they can trace where a future send went wrong.</p>
+                <a href="#shopify-work-title">See my Shopify work <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        </section>
         <div class="micro-products reveal" aria-label="More products">
           <span class="micro-products__label">Also shipped</span>
           <a href="https://sbalabat.gov-ph.net/" target="_blank" rel="noopener nofollow"><span class="micro-products__thumb"><img src="images/products/sb-ai-app.jpg" alt="SB AI App public service website interface" loading="lazy" /></span><span class="micro-products__copy"><b>SB AI App</b><small>AI · PWA · Sold</small></span><i aria-hidden="true">↗</i></a>
