@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=DM+Mono:wght@300;400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="journey.css?v=20261209-work-order" />
+  <link rel="stylesheet" href="journey.css?v=20261209-work-groups" />
   <link rel="stylesheet" href="motion-v2.css?v=20261207" />
 </head>
 <body data-experience="motion-v2">
@@ -135,7 +135,7 @@
             <p>I lead the people who run the systems I build. As a team lead at Debt Aid, a founder at Scale With System, and a co-founder and CTO at Six Figure Ecom, I’ve set delivery priorities, coordinated handoffs, reviewed performance with clients, and trained teams to run and troubleshoot workflows.</p>
           </div>
 
-          <div class="project-deck systems-work__grid">
+          <div class="project-deck systems-work__grid systems-work__grid--paired">
             <article class="project-card project-card--case reveal" id="bluereplies" aria-labelledby="bluereplies-title">
               <div class="project-card__visual">
                 <img src="images/products/bluereplies.jpg" alt="BlueReplies website showing a sample iMessage conversation on an iPhone" width="1200" height="750" loading="lazy" decoding="async" />
@@ -177,18 +177,6 @@
                   <p>The delivery team can see what was promised, what the client is waiting on, and who needs to act, with the original conversation alongside the project timeline.</p>
                 </div>
                 <div class="project-card__foot project-case__links"><span>Internal team workspace</span></div>
-              </div>
-            </article>
-
-            <article class="project-card project-card--case reveal" aria-labelledby="shopify-work-title">
-              <a class="project-card__visual" href="images/products/father-and-son.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the Father and Son PH Shopify storefront screenshot">
-                <img src="images/products/father-and-son.jpg" width="1460" height="662" alt="Father and Son PH ecommerce storefront" loading="lazy" decoding="async" />
-              </a>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span>Ecommerce</span><span>Integration training</span></div>
-                <h4 id="shopify-work-title">Shopify storefronts and automation</h4>
-                <p>I’ve worked on storefronts, product funnels, and conversion testing, including Father and Son PH. In my Shopify and Brevo training, I demonstrate customer and consent syncing, welcome and post-purchase emails, and how to verify the flow with test records.</p>
-                <div class="project-card__foot project-case__links"><a href="#father-and-son-case" rel="nofollow">Father and Son PH case study <span aria-hidden="true">↓</span></a></div>
               </div>
             </article>
           </div>
@@ -239,28 +227,41 @@
               </div>
             </div>
           </article>
-          <article class="project-card project-card--case project-card--report reveal" aria-labelledby="hubspot-work-title">
-            <a class="project-card__visual" href="images/products/daci-hubspot-report.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the HubSpot report screenshot">
-              <img src="images/products/daci-hubspot-report.jpg" width="1018" height="682" alt="HubSpot dashboard chart showing the number of conversations handled by the lead generation chatflow" loading="lazy" decoding="async" />
-            </a>
-            <div class="project-card__body">
-              <div class="project-card__meta"><span>CRM reporting</span><span>Team leadership</span></div>
-              <h3 id="hubspot-work-title">HubSpot at Debt Aid</h3>
-              <p>As marketing automation team lead, I managed the systems behind lead capture and follow-up. I used HubSpot chatflow and form reporting alongside Google Analytics in biweekly reviews to see where inquiries came from and what needed attention.</p>
-              <div class="project-card__foot project-case__links"><a href="#debt-aid-case" rel="nofollow">Debt Aid case study <span aria-hidden="true">↓</span></a></div>
-            </div>
-          </article>
-          <article class="project-card project-card--case project-card--report reveal" aria-labelledby="ghl-work-title">
-            <a class="project-card__visual" href="images/products/sws-gohighlevel-tutorial.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the GoHighLevel funnel editor screenshot">
-              <img src="images/products/sws-gohighlevel-tutorial.jpg" width="480" height="224" alt="GoHighLevel funnel editor showing a webinar signup page and its layout controls" loading="lazy" decoding="async" />
-            </a>
-            <div class="project-card__body">
-              <div class="project-card__meta"><span>Workflow architecture</span><span>Client onboarding</span></div>
-              <h3 id="ghl-work-title">GoHighLevel at Scale With System</h3>
-              <p>My team and I connect funnels, CRM pipelines, and automated follow-up. For Giving Tree Lending, I audited the opportunities and pipeline stages and mapped follow-up workflows during client onboarding.</p>
-              <div class="project-card__foot project-case__links"><a href="https://kommodo.ai/recordings/X2fapQVRNLQd9Ay2TRoG" target="_blank" rel="noopener nofollow">Watch funnel editor tutorial <span aria-hidden="true">↗</span></a><a href="https://subaccount.scalewithsystem.com/" target="_blank" rel="noopener nofollow">Scale With System CRM <span aria-hidden="true">↗</span></a></div>
-            </div>
-          </article>
+          <div class="project-deck systems-work__grid project-deck__row">
+            <article class="project-card project-card--case reveal" aria-labelledby="hubspot-work-title">
+              <a class="project-card__visual" href="images/products/daci-hubspot-report.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the HubSpot report screenshot">
+                <img src="images/products/daci-hubspot-report.jpg" width="1018" height="682" alt="HubSpot dashboard chart showing the number of conversations handled by the lead generation chatflow" loading="lazy" decoding="async" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>CRM reporting</span><span>Team leadership</span></div>
+                <h3 id="hubspot-work-title">HubSpot at Debt Aid</h3>
+                <p>As marketing automation team lead, I managed the systems behind lead capture and follow-up. I used HubSpot chatflow and form reporting alongside Google Analytics in biweekly reviews to see where inquiries came from and what needed attention.</p>
+                <div class="project-card__foot project-case__links"><a href="#debt-aid-case" rel="nofollow">Debt Aid case study <span aria-hidden="true">↓</span></a></div>
+              </div>
+            </article>
+            <article class="project-card project-card--case reveal" aria-labelledby="ghl-work-title">
+              <a class="project-card__visual" href="images/products/sws-gohighlevel-tutorial.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the GoHighLevel funnel editor screenshot">
+                <img src="images/products/sws-gohighlevel-tutorial.jpg" width="480" height="224" alt="GoHighLevel funnel editor showing a webinar signup page and its layout controls" loading="lazy" decoding="async" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Workflow architecture</span><span>Client onboarding</span></div>
+                <h3 id="ghl-work-title">GoHighLevel at Scale With System</h3>
+                <p>My team and I connect funnels, CRM pipelines, and automated follow-up. For Giving Tree Lending, I audited the opportunities and pipeline stages and mapped follow-up workflows during client onboarding.</p>
+                <div class="project-card__foot project-case__links"><a href="https://kommodo.ai/recordings/X2fapQVRNLQd9Ay2TRoG" target="_blank" rel="noopener nofollow">Watch funnel editor tutorial <span aria-hidden="true">↗</span></a><a href="https://subaccount.scalewithsystem.com/" target="_blank" rel="noopener nofollow">Scale With System CRM <span aria-hidden="true">↗</span></a></div>
+              </div>
+            </article>
+            <article class="project-card project-card--case reveal" aria-labelledby="shopify-work-title">
+              <a class="project-card__visual" href="images/products/father-and-son.jpg" target="_blank" rel="noopener nofollow" aria-label="Open the Father and Son PH Shopify storefront screenshot">
+                <img src="images/products/father-and-son.jpg" width="1460" height="662" alt="Father and Son PH ecommerce storefront" loading="lazy" decoding="async" />
+              </a>
+              <div class="project-card__body">
+                <div class="project-card__meta"><span>Ecommerce</span><span>Integration training</span></div>
+                <h3 id="shopify-work-title">Shopify storefronts and automation</h3>
+                <p>I’ve worked on storefronts, product funnels, and conversion testing, including Father and Son PH. In my Shopify and Brevo training, I demonstrate customer and consent syncing, welcome and post-purchase emails, and how to verify the flow with test records.</p>
+                <div class="project-card__foot project-case__links"><a href="#father-and-son-case" rel="nofollow">Father and Son PH case study <span aria-hidden="true">↓</span></a></div>
+              </div>
+            </article>
+          </div>
           <article class="project-card project-card--feature tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Live product</em></span><img src="images/products/sales-coach-ai.jpg" alt="Sales Coach AI live coaching dashboard" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>Sales intelligence</span><b>01</b></div><h3>Sales Coach AI</h3><p>A real-time coaching platform combining call intelligence, adaptive conversation frameworks, role-play practice, and contextual guidance during live customer conversations.</p><div class="project-card__foot"><ul><li>Adaptive coaching</li><li>Live cues</li><li>AI routing</li></ul><a href="https://web-production-c8648.up.railway.app/coach" target="_blank" rel="noopener nofollow">Open Sales Coach AI <span aria-hidden="true">↗</span></a></div></div></article>
           <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>People platform</em></span><img src="images/products/eldenhr.jpg" alt="EldenHR people platform interface" loading="lazy" /><span class="project-card__status"><i></i> Active development</span></div><div class="project-card__body"><div class="project-card__meta"><span>AI</span><span>HR + Learning</span><b>02</b></div><h3>EldenHR</h3><p>An AI-powered people platform spanning assessment, hiring, onboarding, learning paths, training engagement, and workforce administration.</p><div class="project-card__foot"><ul><li>Talent workflows</li><li>Learning design</li></ul><a href="https://web-production-49278.up.railway.app/" target="_blank" rel="noopener nofollow">View live <span aria-hidden="true">↗</span></a></div></div></article>
           <article class="project-card tilt-card reveal"><div class="project-card__visual"><span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><em>Public service</em></span><img src="images/products/govph-ai.jpg" alt="GovPH-AI local government platform interface" loading="lazy" /><span class="project-card__status"><i></i> Private platform</span></div><div class="project-card__body"><div class="project-card__meta"><span>GovTech</span><span>Multi-tenant</span><b>03</b></div><h3>GovPH-AI</h3><p>A platform for Philippine local governments connecting public websites, citizen services, document processing, and administrative operations.</p><div class="project-card__foot"><ul><li>Citizen services</li><li>OCR workflows</li></ul><a href="https://quezon-quezon.govaiph.gov-ph.net/" target="_blank" rel="noopener nofollow">View public pilot <span aria-hidden="true">↗</span></a></div></div></article>
