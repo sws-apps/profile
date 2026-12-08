@@ -155,9 +155,10 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 }
 
 .hero__tag { max-width: 52ch; margin: 0; color: #e0e5fb; font-size: clamp(1rem, 1.3vw, 1.2rem); }
+.hero__content { --hero-action-padding: 23px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .hero__actions .button {
-  padding-inline: 23px;
+  padding-inline: var(--hero-action-padding);
   font-family: var(--body);
   font-size: .94rem;
   font-weight: 700;
@@ -172,6 +173,7 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
   gap: 7px;
   min-height: 44px;
   margin-top: 5px;
+  margin-inline-start: calc(var(--hero-action-padding) + 1px);
   color: var(--gold);
   font-size: .9rem;
   font-weight: 700;
@@ -572,7 +574,8 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 @media (max-width: 580px) {
   .shell { width: min(calc(100% - 28px),var(--shell)); }.section-title,.intersection__title { font-size: clamp(3.05rem,15vw,4.7rem); }.section-label { margin-bottom: 20px; }
   .nav__wordmark { font-size: 1rem; }
-  .hero__actions .button { min-height: 46px; padding-inline: 15px; font-size: .84rem; }
+  .hero__content { --hero-action-padding: 15px; }
+  .hero__actions .button { min-height: 46px; font-size: .84rem; }
   .hero__trust { font-size: .71rem; }
   .hero__trust::before { display: none; }
   .signal-strip__grid>div { grid-template-columns: 1fr; gap: 7px; min-height: 125px; }.signal-strip strong { font-size: 2.4rem; }
