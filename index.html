@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    if (location.pathname === "/index.html") {
+      location.replace("/" + location.search + location.hash);
+    }
+  </script>
+  <link rel="canonical" href="https://kathervera.com/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kat Arbiz — From using AI to building with AI</title>
   <meta name="description" content="Kat Arbiz is an AI Automation Architect, Product Strategist, STEM &amp; Robotics Educator, and Founder helping businesses build intelligent systems and empowering Filipino talent." />
