@@ -511,7 +511,6 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 }
 .education-credentials strong { display: block; color: var(--paper); font-weight: 720; }
 .education-credentials li > span { display: block; margin-top: 4px; color: var(--muted); font-size: .86rem; }
-.education-credentials li > a { display: inline-block; margin-top: 8px; color: var(--paper); font-size: .84rem; text-underline-offset: .18em; }
 .education-credentials + .robotics-proof { margin-top: 24px; }
 
 .robotics-proof { position: relative; overflow: hidden; margin-top: 90px; padding: clamp(26px,4vw,48px); border: 1px solid rgba(var(--accent-rgb),.34); border-radius: var(--radius); color: var(--paper); background: linear-gradient(145deg,rgba(var(--accent-rgb),.1),transparent 34%),var(--dark-2); box-shadow: 0 35px 80px -58px rgba(0,0,0,.75); }.robotics-proof::before { content: ""; position: absolute; inset: 0; opacity: .34; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size: 54px 54px; }.robotics-proof>* { position: relative; z-index: 1; }
