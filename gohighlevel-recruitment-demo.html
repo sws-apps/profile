@@ -1,0 +1,321 @@
+<!doctype html>
+<!-- Interactive walkthrough of a documented process using fictional sample data. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071127">
+  <title>Recruitment follow-up · Demo stage</title>
+  <style>
+    :root {
+      --ink: #111b36;
+      --muted: #46516b;
+      --paper: #f5f5ff;
+      --accent: #6032c8;
+      --accent-light: #efe7ff;
+      --gold: #efcb85;
+      --line: #d9d8e8;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 system-ui, sans-serif; }
+    h1, h2, p { margin: 0; }
+    button { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #9a71ff; outline-offset: 3px; }
+    .shell { width: min(100% - 36px, 1100px); margin-inline: auto; }
+    .hero { padding: 20px 0 38px; background: #071127; color: #fff; }
+    .hero a { display: inline-flex; min-height: 44px; align-items: center; color: var(--gold); text-underline-offset: .25em; }
+    .eyebrow { margin-block: 18px 6px; color: var(--gold); font-size: .85rem; font-weight: 650; }
+    h1 { max-width: 22ch; font-size: clamp(2rem, 5vw, 4.1rem); line-height: 1.03; letter-spacing: -.055em; }
+    .intro { max-width: 64ch; margin-top: 12px; color: #d1d9ef; }
+    main { padding-block: 24px 48px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .badge { color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .controls button, .controls select {
+      min-height: 44px; padding: 8px 14px; border: 1px solid #bdbbd3; border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer;
+    }
+    .controls .primary { min-width: 126px; border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 750; }
+    .controls select { font: inherit; cursor: pointer; }
+    .controls button:disabled { opacity: .52; cursor: default; }
+    .stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+    .panel { min-width: 0; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .workflow { background: radial-gradient(circle, #cfc0ed 1px, transparent 1px) 0 0 / 16px 16px, #f7f2ff; }
+    h2 { font-size: 1.3rem; letter-spacing: -.025em; }
+    .steps { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .steps li { position: relative; }
+    .steps li + li::before { position: absolute; bottom: 100%; left: 26px; width: 2px; height: 12px; background: #9d80d9; content: ""; }
+    .step {
+      width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+      border: 1px solid #c8badd; border-radius: 9px; background: white; color: var(--ink);
+      text-align: left; font-weight: 660; cursor: pointer;
+    }
+    .step span { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 auto; border-radius: 8px; background: var(--accent-light); color: var(--accent); font-size: .83rem; }
+    .step:hover { border-color: var(--accent); }
+    .step.is-done span { background: var(--accent); color: #fff; }
+    .step[aria-current="step"] { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+    .step.handoff span { background: #f9e9c9; color: #745013; }
+    .step.handoff[aria-current="step"] { border-color: #9d691c; outline-color: #9d691c; }
+    .record > p, .empty { margin-top: 5px; color: var(--muted); }
+    dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-block: 20px; }
+    dt { color: var(--muted); font-size: .85rem; }
+    dd { margin: 2px 0 0; font-weight: 700; }
+    .activity { margin: 0; padding-left: 1.25em; }
+    .activity li { padding-block: 5px; }
+    .activity li::marker { color: var(--accent); }
+    .caption {
+      position: sticky; bottom: 8px; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;
+      min-height: 64px; margin-top: 16px; padding: 12px 16px; border-radius: 12px; background: #15203b;
+      color: #fff; box-shadow: 0 8px 25px #07112730;
+    }
+    .caption p { flex: 1 1 36ch; }
+    .caption.is-complete p { color: var(--gold); }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border: 1px solid #b9abd5; border-radius: 50%; }
+    .dot.is-done { background: #b9a5ff; }
+    .dot.is-current { background: var(--gold); border-color: var(--gold); }
+    @media (max-width: 720px) {
+      .stage { grid-template-columns: minmax(0, 1fr); }
+    }
+    .embedded .hero, .embedded .related { display: none; }
+    .embedded .shell { width: min(100% - 24px, 1100px); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <a href="gohighlevel-automations.html#recruitment-follow-up">← GoHighLevel automation work</a>
+      <p class="eyebrow">Giving Tree Lending · GoHighLevel</p>
+      <h1>Recruitment follow-up</h1>
+      <p class="intro">Follow a sample candidate from the first role tag through SMS and email outreach, appointment booking, and the handoff to the recruiting team.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="toolbar">
+      <p class="badge">Interactive walkthrough · Fictional sample data</p>
+      <div class="controls" aria-label="Demo controls">
+        <button type="button" id="prev" disabled>Previous</button>
+        <button type="button" id="next">Next</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="1.25" selected>1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <button type="button" id="play" class="primary">Play demo</button>
+      </div>
+    </div>
+    <div class="stage">
+      <section class="panel workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">Workflow steps</h2>
+        <ol class="steps" id="steps" role="list"></ol>
+      </section>
+
+      <section class="panel record" aria-labelledby="record-title">
+        <h2 id="record-title">Sample pipeline record</h2>
+        <p>Maya Santos · Recruiting candidate</p>
+        <dl>
+          <div><dt>Role tag</dt><dd id="role">Untagged</dd></div>
+          <div><dt>Pipeline stage</dt><dd id="stage">New contact</dd></div>
+          <div><dt>Appointment</dt><dd id="appointment">Unbooked</dd></div>
+          <div><dt>Next owner</dt><dd id="owner">Recruiting intake</dd></div>
+        </dl>
+        <h2>Run activity</h2>
+        <p class="empty" id="empty">Activity will appear as the workflow runs.</p>
+        <ol class="activity" id="activity"></ol>
+      </section>
+    </div>
+    <div class="caption" id="caption">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p id="caption-text" role="status">Press Play demo or choose a workflow step.</p>
+    </div>
+    <noscript><p>Enable JavaScript to play the walkthrough.</p></noscript>
+  </main>
+
+  <script>
+    const steps = [
+      {
+        title: 'Tag the candidate',
+        caption: 'Recruiting intake adds a role tag so the contact gets the corresponding follow-up.',
+        activity: 'Role tag applied to Maya Santos.',
+        changes: { role: 'Loan officer candidate', stage: 'Tagged' }
+      },
+      {
+        title: 'Start role-based outreach',
+        caption: 'The matching sequence prepares SMS and email booking invites for this role.',
+        activity: 'Role-based booking sequence started.',
+        changes: { stage: 'In outreach', owner: 'Follow-up sequence' }
+      },
+      {
+        title: 'Send booking invites',
+        caption: 'The sequence invites Maya to book a call by SMS and email. The run log shows both channels.',
+        activity: 'SMS and email booking invites simulated.',
+        changes: { stage: 'Invited to book' }
+      },
+      {
+        title: 'Record the booking',
+        caption: 'Maya books a sample call. The appointment is now visible on the pipeline record.',
+        activity: 'Sample appointment booked.',
+        changes: { stage: 'Call booked', appointment: 'Booked' }
+      },
+      {
+        title: 'Hand off to recruiting',
+        caption: 'The recruiting team takes over the appointment and records the agreement status when it has an update.',
+        activity: 'Handoff recorded. Agreement status pending.',
+        changes: { stage: 'Agreement pending', owner: 'Recruiting team' }
+      }
+    ];
+
+    const get = (id) => document.getElementById(id);
+    const caption = get('caption-text');
+    const playButton = get('play');
+    const speedControl = get('speed');
+    const initial = { role: 'Untagged', stage: 'New contact', appointment: 'Unbooked', owner: 'Recruiting intake' };
+    const query = new URLSearchParams(location.search);
+    document.documentElement.classList.toggle('embedded', query.get('embed') === '1');
+    const listeners = new Set();
+    let index = -1;
+    let timer;
+    let playing = false;
+    let complete = false;
+    let started = false;
+    const requestedSpeed = query.get('speed');
+    if ([...speedControl.options].some((option) => option.value === requestedSpeed)) {
+      speedControl.value = requestedSpeed;
+    }
+
+    const stepCaption = (i) => 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i].caption;
+    const state = () => ({ step: index < 0 ? null : index + 1, total: steps.length, playing, caption: caption.textContent });
+
+    const stepButtons = steps.map(({ title }, i) => {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const number = document.createElement('span');
+      number.textContent = i + 1;
+      number.setAttribute('aria-hidden', 'true');
+      button.type = 'button';
+      button.className = i === steps.length - 1 ? 'step handoff' : 'step';
+      button.append(number, document.createTextNode(title));
+      button.addEventListener('click', () => goTo(i + 1));
+      item.append(button);
+      get('steps').append(item);
+      return button;
+    });
+
+    const dots = steps.map(() => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      get('dots').append(dot);
+      return dot;
+    });
+
+    function render() {
+      const record = { ...initial };
+      const events = steps.slice(0, index + 1).map(({ changes, activity }) => {
+        Object.assign(record, changes);
+        const item = document.createElement('li');
+        item.textContent = activity;
+        return item;
+      });
+      for (const [field, value] of Object.entries(record)) get(field).textContent = value;
+      get('activity').replaceChildren(...events);
+      get('empty').hidden = events.length > 0;
+      stepButtons.forEach((button, i) => {
+        button.classList.toggle('is-done', i < index || complete);
+        if (i === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+        dots[i].classList.toggle('is-done', i < index || complete);
+        dots[i].classList.toggle('is-current', i === index);
+      });
+      playButton.textContent = playing ? 'Stop' : started || index === steps.length - 1 ? 'Replay demo' : 'Play demo';
+      get('prev').disabled = index <= 0;
+      get('next').disabled = index === steps.length - 1;
+      get('caption').classList.toggle('is-complete', complete);
+      caption.textContent = complete ? 'Done: The call is booked and the recruiting team owns the next action.'
+        : index >= 0 ? stepCaption(index) : 'Press Play demo or choose a workflow step.';
+      for (const notify of listeners) {
+        try { notify(); } catch (error) { console.error(error); }
+      }
+    }
+
+    function cancel() {
+      clearTimeout(timer);
+      playing = false;
+    }
+
+    function goTo(step) {
+      if (!Number.isFinite(step)) return;
+      cancel();
+      complete = false;
+      index = Math.min(steps.length, Math.max(1, Math.trunc(step))) - 1;
+      render();
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      timer = setTimeout(() => {
+        if (index === steps.length - 1) {
+          cancel();
+          complete = true;
+        } else {
+          index += 1;
+        }
+        render();
+        schedule();
+      }, 6000 / Number(speedControl.value));
+    }
+
+    function play() {
+      if (playing) return;
+      index = 0;
+      started = true;
+      complete = false;
+      playing = true;
+      render();
+      schedule();
+    }
+
+    function stop() {
+      if (!playing) return;
+      cancel();
+      render();
+    }
+
+    function reset() {
+      cancel();
+      started = false;
+      complete = false;
+      index = -1;
+      render();
+    }
+
+    playButton.addEventListener('click', () => playing ? stop() : play());
+    get('prev').addEventListener('click', () => goTo(index));
+    get('next').addEventListener('click', () => goTo(index + 2));
+    speedControl.addEventListener('change', schedule);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') stop();
+    });
+
+    window.demo = {
+      title: 'Recruitment follow-up',
+      steps: steps.map(({ title }, i) => ({ n: i + 1, title, caption: stepCaption(i) })),
+      goto: goTo,
+      next: () => goTo(index + 2),
+      prev: () => goTo(index),
+      play,
+      stop,
+      reset,
+      state,
+      onChange: (callback) => {
+        if (typeof callback === 'function') listeners.add(callback);
+      }
+    };
+    render();
+    if (query.get('demo') === '1') play();
+  </script>
+</body>
+</html>

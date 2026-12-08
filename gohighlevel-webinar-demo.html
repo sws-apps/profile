@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071127">
+  <title>Webinar registration funnel · Demo stage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #071127;
+      --ink: #17213b;
+      --muted: #4c5672;
+      --purple: #6032bb;
+      --gold: #efcb85;
+      --line: #dad7e9;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f5f4fc; }
+    button { font: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #895df1; outline-offset: 3px; }
+    h1, h2, p, dl, dd { margin: 0; }
+    .shell { width: min(100% - 32px, 1080px); margin-inline: auto; }
+    .hero { padding: 17px 0 26px; color: white; background: var(--navy); }
+    .hero a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); text-underline-offset: .2em; }
+    h1 { margin-top: 5px; font-size: clamp(1.85rem, 4.8vw, 3rem); line-height: 1.12; letter-spacing: -.045em; }
+    .hero p { margin-top: 8px; color: #d5ddf4; }
+    main { padding-block: 20px 32px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .badge { color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .controls button, .controls select {
+      min-height: 44px; padding: 7px 12px; border: 1px solid #b9b3cd; border-radius: 8px;
+      background: #fff; color: var(--ink);
+    }
+    .controls select { font: inherit; cursor: pointer; }
+    .controls button:disabled { opacity: .5; }
+    .controls .primary { min-width: 120px; border-color: var(--purple); background: var(--purple); color: white; font-weight: 720; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .canvas, .inspector { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .canvas {
+      padding: 12px clamp(12px, 3vw, 24px) 20px;
+      background: radial-gradient(circle, #d6caef 1px, transparent 1px) 0 0 / 14px 14px, #f7f3ff;
+    }
+    .canvas h2, .inspector h2 { font-size: 1.15rem; }
+    .dock {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px; min-height: 60px;
+      margin-top: 8px; border: 1px dashed #a88bd8; border-radius: 8px; background: #fbf8ff;
+    }
+    .dock .dock-label { color: var(--muted); font-size: .85rem; font-weight: 650; }
+    .dock button { min-height: 42px; padding: 4px 10px; border: 1px solid #d8c8f1; border-radius: 7px; color: var(--purple); background: #eee4ff; font-size: .9rem; font-weight: 700; }
+    .dock button:disabled { color: var(--muted); }
+    .map { display: grid; gap: 13px; width: min(100%, 330px); margin: 14px auto 0; padding: 0; list-style: none; }
+    .map li { position: relative; min-height: 54px; display: grid; align-items: stretch; }
+    .map li + li::before {
+      position: absolute; bottom: 100%; left: calc(50% - 1px); height: 13px; width: 2px; content: "";
+    }
+    .map li + li.placed::before { background: #997ccc; }
+    .node {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 6px 10px;
+      border: 1px solid #cfc7e3; border-radius: 9px; background: #fff; color: var(--ink); text-align: left;
+      box-shadow: 0 2px 6px #1f133011;
+    }
+    .node[hidden] { display: none; }
+    .node[aria-current="step"] { border-color: var(--purple); outline: 2px solid var(--purple); z-index: 2; }
+    .tile {
+      flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 7px;
+      background: #ece2ff; color: var(--purple); font-weight: 750;
+    }
+    .node--trigger .tile { background: #e1f3e9; color: #1b684a; }
+    .node--messenger .tile { background: #e2edff; color: #224e92; }
+    .node--reconstruction { border-style: dashed; background: #fffbef; }
+    .node--reconstruction small { color: #745019; }
+    .node--event .tile { background: #f8ebd2; color: #765317; }
+    .node small { display: block; color: var(--muted); font-size: .72rem; line-height: 1.2; }
+    .node strong { display: block; font-size: .93rem; line-height: 1.2; }
+    .placeholder {
+      display: grid; place-items: center; min-height: 54px; border: 1px dashed #d4c7e9; border-radius: 9px;
+      color: #645873; font-size: .82rem;
+    }
+    .placeholder[hidden] { display: none; }
+    .inspector { padding: 16px; }
+    .inspector .type { margin-bottom: 5px; color: var(--purple); font-size: .8rem; font-weight: 700; }
+    .inspector p + h2 { margin-bottom: 6px; }
+    .description { color: var(--muted); }
+    dl { display: grid; gap: 10px; margin-top: 15px; }
+    dt { color: var(--muted); font-size: .8rem; }
+    dd { margin-top: 2px; padding: 7px 9px; border-radius: 7px; background: #f5f2fb; font-size: .9rem; font-weight: 640; }
+    .caption {
+      position: sticky; bottom: 8px; z-index: 4; padding: 10px 14px; margin-top: 12px; min-height: 46px;
+      border-radius: 10px; background: #182445; color: #fff; box-shadow: 0 4px 15px #07112722;
+    }
+    .caption.complete { color: var(--gold); }
+    .related { margin-top: 24px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .related > p { margin-top: 6px; color: var(--muted); }
+    .related ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; padding: 0; margin: 14px 0 0; list-style: none; }
+    .related li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; }
+    @media (max-width: 680px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+    }
+    .embedded .hero, .embedded .related { display: none; }
+    .embedded .shell { width: min(100% - 24px, 1100px); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <a href="gohighlevel-automations.html#webinar-registration">← GoHighLevel automation work</a>
+      <h1>Webinar registration funnel</h1>
+      <p>Follow the WeTrade webinar from the first Messenger reply through reminder setup. The gold cards show a sample continuation.</p>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="toolbar">
+      <p class="badge">Scale With System · Workflow simulation</p>
+      <div class="controls" aria-label="Demo controls">
+        <button type="button" id="previous" disabled>Previous</button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="1.25" selected>1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <button type="button" id="play" class="primary">Play demo</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="canvas" aria-labelledby="canvas-title">
+        <h2 id="canvas-title">Workflow canvas</h2>
+        <div class="dock">
+          <span class="dock-label">Next card</span>
+          <button type="button" id="place">+ Customer replies “Yes”</button>
+        </div>
+        <ol id="map" class="map" role="list" aria-label="Webinar workflow"></ol>
+      </section>
+      <aside class="inspector" aria-labelledby="detail-title">
+        <p id="detail-type" class="type">Workflow details</p>
+        <h2 id="detail-title">Select a card</h2>
+        <p id="detail-copy" class="description">Play the demo or place the next card to see how it is configured.</p>
+        <dl id="detail-fields"></dl>
+      </aside>
+    </div>
+    <p id="caption" class="caption" role="status">Ready to build the workflow. Choose Play demo or place one card at a time.</p>
+    <section class="related" id="published-workflows" aria-labelledby="related-title">
+      <h2 id="related-title">Related WeTrade webinar automations</h2>
+      <p>Nine workflows I built appear as published in the GoHighLevel workflow list. The list shows their names and status.</p>
+      <ul role="list">
+        <li>Track webinar replay page views</li>
+        <li>Track viewers who watch half the replay</li>
+        <li>Track views of the paid replay offer page</li>
+        <li>Follow up on abandoned webinar replay carts</li>
+        <li>Follow up on abandoned carts</li>
+        <li>Add contacts to the waitlist from a form</li>
+        <li>Apply the paid replay tag and send an order confirmation email</li>
+        <li>Update tags and status on Launchpad enrollment</li>
+        <li>Launchpad enrollment</li>
+      </ul>
+    </section>
+    <noscript><p>Enable JavaScript to play the workflow demo.</p></noscript>
+  </main>
+  <script>
+    const steps = [
+      {
+        title: 'Customer replies “Yes”', type: 'Trigger', key: 'trigger', icon: '↳',
+        caption: 'A customer reply containing “Yes” starts the workflow.',
+        fields: [['Event', 'Customer replied'], ['Message filter', 'Contains “Yes”']]
+      },
+      {
+        title: 'Send registration link', type: 'Messenger', key: 'messenger', icon: '↗',
+        caption: 'Messenger sends the webinar registration link in the conversation.',
+        fields: [['Channel', 'Facebook Messenger'], ['Message', 'Webinar registration link']]
+      },
+      {
+        title: 'Tag for Messenger reminders', type: 'Add tag', key: 'tag', icon: '#',
+        caption: 'A tag identifies the contact for Messenger reminders.',
+        fields: [['Tag', 'send messenger reminders']]
+      },
+      {
+        title: 'Set webinar start time', type: 'Event start date', key: 'event', icon: '▦',
+        caption: 'The event start time gives later timing steps a date and time to reference.',
+        fields: [['Type', 'Specific date and time'], ['Recorded example', 'November 15, 2024 at 8:00 PM']]
+      },
+      {
+        title: 'Wait 10 minutes', type: 'Wait', key: 'wait', icon: '◷',
+        caption: 'The visible wait action pauses the sequence for ten minutes.',
+        fields: [['Duration', '10 minutes']]
+      },
+      {
+        title: 'Wait until one hour before the webinar', type: 'Event-relative wait', key: 'reminder-wait', icon: '◷',
+        reconstructed: true,
+        caption: 'This sample continuation uses the event start time to schedule a reminder one hour before the webinar.',
+        fields: [['Timing', 'One hour before the webinar'], ['If the wait time has passed', 'Exit this reminder path']]
+      },
+      {
+        title: 'Send the webinar reminder', type: 'Messenger', key: 'reminder-message', icon: '↗',
+        reconstructed: true,
+        caption: 'This sample sends the webinar time and a join link to contacts whose Messenger window is still open.',
+        fields: [['Message', 'Webinar start time and join link'], ['Eligibility', 'An open Messenger messaging window'], ['If ineligible', 'Skip this Messenger send']]
+      }
+    ];
+    const get = (id) => document.getElementById(id);
+    const place = get('place');
+    const playButton = get('play');
+    const speedControl = get('speed');
+    const caption = get('caption');
+    const query = new URLSearchParams(location.search);
+    document.documentElement.classList.toggle('embedded', query.get('embed') === '1');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const listeners = new Set();
+    const requestedSpeed = query.get('speed');
+    if ([...speedControl.options].some((option) => option.value === requestedSpeed)) {
+      speedControl.value = requestedSpeed;
+    }
+    let index = -1;
+    let selected = -1;
+    let timer;
+    let motion;
+    let playing = false;
+    let complete = false;
+
+    const slots = steps.map((step, i) => {
+      const slot = document.createElement('li');
+      const node = document.createElement('button');
+      const icon = document.createElement('span');
+      const label = document.createElement('span');
+      const type = document.createElement('small');
+      const title = document.createElement('strong');
+      const placeholder = document.createElement('span');
+
+      node.type = 'button';
+      node.className = 'node node--' + step.key;
+      node.classList.toggle('node--reconstruction', Boolean(step.reconstructed));
+      icon.className = 'tile';
+      icon.textContent = step.icon;
+      icon.setAttribute('aria-hidden', 'true');
+      type.textContent = step.reconstructed ? 'Sample continuation · ' + step.type : step.type;
+      title.textContent = step.title;
+      label.append(type, title);
+      node.append(icon, label);
+      placeholder.className = 'placeholder';
+      placeholder.textContent = i === 0 ? 'Trigger starts here' : 'Card ' + (i + 1);
+      placeholder.setAttribute('aria-hidden', 'true');
+
+      node.addEventListener('click', () => {
+        halt();
+        selected = i;
+        complete = false;
+        render();
+      });
+      slot.append(node, placeholder);
+      get('map').append(slot);
+      return { slot, node, placeholder };
+    });
+
+    const stepCaption = (i) => 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i].caption;
+    const state = () => ({ step: selected < 0 ? null : selected + 1, total: steps.length, playing, caption: caption.textContent });
+
+    function render() {
+      slots.forEach(({ slot, node, placeholder }, i) => {
+        const placed = i <= index;
+        slot.classList.toggle('placed', placed);
+        node.hidden = !placed;
+        placeholder.hidden = placed;
+        if (i === selected) node.setAttribute('aria-current', 'step');
+        else node.removeAttribute('aria-current');
+      });
+
+      const step = steps[selected];
+      get('detail-type').textContent = step?.reconstructed
+        ? 'Sample continuation · ' + step.type : step?.type ?? 'Workflow details';
+      get('detail-title').textContent = step?.title ?? 'Select a card';
+      get('detail-copy').textContent = step?.caption ?? 'Play the demo or place the next card to see how it is configured.';
+      get('detail-fields').replaceChildren(...(step?.fields ?? []).flatMap(([label, value]) => {
+        const term = document.createElement('dt');
+        const detail = document.createElement('dd');
+        term.textContent = label;
+        detail.textContent = value;
+        return [term, detail];
+      }));
+
+      const next = steps[index + 1];
+      place.textContent = next ? '+ ' + next.title : 'All cards placed';
+      place.disabled = !next || playing;
+      get('previous').disabled = index < 0;
+      playButton.textContent = playing ? 'Stop' : index >= 0 ? 'Replay demo' : 'Play demo';
+      caption.classList.toggle('complete', complete);
+      caption.textContent = complete ? 'Done: The registration workflow and sample reminder are on the map.'
+        : index >= 0 ? stepCaption(selected) : 'Ready to build the workflow. Choose Play demo or place one card at a time.';
+      for (const callback of listeners) {
+        try { callback(); } catch (error) { console.error(error); }
+      }
+    }
+
+    function halt() {
+      clearTimeout(timer);
+      playing = false;
+    }
+
+    function moveTo(next, animate = false) {
+      motion?.cancel();
+      const source = place.getBoundingClientRect();
+      index = next;
+      selected = next;
+      complete = false;
+      render();
+      const node = slots[next]?.node;
+      if (!animate || !node?.animate || reducedMotion.matches) return;
+      const target = node.getBoundingClientRect();
+      if (playing && target.bottom > caption.getBoundingClientRect().top && target.bottom > innerHeight - 64) {
+        node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      const x = source.left + source.width / 2 - target.left - target.width / 2;
+      const y = source.top + source.height / 2 - target.top - target.height / 2;
+      motion = node.animate([
+        { transform: 'translate(' + x + 'px,' + y + 'px) scale(.75)', opacity: .45 },
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 }
+      ], { duration: 530 / Number(speedControl.value), easing: 'cubic-bezier(.23, .82, .32, 1)' });
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing) return;
+      timer = setTimeout(() => {
+        if (index === steps.length - 1) {
+          halt();
+          complete = true;
+          render();
+        } else {
+          moveTo(index + 1, true);
+          schedule();
+        }
+      }, 4000 / Number(speedControl.value));
+    }
+
+    function play() {
+      if (playing) return;
+      playing = true;
+      moveTo(-1);
+      moveTo(0, true);
+      schedule();
+    }
+
+    function stop() {
+      if (!playing) return;
+      halt();
+      render();
+    }
+
+    function goTo(step) {
+      if (!Number.isFinite(step)) return;
+      halt();
+      moveTo(Math.max(0, Math.min(steps.length - 1, Math.trunc(step) - 1)));
+    }
+
+    place.addEventListener('click', () => {
+      if (!playing && index + 1 < steps.length) moveTo(index + 1, true);
+    });
+    get('previous').addEventListener('click', () => {
+      halt();
+      moveTo(Math.max(-1, index - 1));
+    });
+    playButton.addEventListener('click', () => playing ? stop() : play());
+    speedControl.addEventListener('change', schedule);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') stop();
+    });
+
+    window.demo = {
+      title: 'Webinar registration funnel',
+      steps: steps.map(({ title }, i) => ({ n: i + 1, title, caption: stepCaption(i) })),
+      goto: goTo,
+      next: () => goTo(index + 2),
+      prev: () => goTo(index),
+      play,
+      stop,
+      reset: () => { halt(); moveTo(-1); },
+      state,
+      onChange: (callback) => { if (typeof callback === 'function') listeners.add(callback); }
+    };
+
+    render();
+    if (query.get('demo') === '1') play();
+  </script>
+</body>
+</html>

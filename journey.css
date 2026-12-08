@@ -616,3 +616,93 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
     border-radius: 0 0 6px 6px;
   }
 }
+
+/* GoHighLevel case studies and demos */
+.ghl-showcase {
+  margin-block: clamp(52px, 7vw, 90px);
+}
+
+.ghl-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ghl-case {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ghl-case--wide { grid-column: 1 / -1; }
+
+.ghl-case__scope {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 750;
+}
+
+.ghl-case h4 {
+  margin: 0 0 9px;
+  font: 750 clamp(1.3rem, 2.2vw, 2rem)/1.1 var(--display);
+}
+
+.ghl-case p:not(.ghl-case__scope),
+.ghl-case li { color: var(--ink-2); }
+
+.ghl-case p:not(.ghl-case__scope) { max-width: 68ch; margin: 0 0 12px; }
+.ghl-case ol, .ghl-case ul { margin: 10px 0 0; padding-left: 1.2em; }
+.ghl-case li + li { margin-top: 4px; }
+.ghl-case__link { text-decoration: underline; text-underline-offset: .25em; }
+
+.ghl-case__overview {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ghl-case__overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-light);
+  border-radius: 10px;
+}
+
+.ghl-demo, .ghl-published { margin-top: 14px; }
+.ghl-demo summary, .ghl-published summary {
+  padding: 11px 14px;
+  border: 1px solid var(--line-light);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: .93rem;
+  font-weight: 750;
+}
+
+.ghl-demo summary { background: var(--dark); color: var(--gold); }
+.ghl-published summary { color: var(--accent); }
+.ghl-demo iframe {
+  display: block;
+  width: 100%;
+  height: min(780px, 84vh);
+  min-height: 390px;
+  margin-top: 8px;
+  border: 1px solid var(--line-light);
+  border-radius: 9px;
+  background: #f5f4fc;
+}
+
+@media (min-width: 1101px) {
+  .ghl-showcase {
+    max-width: calc(100vw - 296px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .ghl-showcase__grid, .ghl-case__overview { grid-template-columns: minmax(0, 1fr); }
+}
