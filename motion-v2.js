@@ -4,6 +4,70 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(pointer: fine)');
 
+  const trailMotion = window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let trailLayer;
+  let lastPoint;
+  let dotIndex = 0;
+
+  function resetTrail() {
+    lastPoint = undefined;
+    trailLayer?.replaceChildren();
+  }
+
+  function updateTrailLayer() {
+    resetTrail();
+    if (!trailMotion.matches) {
+      trailLayer?.remove();
+      trailLayer = undefined;
+      return;
+    }
+    if (trailLayer) return;
+
+    trailLayer = document.createElement('div');
+    trailLayer.className = 'pointer-trail';
+    trailLayer.setAttribute('aria-hidden', 'true');
+    trailLayer.addEventListener('animationend', (event) => {
+      if (event.target !== trailLayer) event.target.remove();
+    });
+    document.body.append(trailLayer);
+  }
+
+  function tracePointer(event) {
+    if (!trailLayer || event.pointerType !== 'mouse') return;
+    const point = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+    if (!lastPoint || point.time - lastPoint.time > 160) {
+      lastPoint = point;
+      return;
+    }
+
+    const dx = point.x - lastPoint.x;
+    const dy = point.y - lastPoint.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 8) return;
+
+    const steps = Math.min(5, Math.floor(distance / 8));
+    const marks = document.createDocumentFragment();
+    for (let step = 1; step <= steps; step++) {
+      const position = step / steps;
+      const dot = document.createElement('span');
+      dot.className = 'pointer-trail__dot';
+      if (++dotIndex % 5 === 0) dot.classList.add('pointer-trail__dot--gold');
+      dot.style.left = `${lastPoint.x + dx * position}px`;
+      dot.style.top = `${lastPoint.y + dy * position}px`;
+      marks.append(dot);
+    }
+
+    trailLayer.append(marks);
+    while (trailLayer.childElementCount > 24) trailLayer.firstElementChild.remove();
+    lastPoint = point;
+  }
+
+  updateTrailLayer();
+  trailMotion.addEventListener('change', updateTrailLayer);
+  window.addEventListener('pointermove', tracePointer, { passive: true });
+  document.documentElement.addEventListener('pointerleave', resetTrail);
+  window.addEventListener('blur', resetTrail);
+
   // Chapters remain part of the document flow; scroll only changes their depth
   // and focus, so familiar wheel, trackpad, keyboard, and touch navigation work.
   const chapters = [...document.querySelectorAll('.chapter')];

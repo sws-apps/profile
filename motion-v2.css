@@ -1,5 +1,39 @@
 /* Motion and depth for the portfolio sections. */
 
+.pointer-trail {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pointer-trail__dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9d73f5;
+  box-shadow: 0 0 10px rgba(140, 90, 237, .65);
+  animation: pointer-trail-fade 360ms ease-out both;
+}
+
+.pointer-trail__dot--gold {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(221, 159, 62, .65);
+}
+
+@keyframes pointer-trail-fade {
+  from { opacity: .78; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(.24); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer-trail { display: none; }
+}
+
 /* Scroll choreography: readable editorial content moving through a spatial UI. */
 body[data-experience="motion-v2"] .story {
   position: relative;
