@@ -37,7 +37,7 @@ test("first replies, qualifying questions, and consulting handoffs carry no link
   const asked = [{ role: "user", content: "I want to build an AI-powered product." }];
   const opening = getLexiIntakeState({}, asked);
   const later = getLexiIntakeState({ intakeQuestions: 1 }, [...asked, { role: "assistant", content: "What problem should it solve?" }]);
-  const recommendation = finalizePortfolioResponse("This track fits.\n[[RESOURCES: ai_builder]]\n[[LEXI_TRAINING]]", "lexi");
+  const recommendation = finalizePortfolioResponse("This track fits.\n[[RESOURCES: ai_builder]]\n[[LEXI_GUIDE]]", "lexi");
   assert.equal(applyLexiIntakeLimit(recommendation, opening).resources, undefined);
   assert.equal(applyLexiIntakeLimit(recommendation, later).resources[0].label, "View AI Builder Track reservations");
 
@@ -45,6 +45,5 @@ test("first replies, qualifying questions, and consulting handoffs carry no link
     const reply = finalizePortfolioResponse(`Let's continue here.\n[[RESOURCES: systems, ai_builder]]\n[[LEXI_${stage}]]`, "lexi");
     assert.equal(applyLexiIntakeLimit(reply, { ...later, stage: "review" }).resources, undefined);
   }
-  const unrelated = finalizePortfolioResponse("Here’s an example.\n[[RESOURCES: free_academy, systems]]\n[[LEXI_GUIDE]]", "lexi");
-  assert.deepEqual(applyLexiIntakeLimit(unrelated, later).resources.map(link => link.url), ["https://kathervera.com/#systems-operations"]);
+
 });

@@ -1,10 +1,4 @@
-import { PORTFOLIO_RESOURCES } from "./portfolio-resources.js";
-
 export const MAX_INTAKE_QUESTIONS = 3;
-const TRAINING_LINKS = new Set(
-  ["free_academy", "programs", "ai_builder", "funnel_program", "portfolio_program"]
-    .map(id => PORTFOLIO_RESOURCES[id].url),
-);
 
 export function getLexiIntakeState(payload, messages = []) {
   return {
@@ -44,12 +38,10 @@ export function applyLexiIntakeLimit(reply, state) {
     };
   }
 
-  const training = reply.intakeStage === "training";
-  const canShare = !state.firstReply && (training || reply.intakeStage === "guide");
-  const links = canShare ? resources.filter(resource => TRAINING_LINKS.has(resource.url) === training) : [];
+  const canShare = !state.firstReply && reply.intakeStage === "guide";
   return {
     ...replyWithoutResources,
-    ...(links.length ? { resources: links } : {}),
+    ...(canShare && resources.length ? { resources } : {}),
     intakeQuestions: state.questions + Number(collecting),
   };
 }
