@@ -567,7 +567,7 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 
 @media (min-width: 1101px) {
   .workflow-showcase {
-    max-width: calc(100vw - 264px);
+    max-width: calc(100vw - 296px);
     margin-inline: auto;
   }
 }
