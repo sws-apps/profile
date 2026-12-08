@@ -10,7 +10,7 @@ test("offers a next step after three questions while still allowing recap confir
   assert.equal(guide.intakeStage, "guide");
   assert.equal(guide.intakeQuestions, 3);
   assert.doesNotMatch(guide.content, /budget|\?/i);
-  assert.equal(guide.resources[0].url, "https://kathervera.com/#contact");
+  assert.equal(guide.resources, undefined);
 
   const recap = finalizePortfolioResponse("You need a storefront. Please confirm.\n[[LEXI_REVIEW]]", "lexi");
   assert.equal(applyLexiIntakeLimit(recap, state).intakeStage, "review");
@@ -30,4 +30,21 @@ test("resolves up to two catalog links and labels affiliate links", () => {
     { url: "https://learn.vibecodingph.com/", affiliate: false },
     { url: "https://shopify.pxf.io/DWabx5", affiliate: true },
   ]);
+});
+
+
+test("first replies, qualifying questions, and consulting handoffs carry no links", () => {
+  const asked = [{ role: "user", content: "I want to build an AI-powered product." }];
+  const opening = getLexiIntakeState({}, asked);
+  const later = getLexiIntakeState({ intakeQuestions: 1 }, [...asked, { role: "assistant", content: "What problem should it solve?" }]);
+  const recommendation = finalizePortfolioResponse("This track fits.\n[[RESOURCES: ai_builder]]\n[[LEXI_TRAINING]]", "lexi");
+  assert.equal(applyLexiIntakeLimit(recommendation, opening).resources, undefined);
+  assert.equal(applyLexiIntakeLimit(recommendation, later).resources[0].label, "View AI Builder Track reservations");
+
+  for (const stage of ["COLLECTING", "REVIEW", "COMPLETE"]) {
+    const reply = finalizePortfolioResponse(`Let's continue here.\n[[RESOURCES: systems, ai_builder]]\n[[LEXI_${stage}]]`, "lexi");
+    assert.equal(applyLexiIntakeLimit(reply, { ...later, stage: "review" }).resources, undefined);
+  }
+  const unrelated = finalizePortfolioResponse("Here’s an example.\n[[RESOURCES: free_academy, systems]]\n[[LEXI_GUIDE]]", "lexi");
+  assert.deepEqual(applyLexiIntakeLimit(unrelated, later).resources.map(link => link.url), ["https://kathervera.com/#systems-operations"]);
 });

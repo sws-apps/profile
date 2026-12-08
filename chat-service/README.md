@@ -28,9 +28,10 @@ Kat's real contact link; the service does not simulate human availability.
 
 ## Intake and recommendations
 
-Lexi asks up to three intake questions before offering a recap or a next step.
-Review and confirmation are separate from qualification. The Worker returns
-links from `src/portfolio-resources.js`, and the site labels affiliate links.
+Lexi asks up to three intake questions. The opening reply never includes
+resource links. Consulting stays in the chat through recap and handoff. After
+learning a visitor’s training goal, Lexi can recommend a relevant program from
+`src/portfolio-resources.js`. The site labels affiliate links.
 Update the catalog when booking, referral, portfolio, or program links change.
 
 ## Professional knowledge

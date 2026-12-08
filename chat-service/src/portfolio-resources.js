@@ -2,8 +2,6 @@ const portfolio = "https://kathervera.com";
 const learn = "https://learn.vibecodingph.com";
 
 export const PORTFOLIO_RESOURCES = {
-  discovery: { label: "Book a discovery call", url: "https://www.scalewithsystem.com/appointment", use: "Ready to discuss a scoped client build, CRM or automation implementation" },
-  consultancy: { label: "Discuss consulting or a project", url: portfolio + "/#contact", use: "Systems audits, architecture, automation strategy, consulting or direct contact with Kat" },
   team_training: { label: "Request a team training or workshop quote", url: learn + "/reserve/?offer=team-lgu-school", use: "On-site or online training, hands-on workshops and facilitation for teams, schools and LGUs" },
   speaking: { label: "Ask Kat about speaking or facilitation", url: "mailto:kat.hervera@gmail.com?subject=Speaking%20or%20facilitation%20inquiry", use: "In-person speaking, panels, facilitated sessions or event invitations" },
   free_academy: { label: "Start the free VibeCodingPH training", url: learn + "/", use: "Beginners, VAs and freelancers exploring AI or looking for free training" },

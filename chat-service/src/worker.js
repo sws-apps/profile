@@ -70,7 +70,7 @@ export default {
     if (messages.at(-1)?.role !== "user") return json({ error: "A visitor message is required." }, 400);
 
     const mode = payload.mode === "kat" ? "kat" : "lexi";
-    const intake = mode === "lexi" ? getLexiIntakeState(payload) : null;
+    const intake = mode === "lexi" ? getLexiIntakeState(payload, messages) : null;
     const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
     try {
       const visitorLimit = await env.CHAT_RATE_LIMIT.limit({ key: visitor });

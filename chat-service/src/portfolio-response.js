@@ -8,10 +8,10 @@ export function finalizePortfolioResponse(content, mode) {
 
   let intakeStage;
   if (mode === "lexi") {
-    const marker = clean.match(/\[\[LEXI_(COLLECTING|REVIEW|COMPLETE|GUIDE)\]\]\s*$/);
+    const marker = clean.match(/\[\[LEXI_(COLLECTING|REVIEW|COMPLETE|GUIDE|TRAINING)\]\]\s*$/);
     intakeStage = marker?.[1]?.toLowerCase() || "collecting";
     clean = clean
-      .replace(/\s*\[\[LEXI_(?:COLLECTING|REVIEW|COMPLETE|GUIDE)\]\]\s*$/, "")
+      .replace(/\s*\[\[LEXI_(?:COLLECTING|REVIEW|COMPLETE|GUIDE|TRAINING)\]\]\s*$/, "")
       .trim();
     if (!clean) throw new Error("Kat's chat returned an empty response.");
   }
