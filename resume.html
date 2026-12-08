@@ -18,6 +18,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#071127;font-family:var(--body);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding:32px 16px}
 a{color:inherit;text-decoration:none}
+.nowrap{white-space:nowrap}
 
 /* toolbar (screen only) */
 .bar{max-width:900px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -35,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .head__name .a{color:#ae96ff}
 .head__roles{font-family:var(--body);font-weight:600;margin-top:10px;color:rgba(245,245,255,.92);font-size:1.02rem}
 .head__roles i{color:#ae96ff;font-style:normal;padding:0 .3em}
-.head__tag{margin-top:10px;color:rgba(245,245,255,.6);font-size:.92rem;max-width:62ch}
+.head__tag{margin-top:10px;color:rgba(245,245,255,.6);font-size:.92rem;max-width:69ch}
 .head__contact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-family:var(--mono);font-size:.74rem;color:rgba(245,245,255,.85)}
 .head__contact a:hover{color:#ae96ff}
 
@@ -104,7 +105,7 @@ a{color:inherit;text-decoration:none}
   .head{background:#fff;color:var(--ink)}
   .head__name{font-size:2.65rem}
   .head__roles{font-size:.9rem;margin-top:7px}
-  .head__tag{font-size:.8rem;margin-top:6px}
+  .head__tag{font-size:.8rem;margin-top:6px;max-width:none}
   .head__contact{font-size:.66rem;margin-top:11px}
   .head__name .a{color:var(--accent)}
   .head__roles{color:var(--ink)}
@@ -152,7 +153,7 @@ a{color:inherit;text-decoration:none}
   <a href="./" rel="nofollow">← Back to portfolio</a>
   <div class="bar__actions">
     <button onclick="window.print()">Print</button>
-    <a class="dl" href="output/pdf/Kat-Hervera-Resume-With-Photo.pdf?v=20261209-systems" download="Kat-Hervera-Resume.pdf" rel="nofollow">Download PDF ↓</a>
+    <a class="dl" href="output/pdf/Kat-Hervera-Resume-With-Photo.pdf?v=20261209-summary" download="Kat-Hervera-Resume.pdf" rel="nofollow">Download PDF ↓</a>
   </div>
 </div>
 
@@ -161,7 +162,7 @@ a{color:inherit;text-decoration:none}
     <div class="head__info">
       <h1 class="head__name"><span class="a">Kat</span> Hervera</h1>
       <p class="head__roles">AI Developer <i>/</i> Systems Architect <i>/</i> Product &amp; Operations Lead</p>
-      <p class="head__tag">I build AI products and CRM workflows, lead delivery teams, and train the people who run them. 10+ years in software, product, and operations.</p>
+      <p class="head__tag">I build AI applications and CRM automations, drawing on 10+ years in software, product delivery, and operations. I lead delivery teams and help hire and train developers. I built EldenHR to automate hiring and onboarding and led marketing automation at Debt Aid, where opt-in rates rose from 2% to <span class="nowrap">30-60%.</span></p>
     </div>
     <img class="head__photo" src="images/kat-headshot.jpg" alt="Kat Hervera" width="600" height="600" />
     <div class="head__contact">
