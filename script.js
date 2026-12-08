@@ -26,6 +26,7 @@ let intakeQuestions = 0;
 let intakeStage = 'collecting';
 let confirmIntakeButton;
 const chatConversation = [];
+const conversationId = window.crypto.randomUUID?.();
 
 const scrollChat = () => chatBody?.scrollTo({ top: chatBody.scrollHeight, behavior: 'smooth' });
 
@@ -142,6 +143,7 @@ const sendChatMessage = async (content) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: chatMode,
+        conversationId,
         messages: chatConversation.slice(-16),
         ...(chatMode === 'lexi' && { intakeQuestions, intakeStage }),
       }),
@@ -229,7 +231,7 @@ chatWithKat?.addEventListener('click', () => {
   if (chatAvatar) chatAvatar.textContent = 'KA';
   chatPanel?.setAttribute('aria-label', 'Chat with Kat Arbiz');
   if (chatInput) chatInput.placeholder = 'Continue your project conversation…';
-  if (chatDisclosure) chatDisclosure.textContent = 'Kat Arbiz is an AI agent · Request a personal follow-up anytime.';
+  if (chatDisclosure) chatDisclosure.textContent = 'Kat Arbiz is an AI agent. Kat can review saved messages and AI replies for follow-up.';
   addChatMessage('You’re now chatting with Kat Arbiz.', 'notice');
   setChatBusy(false);
   chatInput?.focus();
@@ -239,7 +241,8 @@ chatPersonalReply?.addEventListener('click', () => {
   const recap = chatConversation.findLast((message) => message.intakeStage === 'review')?.content;
   const visitorNotes = chatConversation.filter((message) => message.role === 'user').map((message) => `- ${message.content}`).join('\n');
   const subject = encodeURIComponent('Portfolio inquiry — personal follow-up requested');
-  const body = encodeURIComponent(`Hi Kat,\n\nI would like a personal follow-up about my project.\n\nWhat I shared with Lexi:\n${recap || visitorNotes || '- I would like to discuss a project.'}\n\nThank you.`);
+  const details = recap ? `Confirmed recap:\n${recap}\n\n` : '';
+  const body = encodeURIComponent(`Hi Kat,\n\nI would like a personal follow-up about my project.\n\n${details}What I shared in chat:\n${visitorNotes || '- I would like to discuss a project.'}\n\nThank you.`);
   window.location.href = `mailto:kat.hervera@gmail.com?subject=${subject}&body=${body}`;
 });
 

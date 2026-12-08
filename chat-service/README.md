@@ -45,3 +45,21 @@ can be checked without exposing the prompt or credentials.
 Prompt tests protect the distinction between verified employment, credentials,
 skills, target roles, and reported case-study outcomes. Run `npm test` before
 deploying a knowledge update.
+
+## Private conversation records
+
+The public chat shows a storage notice and creates a random ID per open
+conversation. The Worker stores one row for each accepted message in the
+private `kathervera-chat-logs` D1 database, with the assistant name, timestamp,
+reply, resource links, and intake stage. Failed turns have an unavailable
+status. The database does not record IP addresses or unsent drafts.
+
+Open Cloudflare **Storage & databases → D1 → kathervera-chat-logs → Studio**
+and select `chat_turns`. Filter by `conversation_id` and sort by `id` to follow a
+conversation. The public Worker has no route for reading these records.
+
+Apply schema changes before deploying the Worker:
+
+```sh
+wrangler d1 migrations apply kathervera-chat-logs --remote --config wrangler.jsonc
+```

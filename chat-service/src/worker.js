@@ -3,6 +3,7 @@ import {
   normalizeConversation,
   PROFESSIONAL_DATA_VERSION,
 } from "./portfolio-prompt.js";
+import { finishChatTurn, startChatTurn } from "./chat-log.js";
 import { finalizePortfolioResponse } from "./portfolio-response.js";
 
 import { applyLexiIntakeLimit, describeIntakeState, getLexiIntakeState } from "./lexi-intake.js";
@@ -72,11 +73,14 @@ export default {
     const mode = payload.mode === "kat" ? "kat" : "lexi";
     const intake = mode === "lexi" ? getLexiIntakeState(payload, messages) : null;
     const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
+    let turnId = null;
     try {
       const visitorLimit = await env.CHAT_RATE_LIMIT.limit({ key: visitor });
       if (!visitorLimit.success) return json({ error: "Please wait a moment before sending another message." }, 429);
       const serviceLimit = await env.CHAT_TRAFFIC_LIMIT.limit({ key: "chat" });
       if (!serviceLimit.success) return json({ error: "The assistant is busy. Please try again shortly." }, 429);
+
+      turnId = await startChatTurn(env.CHAT_LOGS, payload.conversationId, mode, messages.at(-1).content);
 
       const instructions = buildPortfolioInstructions(mode);
       const system = intake ? instructions + "\n\n" + describeIntakeState(intake) : instructions;
@@ -86,8 +90,13 @@ export default {
         temperature: 0.25,
       });
       const reply = finalizePortfolioResponse(result.response, mode);
-      return json(intake ? applyLexiIntakeLimit(reply, intake) : reply);
+      const visibleReply = intake ? applyLexiIntakeLimit(reply, intake) : reply;
+      await finishChatTurn(env.CHAT_LOGS, turnId, visibleReply);
+      return json(visibleReply);
     } catch (error) {
+      await finishChatTurn(env.CHAT_LOGS, turnId).catch(() => {
+        console.error("Could not update chat log status");
+      });
       console.error("Portfolio chat request failed", { name: error?.name, code: error?.code });
       return json({ error: "Kat’s AI assistant is temporarily unavailable." }, 503);
     }

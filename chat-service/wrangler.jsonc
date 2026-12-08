@@ -5,6 +5,14 @@
   "workers_dev": true,
   "preview_urls": false,
   "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "CHAT_LOGS",
+      "database_name": "kathervera-chat-logs",
+      "database_id": "fd42f8bf-cae8-4bd1-9e33-0e19ec94b9c0",
+      "migrations_dir": "migrations"
+    }
+  ],
   "ratelimits": [
     {
       "name": "CHAT_RATE_LIMIT",
