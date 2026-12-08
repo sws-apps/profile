@@ -238,7 +238,8 @@ body[data-experience="motion-v2"] .project-card__visual > img {
 body[data-experience="motion-v2"] .project-card:hover .project-card__visual > img { transform: scale(1.085); }
 
 body[data-experience="motion-v2"] .project-card--case .project-card__visual > img,
-body[data-experience="motion-v2"] .project-card--case:hover .project-card__visual > img { transform: none; }
+body[data-experience="motion-v2"] .project-card--case:hover .project-card__visual > img,
+body[data-experience="motion-v2"] .project-deck--products .project-card .project-card__visual > img { transform: none; }
 
 /* Real event photography becomes the spatial centerpiece of advocacy. */
 body[data-experience="motion-v2"] .advocacy {
