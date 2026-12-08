@@ -1,54 +1,5 @@
 /* Motion and depth for the portfolio sections. */
 
-.motion-index {
-  position: fixed;
-  z-index: 84;
-  top: 50%;
-  right: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 9px 7px 9px 12px;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 12px;
-  background: rgba(8, 12, 18, .66);
-  box-shadow: 0 18px 40px -28px #000;
-  backdrop-filter: blur(14px);
-  transform: translateY(-50%);
-  transition: opacity .3s, transform .3s;
-}
-
-.motion-index.is-hidden-on-hero { opacity: 0; pointer-events: none; transform: translate(14px, -50%); }
-
-.motion-index a {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  min-height: 25px;
-  color: rgba(255, 255, 255, .38);
-  font-family: var(--mono);
-  font-size: .46rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  transition: color .25s, transform .25s;
-}
-
-.motion-index a::after {
-  content: "";
-  width: 10px;
-  height: 1px;
-  background: currentColor;
-  transition: width .25s, background .25s;
-}
-
-.motion-index a b { opacity: 0; transform: translateX(5px); transition: opacity .25s, transform .25s; }
-.motion-index a:hover b,
-.motion-index a:focus-visible b,
-.motion-index a[aria-current="true"] b { opacity: 1; transform: none; }
-.motion-index a[aria-current="true"] { color: var(--accent); transform: translateX(-2px); }
-.motion-index a[aria-current="true"]::after { width: 24px; background: var(--accent); }
-
 /* Scroll choreography: readable editorial content moving through a spatial UI. */
 body[data-experience="motion-v2"] .story {
   position: relative;
@@ -357,10 +308,6 @@ body[data-experience="motion-v2"] .contact__plane:hover { transform: perspective
 
 body[data-experience="motion-v2"] .nav__links a.is-active:not(.nav__cta) { color: white; }
 body[data-experience="motion-v2"] .nav__links a.is-active:not(.nav__cta)::after { transform: scaleX(1); transform-origin: left; }
-
-@media (max-width: 1100px) {
-  .motion-index { display: none; }
-}
 
 @media (max-width: 860px) {
   body[data-experience="motion-v2"] .chapter__body { transform: none; }

@@ -1,54 +1,8 @@
 // Immersive motion study V2. Kept separate from the stable portfolio behavior
 // so the visual experiment can be reverted as one isolated layer.
 (() => {
-  const hero = document.getElementById('top');
-  const motionIndex = document.getElementById('motionIndex');
-  const motionLinks = [...document.querySelectorAll('[data-motion-link]')];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(pointer: fine)');
-
-  let frame = 0;
-  const renderScrollMotion = () => {
-    frame = 0;
-    const heroHeight = hero?.offsetHeight || window.innerHeight;
-    const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(1, heroHeight)));
-    motionIndex?.toggleAttribute('inert', heroProgress < .58);
-    motionIndex?.classList.toggle('is-hidden-on-hero', heroProgress < .58);
-  };
-
-  const requestScrollMotion = () => {
-    if (!frame) frame = window.requestAnimationFrame(renderScrollMotion);
-  };
-
-  renderScrollMotion();
-  window.addEventListener('scroll', requestScrollMotion, { passive: true });
-  window.addEventListener('resize', requestScrollMotion, { passive: true });
-
-  const sectionTargets = motionLinks
-    .map((link) => document.getElementById(link.dataset.motionLink || ''))
-    .filter(Boolean);
-
-  if (sectionTargets.length) {
-    const activeSections = new Map();
-    const updateActiveSection = () => {
-      const visible = [...activeSections.entries()]
-        .filter(([, ratio]) => ratio > 0)
-        .sort((a, b) => b[1] - a[1]);
-      const activeId = visible[0]?.[0] || 'top';
-      motionLinks.forEach((link) => {
-        const current = link.dataset.motionLink === activeId;
-        if (current) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    };
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => activeSections.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0));
-      updateActiveSection();
-    }, { threshold: [0, .12, .3, .55, .8], rootMargin: '-18% 0px -44% 0px' });
-
-    sectionTargets.forEach((section) => sectionObserver.observe(section));
-  }
 
   // Chapters remain part of the document flow; scroll only changes their depth
   // and focus, so familiar wheel, trackpad, keyboard, and touch navigation work.

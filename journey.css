@@ -236,7 +236,7 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 .capability-strip a:hover { color: var(--gold); }
 .capability-strip a:focus-visible { outline-offset: -3px; }
 
-.intersection, .outcomes, .robotics-proof, .voices, .contact, .footer, .motion-index {
+.intersection, .outcomes, .robotics-proof, .voices, .contact, .footer {
   --accent: var(--bright-accent);
   --accent-rgb: 174, 150, 255;
 }
@@ -565,13 +565,6 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
   color: var(--gold);
 }
 
-@media (min-width: 1101px) {
-  .workflow-showcase {
-    max-width: calc(100vw - 296px);
-    margin-inline: auto;
-  }
-}
-
 @media (min-width: 1041px) {
   @supports (grid-template-rows: subgrid) {
     .workflow-card {
@@ -694,13 +687,6 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
   border: 1px solid var(--line-light);
   border-radius: 9px;
   background: #f5f4fc;
-}
-
-@media (min-width: 1101px) {
-  .ghl-showcase {
-    max-width: calc(100vw - 296px);
-    margin-inline: auto;
-  }
 }
 
 @media (max-width: 720px) {
