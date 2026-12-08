@@ -69,6 +69,8 @@ a{color:inherit;text-decoration:none}
 .job__yr{font-family:var(--mono);font-size:.74rem;color:var(--accent);white-space:nowrap}
 .job__org{font-size:.86rem;color:var(--ink-3);margin-bottom:4px}
 .job__d{font-size:.9rem;color:var(--ink-2)}
+.job__bullets{margin-top:6px;padding-inline-start:1.15em}
+.job__bullets li + li{margin-top:4px}
 
 .results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .res{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
@@ -133,6 +135,8 @@ a{color:inherit;text-decoration:none}
   .job__yr{font-size:.64rem}
   .job__org{font-size:.74rem;margin-bottom:2px}
   .job__d,.proj{font-size:.76rem;line-height:1.38}
+  .job__bullets{margin-top:4px}
+  .job__bullets li + li{margin-top:3px}
   .results{gap:7px}
   .res{padding:9px 11px}
   .res__n{font-size:1.1rem}
@@ -148,7 +152,7 @@ a{color:inherit;text-decoration:none}
   <a href="./" rel="nofollow">← Back to portfolio</a>
   <div class="bar__actions">
     <button onclick="window.print()">Print</button>
-    <a class="dl" href="output/pdf/Kat-Hervera-Resume-With-Photo.pdf?v=20261209-pinnacle" download="Kat-Hervera-Resume.pdf" rel="nofollow">Download PDF ↓</a>
+    <a class="dl" href="output/pdf/Kat-Hervera-Resume-With-Photo.pdf?v=20261209-systems" download="Kat-Hervera-Resume.pdf" rel="nofollow">Download PDF ↓</a>
   </div>
 </div>
 
@@ -175,7 +179,17 @@ a{color:inherit;text-decoration:none}
       <div class="sec">
         <h2 class="sec__h">Experience</h2>
         <div class="job"><div class="job__top"><span class="job__role">Senior AI and Automation Developer</span><span class="job__yr">2025-Present</span></div><div class="job__org">Pinnacle Minds</div><p class="job__d">Lead a team of AI and automation developers and help hire and train new team members. Build AI products, agentic workflows, and client integrations, and coordinate delivery in BlueProjects. Built EldenHR to automate Pinnacle Minds’ hiring, onboarding, and training processes.</p></div>
-        <div class="job"><div class="job__top"><span class="job__role">Co-Founder</span><span class="job__yr">2023-Present</span></div><div class="job__org">Scale With System</div><p class="job__d">Lead CRM and automation delivery, set priorities, and train teams to run workflows after handoff. Audit GoHighLevel pipelines and map follow-up and ownership, including recruiting and appointment handoffs for Giving Tree Lending.</p></div>
+        <div class="job">
+          <div class="job__top"><span class="job__role">Co-Founder &amp; Systems Architect</span><span class="job__yr">Jun 2023-Present</span></div>
+          <div class="job__org">Scale With System</div>
+          <p class="job__d">Co-founded and lead a solutions practice that connects marketing, sales, service, and delivery through integrated systems.</p>
+          <ul class="job__bullets job__d">
+            <li><strong>CRM &amp; integrations.</strong> Design HubSpot, GoHighLevel, and custom CRM systems with APIs, webhooks, and middleware. Audited Giving Tree Lending’s recruiting pipeline and mapped appointment handoffs.</li>
+            <li><strong>Full-stack web &amp; AI.</strong> Build websites, internal tools, and AI apps with databases, authentication, and integrations. Develop AI agents and RPA workflows for data handling and repetitive operations.</li>
+            <li><strong>Funnels, ecommerce &amp; revenue operations.</strong> Build responsive funnels and storefronts in Shopify, WooCommerce, and Pancake. Connect payments and CRM, automate nurturing and booking, and use performance data to improve conversion and retention.</li>
+            <li><strong>Client delivery &amp; operations.</strong> Turn stakeholder requirements into architecture and implementation plans. Build internal systems in Notion, Airtable, Asana, and Jotform. Document SOPs, train teams, and test and refine workflows after launch.</li>
+          </ul>
+        </div>
         <div class="job"><div class="job__top"><span class="job__role">Fractional Digital Marketing Manager</span><span class="job__yr">2022-2025</span></div><div class="job__org">Multiple brands</div><p class="job__d">Led Debt Aid Consulting International’s marketing automation team and managed lead capture and follow-up. Used HubSpot chatflow and form reporting with Google Analytics in biweekly reviews. Its case study reports opt-in rates of 30% to 60% from a 2% baseline.</p></div>
         <div class="job"><div class="job__top"><span class="job__role">Co-Founder &amp; CTO</span><span class="job__yr">2020-2022</span></div><div class="job__org">Six Figure Ecom</div><p class="job__d">Led product and technical delivery for an ecommerce venture. Coordinated storefront builds, funnel testing, launch operations, and team execution for six- and seven-figure launches.</p></div>
         <div class="job"><div class="job__top"><span class="job__role">Product Manager</span><span class="job__yr">2020</span></div><div class="job__org">DeepData</div><p class="job__d">Product strategy and delivery.</p></div>
