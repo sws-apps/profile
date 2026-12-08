@@ -565,6 +565,23 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
   color: var(--gold);
 }
 
+@media (min-width: 1101px) {
+  .workflow-showcase {
+    max-width: calc(100vw - 264px);
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1041px) {
+  @supports (grid-template-rows: subgrid) {
+    .workflow-card {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+}
+
 @media (max-width: 1040px) {
   .workflow-showcase__grid { grid-template-columns: minmax(0, 1fr); }
 }
