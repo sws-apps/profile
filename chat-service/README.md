@@ -34,6 +34,12 @@ learning a visitor’s training goal, Lexi can recommend a relevant program from
 `src/portfolio-resources.js`. The site labels affiliate links.
 Update the catalog when booking, referral, portfolio, or program links change.
 
+Lexi interprets brief answers in the context of her last question, clarifies
+ambiguous acronyms, and keeps the confirmed meaning within the conversation.
+This is conversation context, not persistent model training. Visitor profanity
+or direct insults receive a private `language_flag` value in the transcript;
+Lexi is instructed to stay courteous and never mirror the wording.
+
 ## Professional knowledge
 
 Both agents use `src/professional-data.js` as their shared, versioned source of
@@ -52,7 +58,8 @@ The public chat shows a storage notice and creates a random ID per open
 conversation. The Worker stores one row for each accepted message in the
 private `kathervera-chat-logs` D1 database, with the assistant name, timestamp,
 reply, resource links, and intake stage. Failed turns have an unavailable
-status. The database does not record IP addresses or unsent drafts.
+status. A narrow language flag records `profanity` or `personal_attack` when
+detected. The database does not record IP addresses or unsent drafts.
 
 Open Cloudflare **Storage & databases → D1 → kathervera-chat-logs → Studio**
 and select `chat_turns`. Filter by `conversation_id` and sort by `id` to follow a

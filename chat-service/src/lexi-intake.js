@@ -21,7 +21,8 @@ export function applyLexiIntakeLimit(reply, state) {
   if (reply.intakeStage === "complete" && state.stage !== "review") {
     return {
       ...replyWithoutResources,
-      content: "I can summarize what you’ve shared so far before we continue.",
+      // Ignore an early completion marker, but keep the useful answer to the
+      // visitor's latest request. A stage marker alone never triggers handoff.
       intakeStage: "guide",
       handoffReady: false,
       intakeQuestions: state.questions,
@@ -32,7 +33,6 @@ export function applyLexiIntakeLimit(reply, state) {
   if (collecting && state.questions >= MAX_INTAKE_QUESTIONS) {
     return {
       ...replyWithoutResources,
-      content: "Thanks for sharing what you can. You can tell me when you’re ready to recap the inquiry or narrow down what you’d like help with.",
       intakeStage: "guide",
       intakeQuestions: state.questions,
     };

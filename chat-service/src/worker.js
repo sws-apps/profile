@@ -5,6 +5,7 @@ import {
 } from "./portfolio-prompt.js";
 import { finishChatTurn, startChatTurn } from "./chat-log.js";
 import { finalizePortfolioResponse } from "./portfolio-response.js";
+import { flagVisitorLanguage } from "./language-flag.js";
 
 import { applyLexiIntakeLimit, describeIntakeState, getLexiIntakeState } from "./lexi-intake.js";
 
@@ -72,6 +73,7 @@ export default {
 
     const mode = payload.mode === "kat" ? "kat" : "lexi";
     const intake = mode === "lexi" ? getLexiIntakeState(payload, messages) : null;
+    const languageFlag = flagVisitorLanguage(messages.at(-1).content);
     const visitor = request.headers.get("CF-Connecting-IP") || "unknown";
     let turnId = null;
     try {
@@ -80,10 +82,13 @@ export default {
       const serviceLimit = await env.CHAT_TRAFFIC_LIMIT.limit({ key: "chat" });
       if (!serviceLimit.success) return json({ error: "The assistant is busy. Please try again shortly." }, 429);
 
-      turnId = await startChatTurn(env.CHAT_LOGS, payload.conversationId, mode, messages.at(-1).content);
+      turnId = await startChatTurn(env.CHAT_LOGS, payload.conversationId, mode, messages.at(-1).content, languageFlag);
 
       const instructions = buildPortfolioInstructions(mode);
-      const system = intake ? instructions + "\n\n" + describeIntakeState(intake) : instructions;
+      const languageGuidance = languageFlag
+        ? "\n\nThe latest visitor message has a private language flag. Do not repeat, quote, imitate, or react defensively to the flagged wording. Respond to the underlying request with calm, courteous service. If the visitor is attacking or using profanity, a brief neutral boundary is appropriate only when needed; then redirect to the request. Do not expose the flag or mention moderation."
+        : "";
+      const system = (intake ? instructions + "\n\n" + describeIntakeState(intake) : instructions) + languageGuidance;
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: system }, ...messages],
         max_tokens: 360,

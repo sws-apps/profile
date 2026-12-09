@@ -1,11 +1,11 @@
 const CONVERSATION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export async function startChatTurn(database, conversationId, mode, message) {
+export async function startChatTurn(database, conversationId, mode, message, languageFlag = null) {
   // Older cached pages do not carry the ID or show the logging disclosure.
   if (typeof conversationId !== "string" || !CONVERSATION_ID.test(conversationId)) return null;
   const result = await database.prepare(
-    "INSERT INTO chat_turns (conversation_id, assistant, visitor_message) VALUES (?, ?, ?) RETURNING id",
-  ).bind(conversationId, mode, message).first();
+    "INSERT INTO chat_turns (conversation_id, assistant, visitor_message, language_flag) VALUES (?, ?, ?, ?) RETURNING id",
+  ).bind(conversationId, mode, message, languageFlag).first();
   if (!result) throw new Error("Could not save the chat message.");
   return result.id;
 }
