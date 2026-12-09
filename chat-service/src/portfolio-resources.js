@@ -20,6 +20,7 @@ export const PORTFOLIO_RESOURCES = {
   make: { label: "Explore Make", url: "https://www.make.com/en/register?pc=vibecodingph", use: "Partner link for connecting apps and building no-code workflows", affiliate: true },
   hostinger: { label: "Explore Hostinger", url: "https://www.hostinger.com/ph?REFERRALCODE=E4PKATHERAHJ", use: "Referral link for domain and hosting needs or self-hosting n8n", affiliate: true },
   emergent: { label: "Explore Emergent", url: "https://get.emergent.sh/uj5dtu2w8w2g", use: "Affiliate link when someone specifically wants an AI app builder or a quick prototype", affiliate: true },
+  higgsfield: { label: "Explore Higgsfield AI", url: "https://higgsfield.ai?fpr=kat-79bd05", use: "Affiliate link for AI video generation, cinematic visuals, and creative content workflows", affiliate: true },
   railway: { label: "Explore Railway", url: "https://railway.com?referralCode=apps", use: "Referral link for hosting web apps and backend services", affiliate: true },
 };
 
