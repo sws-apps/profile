@@ -127,24 +127,30 @@
     });
   }
 
-  // Keep the primary navigation explicit while also showing current location.
-  const primaryLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
-  const primaryTargets = primaryLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  const sectionLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')]
+    .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(({ section }) => section);
 
-  if (primaryTargets.length) {
-    const primaryObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        primaryLinks.forEach((link) => {
-          const active = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('is-active', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { threshold: .12, rootMargin: '-25% 0px -55% 0px' });
-    primaryTargets.forEach((target) => primaryObserver.observe(target));
+  let navFrame = 0;
+  let activeLink;
+  function updateActiveSection() {
+    navFrame = 0;
+    const readingLine = window.innerHeight * .25;
+    const active = sectionLinks.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
+    if (active?.link === activeLink) return;
+
+    activeLink?.classList.remove('is-active');
+    activeLink?.removeAttribute('aria-current');
+    activeLink = active?.link;
+    activeLink?.classList.add('is-active');
+    activeLink?.setAttribute('aria-current', 'location');
   }
+
+  function requestActiveSection() {
+    if (!navFrame) navFrame = window.requestAnimationFrame(updateActiveSection);
+  }
+
+  updateActiveSection();
+  window.addEventListener('scroll', requestActiveSection, { passive: true });
+  window.addEventListener('resize', requestActiveSection);
 })();
