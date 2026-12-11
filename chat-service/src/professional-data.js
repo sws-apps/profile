@@ -1,4 +1,4 @@
-export const PROFESSIONAL_DATA_VERSION = "2026-12-08";
+export const PROFESSIONAL_DATA_VERSION = "2026-12-12";
 
 export const PROFESSIONAL_DATA = `
 PROFILE SOURCE OF TRUTH — UPDATED ${PROFESSIONAL_DATA_VERSION}
@@ -23,7 +23,7 @@ SYSTEMS ARCHITECTURE AND OPERATIONS LEADERSHIP
 - At Debt Aid Consulting International, Kat led marketing automation and used HubSpot chatflow and form reporting alongside Google Analytics in biweekly reviews to assess lead capture and follow-up.
 - At Scale With System, Kat leads client delivery for GoHighLevel funnels, pipelines, and follow-up workflows. For Giving Tree Lending, she audited pipeline stages and mapped follow-up workflows during onboarding.
 - Her Shopify work includes storefronts, product funnels, and conversion testing, including Father and Son PH. Her Shopify and Brevo training covers consent-aware customer sync, welcome and post-purchase emails, and end-to-end testing with test records.
-- Her leadership work includes setting delivery priorities, coordinating team handoffs, reviewing performance with clients, and training teams to run and troubleshoot workflows.
+- Her leadership work includes setting delivery priorities, coordinating team handoffs, reviewing performance with clients, and hiring, managing, and training cross-functional teams including email marketers, social media managers, creatives, digital ads specialists, sales teams, and developers.
 - Public work examples are at https://kathervera.com/#systems-operations.
 
 ROBOTICS AND STEM TRAINING — VERIFIED BY CERTIFICATES AND PHOTOS
@@ -46,7 +46,7 @@ EDUCATION, LEADERSHIP, AND PROFESSIONAL TRAINING
 
 SELECTED ACTIVE PRODUCTS
 - Sales Coach AI: real-time sales coaching with call intelligence, adaptive conversation frameworks, role-play practice, workflow-level AI routing, and contextual guidance during live customer conversations.
-- EldenHR: an AI-powered people platform for talent assessment, hiring, onboarding, learning paths, training engagement, and workforce administration.
+- AI-powered HR system built for Pinnacle Minds to support talent assessment, hiring, onboarding, learning paths, training engagement, and workforce administration.
 - GovPH-AI: a multi-tenant platform for Philippine local governments covering public websites, content, citizen services, document processing, and administrative operations.
 
 SELECTED PRODUCTS AND SHIPPED WORK
