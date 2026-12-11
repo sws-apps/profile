@@ -869,3 +869,25 @@ body.is-ready .reveal[data-delay="5"] { transition-delay: .4s; }
 @media (max-width: 720px) {
   .ghl-showcase__grid, .ghl-case__overview { grid-template-columns: minmax(0, 1fr); }
 }
+
+.chat__handoff-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 8px 0 9px;
+  padding: 9px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  color: var(--button-ink);
+  background: var(--accent);
+  font-family: var(--mono);
+  font-size: .58rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: filter .2s ease, transform .2s ease;
+}
+.chat__handoff-book:hover { filter: brightness(.94); transform: translateY(-1px); }
+.chat__handoff-book:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
