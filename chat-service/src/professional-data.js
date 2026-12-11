@@ -22,7 +22,7 @@ CURRENT AND PAST PROFESSIONAL EXPERIENCE
 SYSTEMS ARCHITECTURE AND OPERATIONS LEADERSHIP
 - At Debt Aid Consulting International, Kat led marketing automation and used HubSpot chatflow and form reporting alongside Google Analytics in biweekly reviews to assess lead capture and follow-up.
 - At Scale With System, Kat leads client delivery for GoHighLevel funnels, pipelines, and follow-up workflows. For Giving Tree Lending, she audited pipeline stages and mapped follow-up workflows during onboarding.
-- For Father and Son PH, Kat helped launch new Shopify products and improve storefront conversion to as high as 6%. She also helped automate paid orders through logistics handoff, sending real-time email, SMS, and Messenger updates to administrators and customers.
+- For Father and Son PH, Kat rebuilt the Shopify website using funnel strategy and conversion rate optimization (CRO), improving conversion from a 1–4% range to as high as 6% during her engagement. She also supported new product launches and automated paid orders through logistics handoff, sending real-time email, SMS, and Messenger updates to administrators and customers.
 - Separately, her Shopify and Brevo training demo covers consent-aware customer sync, welcome and post-purchase emails, and end-to-end testing with test records.
 - Her leadership work includes setting delivery priorities, coordinating team handoffs, reviewing performance with clients, and hiring, managing, and training cross-functional teams including email marketers, social media managers, creatives, digital ads specialists, sales teams, and developers.
 - Public work examples are at https://kathervera.com/#systems-operations.
@@ -58,7 +58,7 @@ SELECTED PRODUCTS AND SHIPPED WORK
 
 VERIFIED PORTFOLIO RESULTS
 - Debt Aid Consulting International: redesigned the lead-generation journey and conversion pages; HubSpot and Google Analytics data showed opt-in performance rising from a 2% baseline to 30–60% after implementation.
-- Father and Son PH: reported 6% e-commerce conversion rate.
+- Father and Son PH: conversion improved from a 1–4% range to as high as 6% during the engagement after a Shopify rebuild using funnel strategy and CRO.
 - School of Strategist: reported PHP 1M first launch.
 - Top Dog Copywriter: reported PHP 767,000 first launch.
 - Good Diva Marketing: reported PHP 475,000 batch sales and a 75% opt-in rate.
