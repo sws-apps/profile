@@ -14,7 +14,7 @@ CURRENT AND PAST PROFESSIONAL EXPERIENCE
 - AI Developer, Pinnacle Minds, 2025–present: AI system architecture, workflow automation, and scalable product implementation for an international AI firm.
 - Founder, Scale With System, 2023–present: CRM, automation, operations, and growth systems for service businesses and digital companies.
 - Fractional Digital Marketing Manager, multiple brands, 2022–2025: funnel development, CRM architecture, and lead-nurturing systems.
-- Co-Founder and CTO, Six Figure Ecom, 2020–2022: product, systems, and technical leadership for an e-commerce venture.
+- Co-Founder and CTO, Six Figure Ecom, 2020–2022: co-founded and helped lead an ecommerce mentorship program, with product and technical leadership across its storefront, funnels, launch operations, and team execution.
 - Product Manager, DeepData, 2020: product strategy and delivery.
 - Technical Designer (UI/UX), digital products, 2018–2020: interface design and front-end implementation.
 - Technology, Systems, and Product Development, KMH Web And Tech Solutions, 2013–2025: web development, systems, and digital products across finance, e-commerce, education, automotive, real estate, and government.
